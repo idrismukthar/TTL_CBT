@@ -1,28 +1,26 @@
 
 <div align="center">
 <img src="public/passports/tlmps_llogo.png" width="120" alt="TTL-CBT Logo">
-<h1>V2 Premium School Assessment & Management System</h1>
+<h1>TTL CBT (computer based test) platform</h1>
 
 <p>
-<a href="[https://nodejs.org/](https://nodejs.org/)"><img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://www.google.com/search?q=https://img.shields.io/badge/Node.js-339933%3Fstyle%3Dfor-the-badge%26logo%3Dnodedotjs%26logoColor%3Dwhite)" alt="NodeJS"></a>
-<a href="[https://expressjs.com/](https://expressjs.com/)"><img src="[https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white](https://www.google.com/search?q=https://img.shields.io/badge/Express.js-000000%3Fstyle%3Dfor-the-badge%26logo%3Dexpress%26logoColor%3Dwhite)" alt="ExpressJS"></a>
-<a href="[https://www.sqlite.org/](https://www.sqlite.org/)"><img src="[https://img.shields.io/badge/SQLite3-003B57?style=for-the-badge&logo=sqlite&logoColor=white](https://www.google.com/search?q=https://img.shields.io/badge/SQLite3-003B57%3Fstyle%3Dfor-the-badge%26logo%3Dsqlite%26logoColor%3Dwhite)" alt="SQLite"></a>
-<a href="[https://ejs.co/](https://ejs.co/)"><img src="[https://img.shields.io/badge/EJS-Templating-B4CA65?style=for-the-badge&logo=ejs&logoColor=black](https://www.google.com/search?q=https://img.shields.io/badge/EJS-Templating-B4CA65%3Fstyle%3Dfor-the-badge%26logo%3Dejs%26logoColor%3Dblack)" alt="EJS"></a>
-</p>
-<p>
-<a href="[https://www.javascript.com/](https://www.javascript.com/)"><img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://www.google.com/search?q=https://img.shields.io/badge/JavaScript-F7DF1E%3Fstyle%3Dfor-the-badge%26logo%3Djavascript%26logoColor%3Dblack)" alt="JavaScript"></a>
-<a href="[https://www.microsoft.com/en-us/microsoft-365/excel](https://www.microsoft.com/en-us/microsoft-365/excel)"><img src="[https://img.shields.io/badge/MS_Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white](https://www.google.com/search?q=https://img.shields.io/badge/MS_Excel-217346%3Fstyle%3Dfor-the-badge%26logo%3Dmicrosoftexcel%26logoColor%3Dwhite)" alt="MS Excel"></a>
-<a href="[https://www.latex-project.org/](https://www.latex-project.org/)"><img src="[https://img.shields.io/badge/LaTeX-Support-008080?style=for-the-badge&logo=latex&logoColor=white](https://www.google.com/search?q=https://img.shields.io/badge/LaTeX-Support-008080%3Fstyle%3Dfor-the-badge%26logo%3Dlatex%26logoColor%3Dwhite)" alt="LaTeX"></a>
-</p>
-
-<h4>The "Big Five" of local school network testing.</h4>
+<a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="NodeJS"></a>
+    <a href="https://expressjs.com/"><img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="ExpressJS"></a>
+    <a href="https://www.sqlite.org/"><img src="https://img.shields.io/badge/SQLite3-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"></a>
+    <a href="https://ejs.co/"><img src="https://img.shields.io/badge/EJS-Templating-B4CA65?style=for-the-badge&logo=ejs&logoColor=black" alt="EJS"></a>
+  </p>
+  <p>
+    <a href="https://www.javascript.com/"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"></a>
+    <a href="https://www.microsoft.com/en-us/microsoft-365/excel"><img src="https://img.shields.io/badge/MS_Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="MS Excel"></a>
+    <a href="https://www.latex-project.org/"><img src="https://img.shields.io/badge/LaTeX-Support-008080?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX"></a>
+  </p>
 </div>
 
 ---
 
 ## 🚀 Overview
 
-**TTL-CBT V2** is a high-performance, LAN-based examination platform designed for modern secondary schools. It transforms any local network into a secure, professional testing center—supporting everything from daily quizzes to official terminal examinations and JAMB preparation.
+**TTL-CBT** is a high-performance, LAN-based examination platform designed for modern secondary schools. It transforms any local network into a secure, professional testing center—supporting everything from daily quizzes to official terminal examinations and JAMB preparation.
 
 ## 🛠 The Tech Stack (Engine Room)
 
