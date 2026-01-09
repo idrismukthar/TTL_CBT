@@ -1,0 +1,31 @@
+{
+  "name": "new-cbt-platform",
+  "version": "1.0.0",
+  "main": "importer.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/idrismukthar/new-cbt-platform.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/idrismukthar/new-cbt-platform/issues"
+  },
+  "homepage": "https://github.com/idrismukthar/new-cbt-platform#readme",
+  "description": "",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.18.2",
+    "multer": "^2.0.2",
+    "sqlite3": "^5.1.7",
+    "xlsx": "^0.18.5"
+  }
+}

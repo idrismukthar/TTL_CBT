@@ -1,0 +1,126 @@
+{
+  "subject": "Islamic Religious Studies",
+  "duration": 20,
+  "questions": [
+    {
+      "text": "The term 'Sujud Sahwi' refers to prostration of _________.",
+      "image": "",
+      "options": ["Gratitude", "Forgetfulness in prayer", "Recitation", "Fear"],
+      "correct": 1
+    },
+    {
+      "text": "Which battle is known as the 'Battle of the Trench'?",
+      "image": "",
+      "options": ["Badr", "Uhud", "Khandaq", "Hunayn"],
+      "correct": 2
+    },
+    {
+      "text": "The attribute of Allah 'Al-Ghaffar' means _________.",
+      "image": "",
+      "options": ["The Provider", "The All-Knowing", "The Oft-Forgiving", "The Creator"],
+      "correct": 2
+    },
+    {
+      "text": "Identify the prayer posture shown in this diagram.",
+      "image": "/exam_images/1766230769258.png",
+      "options": ["Qiyam", "Ruku", "Sujud", "Julus"],
+      "correct": 1
+    },
+    {
+      "text": "How many verses (Ayat) are in Surah Al-Fatihah?",
+      "image": "",
+      "options": ["5", "6", "7", "8"],
+      "correct": 2
+    },
+    {
+      "text": "The Prophet (SAW) migrated from Makkah to Madinah in the year _________.",
+      "image": "",
+      "options": ["610 CE", "622 CE", "630 CE", "632 CE"],
+      "correct": 1
+    },
+    {
+      "text": "Which of these is NOT a source of Shari'ah?",
+      "image": "",
+      "options": ["Qur'an", "Hadith", "Ijma", "Logic only"],
+      "correct": 3
+    },
+    {
+      "text": "The collection of sayings and actions of the Prophet (SAW) is called _________.",
+      "image": "",
+      "options": ["Tafsir", "Hadith", "Fiqh", "Sirah"],
+      "correct": 1
+    },
+    {
+      "text": "Who was the first Mu'adhin (caller to prayer) in Islam?",
+      "image": "",
+      "options": ["Abu Bakr", "Umar bin Khattab", "Bilal bin Rabah", "Ali bin Abi Talib"],
+      "correct": 2
+    },
+    {
+      "text": "The Fasting of Ramadan is the _________ pillar of Islam.",
+      "image": "",
+      "options": ["2nd", "3rd", "4th", "5th"],
+      "correct": 2
+    },
+    {
+      "text": "Suratun-Naba is located in which Juz of the Qur'an?",
+      "image": "",
+      "options": ["Juz 28", "Juz 29", "Juz 30", "Juz 1"],
+      "correct": 2
+    },
+    {
+      "text": "What is the meaning of 'Taharah'?",
+      "image": "",
+      "options": ["Prayer", "Purity/Cleanliness", "Charity", "Faith"],
+      "correct": 1
+    },
+    {
+      "text": "Which angel is responsible for bringing revelation?",
+      "image": "",
+      "options": ["Mikail", "Israfil", "Jibril", "Malikul-Maut"],
+      "correct": 2
+    },
+    {
+      "text": "The wife of the Prophet (SAW) who was the daughter of Abu Bakr was _________.",
+      "image": "",
+      "options": ["Khadijah", "Aishah", "Hafsah", "Zaynab"],
+      "correct": 1
+    },
+    {
+      "text": "Perform Tayammum (dry ablution) when _________ is not available.",
+      "image": "",
+      "options": ["Sand", "Water", "Prayer mat", "Soap"],
+      "correct": 1
+    },
+    {
+      "text": "The migration to Madinah is called _________.",
+      "image": "",
+      "options": ["Hajj", "Hijrah", "Jihad", "Umrah"],
+      "correct": 1
+    },
+    {
+      "text": "How many Takbirs are performed in the first Rak'ah of Eid prayer?",
+      "image": "",
+      "options": ["5", "7", "3", "12"],
+      "correct": 1
+    },
+    {
+      "text": "Who accompanied the Prophet (SAW) during the Hijrah to Madinah?",
+      "image": "",
+      "options": ["Umar", "Abu Bakr", "Uthman", "Ali"],
+      "correct": 1
+    },
+    {
+      "text": "The shortest Surah in the Holy Qur'an is _________.",
+      "image": "",
+      "options": ["Al-Ikhlas", "Al-Asr", "Al-Kawthar", "An-Nas"],
+      "correct": 2
+    },
+    {
+      "text": "Which Prophet was swallowed by a big fish (whale)?",
+      "image": "",
+      "options": ["Prophet Musa", "Prophet Yunus", "Prophet Ibrahim", "Prophet Isa"],
+      "correct": 1
+    }
+  ]
+}

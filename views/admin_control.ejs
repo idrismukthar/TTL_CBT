@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TTL Admin | Control Panel</title>
+    <style>
+        :root { --primary: #2c3e50; --success: #27ae60; --danger: #e74c3c; --accent: #3498db; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 40px; color: #333; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); max-width: 900px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th { background: #f8f9fa; color: var(--primary); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+        th, td { border: 1px solid #edf2f7; padding: 15px; text-align: left; }
+        tr:hover { background-color: #fcfcfc; }
+
+        select, button { padding: 10px; border-radius: 6px; border: 1px solid #ddd; outline: none; }
+        .btn-on { background: var(--success); color: white; border: none; cursor: pointer; font-weight: bold; }
+        .btn-off { background: var(--danger); color: white; border: none; cursor: pointer; font-weight: bold; }
+        .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+        .pill-active { background: #e6fffa; color: #234e52; border: 1px solid #b2f5ea; }
+        .pill-inactive { background: #fff5f5; color: #822727; border: 1px solid #feb2b2; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h2 style="margin:0;">🚀 Exam Control Center</h2>
+            <a href="/setter" style="text-decoration: none; color: var(--accent); font-weight: bold;">← Back to Setter</a>
+        </div>
+
+        <p style="color: #666;">Activate exams here to make them appear on student dashboards.</p>
+        
+        <form action="/admin/toggle-exam" method="POST" style="display:grid; grid-template-columns: 1fr 2fr 1fr; gap:15px; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+            <div>
+                <label style="display:block; font-size: 0.8rem; font-weight: bold; margin-bottom: 5px;">CLASS</label>
+                <select name="studentClass" style="width: 100%;" required>
+                    <option value="JSS1">JSS 1</option>
+                    <option value="JSS2">JSS 2</option>
+                    <option value="JSS3">JSS 3</option>
+                    <option value="SSS1">SSS 1</option>
+                    <option value="SSS2">SSS 2</option>
+                    <option value="SSS3">SSS 3</option>
+                </select>
+            </div>
+            
+            <div>
+                <label style="display:block; font-size: 0.8rem; font-weight: bold; margin-bottom: 5px;">SUBJECT</label>
+                <select name="subject" style="width: 100%;" required>
+                    <option value="">-- Choose Subject --</option>
+                    <% subjects.forEach(sub => { %>
+                        <option value="<%= sub.name %>"><%= sub.name %></option>
+                    <% }) %>
+                </select>
+            </div>
+            
+            <div style="display: flex; align-items: flex-end;">
+                <button type="submit" name="action" value="activate" class="btn-on" style="width: 100%; padding: 12px;">ACTIVATE</button>
+            </div>
+        </form>
+
+        <h3 style="margin-top:40px; display: flex; align-items: center; gap: 10px;">
+            📡 Live Exam Status
+        </h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Visibility</th>
+                    <th style="text-align: center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (activeExams.length === 0) { %>
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #999; padding: 30px;">No exams are currently active. Use the form above to start one.</td>
+                    </tr>
+                <% } %>
+                
+                <% activeExams.forEach(ex => { %>
+                <tr>
+                    <td style="font-weight: bold;"><%= ex.class %></td>
+                    <td><%= ex.subject %></td>
+                    <td>
+                        <% if(ex.is_active) { %>
+                            <span class="status-pill pill-active">✅ LIVE</span>
+                        <% } else { %>
+                            <span class="status-pill pill-inactive">❌ HIDDEN</span>
+                        <% } %>
+                    </td>
+                    <td style="text-align: center;">
+                        <form action="/admin/toggle-exam" method="POST" style="margin:0;">
+                            <input type="hidden" name="subject" value="<%= ex.subject %>">
+                            <input type="hidden" name="studentClass" value="<%= ex.class %>">
+                            <% if(ex.is_active) { %>
+                                <button name="action" value="deactivate" class="btn-off" style="padding: 6px 15px;">STOP</button>
+                            <% } else { %>
+                                <button name="action" value="activate" class="btn-on" style="padding: 6px 15px;">RESTART</button>
+                            <% } %>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

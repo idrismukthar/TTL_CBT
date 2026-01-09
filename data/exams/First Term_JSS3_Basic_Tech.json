@@ -1,0 +1,126 @@
+{
+  "subject": "Basic Tech",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "The part of a building that is below the ground level is called the ________.",
+      "options": ["Walls", "Roof", "Foundation", "Ceiling"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which of these materials is used for making a concrete mixture?",
+      "options": ["Wood, Water, Sand", "Cement, Sand, Gravel, and Water", "Clay and Water", "Iron and Carbon"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The process of heating metal and beating it into a desired shape is called ________.",
+      "options": ["Casting", "Forging", "Seasoning", "Painting"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A machine tool used for turning wood or metal to produce a cylindrical shape is the ________.",
+      "options": ["Drilling machine", "Lathe machine", "Sander", "Grinder"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which drawing type shows an object in three dimensions (3D) at an angle of 30 degrees?",
+      "options": ["Orthographic", "Isometric", "Oblique", "Perspective"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "In building construction, 'Lintels' are placed ________.",
+      "options": ["Under the floor", "Above doors and window openings", "On the roof", "In the foundation"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The process of pouring molten metal into a mold to cool and harden is ________.",
+      "options": ["Forging", "Casting", "Soldering", "Welding"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a portable power tool used for smoothing wood surfaces?",
+      "options": ["Jack plane", "Belt sander", "Hand saw", "Chisel"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Blueprints in building are usually drawn by a/an ________.",
+      "options": ["Engineer", "Architect", "Carpenter", "Mason"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The drawing that shows the front, top, and side views of an object separately is ________ projection.",
+      "options": ["Isometric", "Orthographic", "One-point", "Oblique"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which metal is resistant to corrosion and used for making food cans?",
+      "options": ["Lead", "Tin", "Iron", "Zinc"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A device used to change the direction of motion in machines is a ________.",
+      "options": ["Nut", "Gear", "Bolt", "Washer"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which component of a building supports the weight of the roof?",
+      "options": ["Floor", "Walls and Pillars", "Doors", "Windows"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The instrument used to measure very high temperatures in a forge is a ________.",
+      "options": ["Thermometer", "Pyrometer", "Barometer", "Hydrometer"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A set of gears where a small gear drives a larger gear will result in ________.",
+      "options": ["Increased speed", "Increased torque (power)", "Decreased power", "No change"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a finishing material for wood?",
+      "options": ["Glue", "Varnish", "Nails", "Screws"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "In building construction, the 'Site Plan' shows ________.",
+      "options": ["The internal rooms", "The position of the building on the land", "The roof design", "The plumbing"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A mechanism that converts rotary motion to linear motion is the ________.",
+      "options": ["Spur gear", "Rack and Pinion", "Bevel gear", "Chain drive"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which tool is used for smoothing the surface of a metal after cutting?",
+      "options": ["Hammer", "File", "Chisel", "Scriber"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "What is the standard angle for drawing Isometric axes?",
+      "options": ["45 degrees", "30 degrees", "60 degrees", "90 degrees"],
+      "correct": 1,
+      "image": ""
+    }
+  ]
+}

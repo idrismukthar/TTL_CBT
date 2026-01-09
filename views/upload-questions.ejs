@@ -1,0 +1,97 @@
+<% if (!user || user.role !== 'superadmin') { %>
+    <script>window.location.href = "/teacher";</script>
+<% } else { %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Bulk Upload V2</title>
+    <style>
+        .admin-container { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #f0f2f5; min-height: 100vh; }
+        .admin-card { background: white; padding: 35px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); max-width: 650px; margin: 0 auto; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; }
+        .form-group select, .form-group input { 
+            width: 100%; padding: 12px; border: 2px solid #e1e4e8; border-radius: 6px; box-sizing: border-box; font-size: 1em; background: white;
+        }
+        .btn-primary { 
+            width: 100%; background: #27ae60; color: white; padding: 16px; border: none; 
+            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1.1em; 
+        }
+        .instructions { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 25px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <div class="admin-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="margin:0;">🚀 Bulk Upload (V2)</h2>
+            <a href="/admin" style="text-decoration:none; color:#3498db; font-weight:bold;">← Back</a>
+        </div>
+
+        <div class="instructions">
+            <p style="margin: 0; font-size: 0.9em; color: #856404;">
+                <strong>Note:</strong> Select the subject from the list. If a subject is missing, add it to the 'Active Exams' section first.
+            </p>
+        </div>
+
+        <form action="/upload-excel" method="POST" enctype="multipart/form-data">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select name="subject" required>
+                        <option value="">-- Select Subject --</option>
+                        <% subjects.forEach(sub => { %>
+                            <option value="<%= sub %>"><%= sub %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Target Class</label>
+                    <select name="className" required>
+                        <option value="">-- Select Class --</option>
+                        <option value="JSS1">JSS 1</option>
+                        <option value="JSS2">JSS 2</option>
+                        <option value="JSS3">JSS 3</option>
+                        <option value="SSS1">SSS 1</option>
+                        <option value="SSS2">SSS 2</option>
+                        <option value="SSS3">SSS 3</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Duration (Mins)</label>
+                    <input type="number" name="duration" value="60" required>
+                </div>
+                <div class="form-group">
+                    <label>Exam Status</label>
+                    <select name="is_active">
+                        <option value="1">Active (Immediately)</option>
+                        <option value="0">Draft (Hidden)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Excel/CSV File</label>
+                <input type="file" name="examFile" accept=".xlsx, .xls, .csv" required>
+            </div>
+
+            <div class="form-group">
+                <label>Zip/Multiple Images (Optional)</label>
+                <input type="file" name="questionImages" accept="image/*" multiple>
+            </div>
+
+            <button type="submit" class="btn-primary">🚀 CREATE EXAM</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+<% } %>

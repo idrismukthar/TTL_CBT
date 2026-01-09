@@ -1,0 +1,126 @@
+{
+  "subject": "English Studies",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "A word used to name a person, place, animal, or thing is called a/an ________.",
+      "options": ["Verb", "Noun", "Adjective", "Pronoun"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of the following is a proper noun?",
+      "options": ["School", "Lagos", "Boy", "Teacher"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Replace the underlined word with a pronoun: '<u>Tunde</u> is a good boy.'",
+      "options": ["She", "It", "He", "They"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Choose the correct pronoun: 'The bag belongs to me; it is ________.'",
+      "options": ["Mine", "Yours", "His", "Theirs"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "An adjective is a word that ________ a noun.",
+      "options": ["Replaces", "Describes", "Action", "Joins"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a 'doing' word (verb)?",
+      "options": ["Beautiful", "Quickly", "Running", "Table"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Identify the adjective in this sentence: 'The tall man is here.'",
+      "options": ["Man", "The", "Here", "Tall"],
+      "correct": 3,
+      "image": ""
+    },
+    {
+      "text": "What is the plural of 'Child'?",
+      "options": ["Childs", "Children", "Childrens", "Childes"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Choose the correct verb: 'She ________ to school every day.'",
+      "options": ["Go", "Going", "Goes", "Gone"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The cat is hiding ________ the table.",
+      "options": ["Under", "Between", "Of", "By"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Which word is a synonym (same meaning) for 'Happy'?",
+      "options": ["Sad", "Joyful", "Angry", "Slow"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "What is the opposite of 'Difficult'?",
+      "options": ["Hard", "Easy", "Strong", "Small"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Fill in the blank: 'I have ________ orange in my bag.'",
+      "options": ["A", "An", "The", "Many"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A person who writes a book is called a/an ________.",
+      "options": ["Doctor", "Author", "Pilot", "Tailor"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a collective noun?",
+      "options": ["Rice", "Crowd", "Stone", "Water"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Pick the odd one out.",
+      "options": ["Sing", "Dance", "Eat", "Book"],
+      "correct": 3,
+      "image": ""
+    },
+    {
+      "text": "Choose the correctly spelled word.",
+      "options": ["Grammar", "Grammer", "Grammarre", "Gramma"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "The past tense of 'Eat' is ________.",
+      "options": ["Eating", "Eaten", "Ate", "Eats"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which punctuation mark is used at the end of a question?",
+      "options": ["Full stop", "Comma", "Question mark", "Exclamation mark"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Identify the adverb in: 'He shouted loudly.'",
+      "options": ["He", "Shouted", "Loudly", "The"],
+      "correct": 2,
+      "image": ""
+    }
+  ]
+}

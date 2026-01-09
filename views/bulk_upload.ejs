@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bulk Upload | TTL</title>
+    <style>
+        :root { --primary: #2c3e50; --bulk: #e67e22; --success: #27ae60; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 40px; color: #333; }
+        .card { background: white; padding: 30px; border-radius: 12px; max-width: 650px; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .btn { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; width: 100%; margin-top: 10px; }
+        .btn-template { background: #34495e; color: white; margin-bottom: 20px; }
+        .btn-upload { background: var(--bulk); color: white; font-size: 1.1em; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        select, input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .instructions { background: #fff8e1; padding: 15px; border-left: 5px solid #ffc107; margin-bottom: 20px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="margin-top:0;">🚀 Bulk Exam Upload</h2>
+        
+        <div class="instructions">
+            <strong>How it works:</strong><br>
+            1. Select Term, Class, and Subject first.<br>
+            2. Download the <strong>Dynamic Template</strong> (it names the file for you).<br>
+            3. Fill in your questions and upload the file.
+        </div>
+
+        <button onclick="downloadTemplate()" class="btn btn-template">📥 DOWNLOAD EXCEL TEMPLATE</button>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+        
+        <label>Select Term</label>
+        <select id="term">
+            <option>First Term</option><option>Second Term</option><option>Third Term</option>
+        </select>
+        
+        <label>Select Class</label>
+        <select id="class">
+            <option value="JSS1">JSS 1</option><option value="JSS2">JSS 2</option><option value="JSS3">JSS 3</option>
+            <option value="SSS1">SSS 1</option><option value="SSS2">SSS 2</option><option value="SSS3">SSS 3</option>
+        </select>
+
+        <label>Select Subject</label>
+        <select id="subject">
+            <% subjects.forEach(sub => { %>
+                <option value="<%= sub.name %>"><%= sub.name %></option>
+            <% }) %>
+        </select>
+
+        <label>Upload Filled File</label>
+        <input type="file" id="excelFile" accept=".xlsx">
+        
+        <button onclick="handleUpload()" class="btn btn-upload">✅ CONVERT & DEPLOY EXAM</button>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/setter" style="color: #666; text-decoration: none; font-weight: bold;">← Back to Portal</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script>
+        // --- 1. DYNAMIC TEMPLATE GENERATOR ---
+        function downloadTemplate() {
+            const term = document.getElementById('term').value;
+            const cls = document.getElementById('class').value;
+            const sub = document.getElementById('subject').value;
+
+            if (!sub) return alert("Please select a subject first!");
+
+            const fileName = `${term}_${cls}_${sub}_Template`.replace(/\s+/g, '_') + ".xlsx";
+
+            const data = [{
+                "Question": "Example: What is the capital of Nigeria?",
+                "A": "Lagos",
+                "B": "Abuja",
+                "C": "Kano",
+                "D": "Ibadan",
+                "Correct_Index": 1, // 0=A, 1=B, 2=C, 3=D
+                "Image_URL": ""
+            }];
+
+            const worksheet = XLSX.utils.json_to_sheet(data);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "ExamTemplate");
+            XLSX.writeFile(workbook, fileName);
+        }
+
+        // --- 2. UPLOAD & CONVERSION LOGIC ---
+        async function handleUpload() {
+            const fileInput = document.getElementById('excelFile');
+            const file = fileInput.files[0];
+            if(!file) return alert("Please select your filled Excel file first!");
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, {type: 'array'});
+                const sheetName = workbook.SheetNames[0];
+                const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
+
+                // Map Excel rows to the JSON format used by your Student Engine
+                const formattedQuestions = rows.map(r => ({
+                    text: r.Question,
+                    options: [String(r.A), String(r.B), String(r.C), String(r.D)],
+                    correct: parseInt(r.Correct_Index),
+                    image: r.Image_URL || ""
+                }));
+
+                const payload = {
+                    term: document.getElementById('term').value,
+                    className: document.getElementById('class').value,
+                    subject: document.getElementById('subject').value,
+                    examData: {
+                        subject: document.getElementById('subject').value,
+                        duration: 40, 
+                        questions: formattedQuestions
+                    }
+                };
+
+                try {
+                    const res = await fetch('/admin/save-exam-file', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(payload)
+                    });
+
+                    if(res.ok) {
+                        alert("🚀 Exam Deployed Successfully!");
+                        window.location.href = "/setter";
+                    } else {
+                        alert("Error saving exam. Check server logs.");
+                    }
+                } catch (err) {
+                    alert("Network error. Is the server running?");
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+    </script>
+</body>
+</html>

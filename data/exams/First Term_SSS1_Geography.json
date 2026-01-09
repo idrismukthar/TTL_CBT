@@ -1,0 +1,126 @@
+{
+  "subject": "Geography",
+  "duration": 2,
+  "questions": [
+    {
+      "text": "The Earth is the ________ planet from the sun in the solar system.",
+      "options": ["Second", "Third", "Fourth", "Fifth"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is the correct shape of the earth?",
+      "options": ["Perfect Sphere", "Flat Disc", "Geoid (Oblate Spheroid)", "Cylinder"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The movement of the earth on its own axis is called ________.",
+      "options": ["Revolution", "Rotation", "Orbit", "Inclination"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Earth's rotation causes ________.",
+      "options": ["Seasons", "Day and Night", "Leap Year", "Eclipses"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "How many days does it take the earth to complete one revolution around the sun?",
+      "options": ["24 days", "30 days", "365 1/4 days", "366 days"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The layer of the earth that consists of molten rock is the ________.",
+      "options": ["Crust", "Mantle", "Outer Core", "Inner Core"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Rocks formed from the cooling and solidification of molten magma are ________ rocks.",
+      "options": ["Sedimentary", "Metamorphic", "Igneous", "Sandstone"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which of these is an example of a sedimentary rock?",
+      "options": ["Granite", "Basalt", "Limestone", "Marble"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Metamorphic rocks are formed through the action of ________.",
+      "options": ["Wind and Rain", "Heat and Pressure", "Cooling Magma", "Organic Decay"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The lines on a map joining places of equal height above sea level are called ________.",
+      "options": ["Isotherms", "Isobars", "Contours", "Isohyets"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "A representation of the earth's surface on a flat sheet of paper is a ________.",
+      "options": ["Globe", "Map", "Sketch", "Diagram"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of the following is the largest planet in the solar system?",
+      "options": ["Saturn", "Earth", "Jupiter", "Neptune"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The gaseous layer that surrounds the earth is the ________.",
+      "options": ["Hydrosphere", "Lithosphere", "Atmosphere", "Biosphere"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The standard time zone is based on the ________.",
+      "options": ["Equator", "Greenwich Meridian (0°)", "Tropic of Cancer", "International Date Line"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "What is the distance in degrees between the Equator and the North Pole?",
+      "options": ["45°", "90°", "180°", "360°"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these planets is known as the 'Red Planet'?",
+      "options": ["Venus", "Mars", "Mercury", "Uranus"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The breaking down of rocks in situ (at their original place) is called ________.",
+      "options": ["Erosion", "Weathering", "Transportation", "Deposition"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which type of scale is expressed as a ratio, e.g., 1:50,000?",
+      "options": ["Linear Scale", "Statement Scale", "Representative Fraction (RF)", "Graphic Scale"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The study of the physical features of the earth is known as ________.",
+      "options": ["Human Geography", "Physical Geography", "Regional Geography", "Biogeography"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "How many planets are currently recognized in our solar system?",
+      "options": ["7", "8", "9", "10"],
+      "correct": 1,
+      "image": ""
+    }
+  ]
+}

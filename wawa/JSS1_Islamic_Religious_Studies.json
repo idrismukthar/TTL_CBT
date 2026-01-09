@@ -1,0 +1,61 @@
+{
+  "subject": "Islamic Religious Studies",
+  "duration": 5,
+  "questions": [
+    {
+      "text": "The first pillar of Islam is _________.",
+      "image": "",
+      "options": [
+        "Salat",
+        "Shahadah",
+        "Zakat",
+        "Sawm"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "How many times a day are Muslims required to perform the obligatory prayers (Salat)?",
+      "image": "",
+      "options": [
+        "Three times",
+        "Four times",
+        "Five times",
+        "Six times"
+      ],
+      "correct": 2
+    },
+    {
+      "text": "Which Holy Book was revealed to Prophet Muhammad (SAW)?",
+      "image": "",
+      "options": [
+        "The Torah (Tawrat)",
+        "The Psalms (Zabur)",
+        "The Gospel (Injil)",
+        "The Qur'an"
+      ],
+      "correct": 3
+    },
+    {
+      "text": "Identify the action being performed in the image below.",
+      "image": "/exam_images/1766230462706.jpg",
+      "options": [
+        "Ruku (Bowing)",
+        "Sujud (Prostration)",
+        "Takbir (Opening)",
+        "Taslim (Closing)"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Looking at this image, which part of Wudu (Ablution) is being demonstrated?",
+      "image": "/exam_images/1766230486136.jpg",
+      "options": [
+        "Washing the face",
+        "Washing the feet",
+        "Washing the hands to the elbows",
+        "Wiping the head"
+      ],
+      "correct": 2
+    }
+  ]
+}

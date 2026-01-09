@@ -1,0 +1,126 @@
+{
+  "subject": "Basic Tech",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "The immediate care given to an injured person before professional medical help arrives is ________.",
+      "options": ["Last Aid", "First Aid", "Hospital Treatment", "Surgery"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a component of a First Aid box?",
+      "options": ["Hammer", "Methylated Spirit", "Sand", "Screwdriver"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The process of saving people from a dangerous situation like fire or flood is called ________.",
+      "options": ["Arrest", "Rescue Operation", "Investigation", "Exercise"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these materials is an alloy of iron and carbon?",
+      "options": ["Copper", "Steel", "Aluminum", "Lead"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Woodwork machines are used to make work ________.",
+      "options": ["Faster and more accurate", "Harder", "Slower", "More dangerous"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "A machine tool used for making holes in materials is the ________ machine.",
+      "options": ["Grinding", "Drilling", "Sawing", "Milling"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a way to maintain woodwork machines?",
+      "options": ["Pouring water on them", "Regular oiling and greasing", "Leaving them in the rain", "Using them without blades"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Gears are used to transmit ________ between shafts.",
+      "options": ["Water", "Power and Motion", "Electricity", "Light"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which gear is used to connect shafts at an angle of 90 degrees?",
+      "options": ["Spur gear", "Bevel gear", "Rack and Pinion", "Helical gear"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The process of removing moisture from wood is known as ________.",
+      "options": ["Washing", "Seasoning", "Painting", "Burning"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is an example of a simple machine?",
+      "options": ["Pulley", "Engine", "Generator", "Computer"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Materials that do not allow electricity to pass through them are called ________.",
+      "options": ["Conductors", "Insulators", "Semi-conductors", "Metals"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which metal is best known for its high electrical conductivity?",
+      "options": ["Iron", "Copper", "Lead", "Zinc"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The drawing instrument used for drawing vertical and inclined lines is the ________.",
+      "options": ["T-Square", "Set-Square", "French Curve", "Compass"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A quadrilateral with all four sides equal and all angles at 90 degrees is a ________.",
+      "options": ["Rectangle", "Square", "Rhombus", "Parallelogram"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "In a belt drive, the belt connects two ________ to transmit power.",
+      "options": ["Gears", "Pulleys", "Chains", "Ropes"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Friction between moving parts of a machine can be reduced by ________.",
+      "options": ["Heating", "Lubrication", "Cleaning with sand", "Increasing speed"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a type of rescue operation?",
+      "options": ["Firefighting", "Dancing", "Singing", "Sleeping"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "The property of a metal that allows it to be drawn into thin wires is ________.",
+      "options": ["Brittleness", "Ductility", "Hardness", "Malleability"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which type of wood is generally obtained from deciduous trees?",
+      "options": ["Softwood", "Hardwood", "Plywood", "Veneer"],
+      "correct": 1,
+      "image": ""
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "subject": "Basic Technology",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "What is the meaning of technology?",
+      "options": [
+        "The study of nature only",
+        "The study of ancient history",
+        "The study of money",
+        "The application of scientific knowledge to solve problems"
+      ],
+      "correct": 3,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a safety device used in the workshop?",
+      "options": ["Handbag", "Goggles", "Wristwatch", "Necklace"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The process of preventing accidents in a workshop is called ________.",
+      "options": ["Workshop Safety", "Workshop Danger", "Workshop Practice", "Workshop Layout"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Which of these tools is used for measuring length?",
+      "options": ["Hammer", "Steel Rule", "Plier", "Chisel"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of the following is a marking-out tool?",
+      "options": ["Screwdriver", "Scriber", "Spanner", "Mallet"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Wood obtained from trees is generally classified into ________.",
+      "options": ["Hardwood and Softwood", "Wet wood and Dry wood", "Strong wood and Weak wood", "Black wood and White wood"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Which of these tools is used for driving in nails?",
+      "options": ["Pincers", "Hammer", "Saw", "File"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Metals that contain iron are known as ________ metals.",
+      "options": ["Non-ferrous", "Ferrous", "Plastic", "Alloys"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The tool used for cutting wood is called a ________.",
+      "options": ["Hack saw", "Hand saw", "Chisel", "Plane"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A T-square is used for drawing ________ lines.",
+      "options": ["Vertical", "Horizontal", "Diagonal", "Zig-zag"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these drawing instruments is used for drawing circles?",
+      "options": ["Set-square", "Compass", "Protractor", "Scale rule"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which material is an example of a non-metal?",
+      "options": ["Copper", "Rubber", "Aluminum", "Steel"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The method of preserving wood to make it last longer is called ________.",
+      "options": ["Wood cutting", "Wood seasoning", "Wood burning", "Wood painting"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which tool is used for tightening and loosening bolts and nuts?",
+      "options": ["Hammer", "Spanner", "Saw", "File"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Technology makes work ________ and faster.",
+      "options": ["Harder", "Easier", "Slower", "Boring"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A Try-square is used to test for an angle of ________ degrees.",
+      "options": ["45", "60", "90", "180"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a synthetic (man-made) material?",
+      "options": ["Wood", "Plastic", "Stone", "Cotton"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "What is the color of a 'Danger' sign in safety coding?",
+      "options": ["Green", "Blue", "Red", "Yellow"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The tool used for cutting metals is called a ________.",
+      "options": ["Cross-cut saw", "Hack saw", "Rip saw", "Tenon saw"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "In Technical Drawing, which grade of pencil is the hardest?",
+      "options": ["2B", "HB", "2H", "4H"],
+      "correct": 3,
+      "image": ""
+    }
+  ]
+}

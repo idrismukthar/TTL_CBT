@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TLMPS | Live Monitor</title>
+    <meta http-equiv="refresh" content="10"> 
+    <style>
+        body { font-family: sans-serif; background: #2c3e50; color: white; padding: 20px; }
+        .monitor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+        .student-card { 
+            background: #34495e; 
+            padding: 15px; 
+            border-radius: 8px; 
+            border-left: 8px solid #27ae60; 
+            transition: 0.3s;
+        }
+        /* Style for when a student hasn't pinged in over 60 seconds */
+        .offline { border-left-color: #e74c3c !important; opacity: 0.7; background: #2c3e50; }
+        /* Style for a slight delay (30-60 seconds) */
+        .idle { border-left-color: #f1c40f !important; }
+        
+        .subject-tag { font-size: 0.8em; background: #e67e22; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 5px; }
+        .time-ago { font-size: 0.7em; margin-top: 10px; color: #bdc3c7; }
+        .nav-link { color: #3498db; text-decoration: none; font-size: 0.9em; float: right; }
+    </style>
+</head>
+<body>
+    <a href="/admin" class="nav-link">⬅ Back to Admin</a>
+    <h2>🖥️ Invigilator Live Monitor</h2>
+    <p>Total Active Students: <strong><%= sessions.length %></strong></p>
+    <hr style="border: 0; border-top: 1px solid #455a64; margin-bottom: 20px;">
+
+    <div class="monitor-grid">
+        <% sessions.forEach(s => { %>
+            <% 
+               // Logic to determine status based on the seconds_ago from database
+               let statusClass = "";
+               let statusText = "Active Now";
+               if (s.seconds_ago > 60) {
+                   statusClass = "offline";
+                   statusText = "Disconnected";
+               } else if (s.seconds_ago > 30) {
+                   statusClass = "idle";
+                   statusText = "No activity (30s+)";
+               }
+            %>
+            <div class="student-card <%= statusClass %>">
+                <div style="font-weight: bold; font-size: 1.1em;"><%= s.surname %></div>
+                <div style="font-size: 0.9em; color: #ecf0f1;"><%= s.admission_no %></div>
+                <div class="subject-tag"><%= s.subject %></div>
+                <div class="time-ago">
+                    ● <%= statusText %> 
+                    <% if(s.seconds_ago > 10) { %> 
+                        (<%= s.seconds_ago %>s ago) 
+                    <% } %>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+    <% if(sessions.length === 0) { %> 
+        <div style="text-align: center; margin-top: 50px; color: #95a5a6;">
+            <h3>No students are currently writing.</h3>
+            <p>Wait for students to log in and start an exam.</p>
+        </div>
+    <% } %>
+</body>
+</html>

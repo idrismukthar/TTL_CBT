@@ -1,0 +1,127 @@
+{
+  "subject": "Agricultural Science",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "The process of transfering new agricultural ideas and techniques to farmers is called ________.",
+      "options": ["Agricultural Research", "Agricultural Extension", "Agricultural Education", "Agricultural Marketing"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of the following is a mass media method of agricultural extension?",
+      "options": ["Farm visit", "Result demonstration", "Radio broadcast", "Field trip"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The study of the relationship between farm organisms and their environment is ________.",
+      "options": ["Agricultural Ecology", "Soil Science", "Crop Science", "Animal Science"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a fixed asset in a farm business?",
+      "options": ["Fertilizer", "Farm building", "Animal feed", "Seeds"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The difference between total farm assets and total farm liabilities is known as ________.",
+      "options": ["Gross margin", "Net worth", "Net profit", "Total revenue"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A formal document showing the sequence of operations on a farm is a ________.",
+      "options": ["Farm diary", "Farm map", "Farm plan", "Farm budget"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The mating of closely related animals, such as siblings, is called ________.",
+      "options": ["Cross-breeding", "Out-breeding", "In-breeding", "Artificial insemination"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a viral disease of poultry?",
+      "options": ["Coccidiosis", "Newcastle disease", "Anthrax", "Tuberculosis"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The process of removing the top part of a plant to encourage lateral growth is ________.",
+      "options": ["Pruning", "Mulching", "Pricking out", "Thinning"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Which soil type has the highest water-holding capacity?",
+      "options": ["Sandy soil", "Silty soil", "Clayey soil", "Loamy soil"],
+      "correct": 2,
+      "image": ""
+    },
+    
+    {
+      "text": "The most important nutrient required for leaf growth in crops is ________.",
+      "options": ["Phosphorus", "Nitrogen", "Potassium", "Calcium"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is an example of a pasture legume?",
+      "options": ["Elephant grass", "Guinea grass", "Centrosema", "Spear grass"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The practice of growing only one type of crop on a piece of land year after year is ________.",
+      "options": ["Mixed cropping", "Monoculture", "Crop rotation", "Shifting cultivation"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A parasite that lives inside the body of a farm animal is a/an ________.",
+      "options": ["Ectoparasite", "Endoparasite", "Epiphyte", "Saprophyte"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which farm tool is most suitable for harvesting cocoa pods?",
+      "options": ["Sickle", "Go-to-hell (harvesting hook)", "Axe", "Spade"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The hormone responsible for milk let-down in dairy animals is ________.",
+      "options": ["Estrogen", "Oxytocin", "Progesterone", "Adrenaline"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a way of maintaining soil fertility?",
+      "options": ["Deforestation", "Overgrazing", "Crop rotation", "Continuous cropping"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "In farm accounting, a 'Balance Sheet' shows the ________.",
+      "options": ["Daily expenses", "Profit and loss", "Financial position at a specific time", "List of employees"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "What is the gestation period of a sow (female pig)?",
+      "options": ["21 days", "114 days", "150 days", "283 days"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a primary source of farm power in rural Nigeria?",
+      "options": ["Nuclear power", "Solar power", "Human power", "Wind power"],
+      "correct": 2,
+      "image": ""
+    }
+  ]
+}

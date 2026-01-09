@@ -1,0 +1,127 @@
+{
+  "subject": "Agricultural Science",
+  "duration": 25,
+  "questions": [
+    {
+      "text": "The process of selling agricultural products to other countries to earn foreign exchange is called ________.",
+      "image": "",
+      "options": ["Importation", "Exportation", "Smuggling", "Marketing"],
+      "correct": 1
+    },
+    {
+      "text": "Which of these is a major export crop in Nigeria?",
+      "image": "",
+      "options": ["Maize", "Cocoa", "Yam", "Cassava"],
+      "correct": 1
+    },
+    {
+      "text": "The practice of growing only one type of crop on a piece of land at a time is known as ________.",
+      "image": "",
+      "options": ["Mixed cropping", "Monocropping", "Crop rotation", "Shifting cultivation"],
+      "correct": 1
+    },
+    {
+      "text": "Which of the following farm records keeps track of all the assets and liabilities of the farm?",
+      "image": "",
+      "options": ["Farm diary", "Inventory record", "Production record", "Labour record"],
+      "correct": 1
+    },
+    {
+      "text": "A place where shares and stocks of agricultural companies are bought and sold is the ________.",
+      "image": "",
+      "options": ["Central Bank", "Stock Exchange", "Microfinance Bank", "Open Market"],
+      "correct": 1
+    },
+    {
+      "text": "Identify the farm tool shown in the image below.",
+      "image": "/exam_images/1766230769258.png",
+      "options": ["Hand trowel", "Secateurs", "Pruning saw", "Spade"],
+      "correct": 1
+    },
+    {
+      "text": "The land tenure system where land is owned by the community or family is called ________.",
+      "image": "",
+      "options": ["Leasehold", "Communal land tenure", "Freehold", "Inheritance"],
+      "correct": 1
+    },
+    {
+      "text": "Which of these is an example of an agricultural extension agent's duty?",
+      "image": "",
+      "options": ["Arresting farmers", "Teaching farmers new techniques", "Buying all farm produce", "Building houses for farmers"],
+      "correct": 1
+    },
+    {
+      "text": "The degree of hotness or coldness of the soil is called ________.",
+      "image": "",
+      "options": ["Soil texture", "Soil pH", "Soil temperature", "Soil structure"],
+      "correct": 2
+    },
+    {
+      "text": "Which of these is a biotic factor affecting agricultural production?",
+      "image": "",
+      "options": ["Sunlight", "Water", "Pests", "Soil type"],
+      "correct": 2
+    },
+    {
+      "text": "The act of removing weak or excess plants from a stand is known as ________.",
+      "image": "",
+      "options": ["Pruning", "Thinning", "Supplying", "Mulching"],
+      "correct": 1
+    },
+    {
+      "text": "Which farm animal is primarily kept for the production of eggs?",
+      "image": "",
+      "options": ["Broilers", "Layers", "Cockerels", "Turkeys"],
+      "correct": 1
+    },
+    {
+      "text": "The method of applying water to the farm through pipes and artificial means is ________.",
+      "image": "",
+      "options": ["Drainage", "Irrigation", "Erosion", "Leaching"],
+      "correct": 1
+    },
+    {
+      "text": "Which of these is a forest product used for making paper?",
+      "image": "",
+      "options": ["Latex", "Pulp", "Resin", "Honey"],
+      "correct": 1
+    },
+    {
+      "text": "The use of science and machinery to improve farm work is called ________.",
+      "image": "",
+      "options": ["Manual labor", "Mechanization", "Substance farming", "Crude farming"],
+      "correct": 1
+    },
+    {
+      "text": "Which of these diseases affects poultry?",
+      "image": "",
+      "options": ["Foot and Mouth disease", "Newcastle disease", "Rinderpest", "Anthrax"],
+      "correct": 1
+    },
+    {
+      "text": "A female pig that has given birth is called a ________.",
+      "image": "",
+      "options": ["Ewe", "Sow", "Doe", "Heifer"],
+      "correct": 1
+    },
+    {
+      "text": "The chemical used to kill weeds on the farm is called ________.",
+      "image": "",
+      "options": ["Insecticide", "Herbicide", "Fungicide", "Rodenticide"],
+      "correct": 1
+    },
+    {
+      "text": "Which of the following is a leguminous plant?",
+      "image": "",
+      "options": ["Maize", "Cowpea", "Rice", "Cassava"],
+      "correct": 1
+    },
+    {
+      "text": "The science of growing and managing trees is called ________.",
+      "image": "",
+      "options": ["Fishery", "Silviculture", "Horticulture", "Apiculture"],
+      "correct": 1
+    }
+
+  ]
+}

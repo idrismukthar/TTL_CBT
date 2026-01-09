@@ -1,0 +1,61 @@
+{
+  "subject": "ICT-Computer",
+  "duration": 20,
+  "questions": [
+    {
+      "text": "Who is known as the Father of Computing?",
+      "image": "",
+      "options": [
+        "Bola Ahmed Tinubu",
+        "Charles Babbage",
+        "Nikola Tesla",
+        "Mark Zuckerberg"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "In computer memory measurement, how many Kilobytes (KB) make one Megabyte (MB)?",
+      "image": "",
+      "options": [
+        "100 KB",
+        "500 KB",
+        "1000 KB",
+        "1024 KB"
+      ],
+      "correct": 3
+    },
+    {
+      "text": "Which of the following is an example of an Output Device?",
+      "image": "",
+      "options": [
+        "Keyboard",
+        "Mouse",
+        "Monitor",
+        "Scanner"
+      ],
+      "correct": 2
+    },
+    {
+      "text": "What is the full meaning of CPU?",
+      "image": "",
+      "options": [
+        "Computer Processing Unit",
+        "Central Processing Unit",
+        "Control Processing Unit",
+        "Common Processing Unit"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "The physical parts of a computer that you can see and touch are collectively called ________.",
+      "image": "",
+      "options": [
+        "Software",
+        "Liveware",
+        "Hardware",
+        "Operating System"
+      ],
+      "correct": 2
+    }
+  ]
+}

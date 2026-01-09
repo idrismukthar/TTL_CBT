@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TTL Superadmin | Control Center</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #f4f7f6;
+            --white: #ffffff;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--light); margin: 0; display: flex; color: #333; }
+        
+        /* Sidebar Styling */
+        .sidebar { width: 260px; background: var(--primary); height: 100vh; color: white; position: fixed; padding-top: 10px; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
+        .sidebar-brand { padding: 25px; font-size: 1.6em; font-weight: 800; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; text-align: center; }
+        .nav-item { padding: 15px 25px; display: flex; align-items: center; color: #adb5bd; text-decoration: none; transition: all 0.3s; gap: 12px; }
+        .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+        .nav-item.active { background: var(--accent); color: white; border-left: 5px solid #fff; }
+
+        /* Main Content area */
+        .main-content { margin-left: 260px; padding: 40px; width: calc(100% - 260px); min-height: 100vh; }
+        .header-flex { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 35px; }
+        
+        /* Cards & Grid */
+        .admin-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 25px; align-items: start; }
+        .admin-card { background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.03); }
+        
+        /* Filter Section Styling */
+        .filter-section { background: #f9fafb; padding: 20px; border-radius: 12px; margin-bottom: 25px; border: 1px solid #edf2f7; }
+        .term-pills { display: flex; gap: 10px; margin-top: 10px; }
+        .term-pills label { cursor: pointer; padding: 8px 16px; background: #fff; border: 2px solid #e2e8f0; border-radius: 20px; font-size: 0.9em; transition: 0.2s; font-weight: 600; }
+        .term-pills input { display: none; }
+        .term-pills input:checked + span { color: var(--accent); }
+        .term-pills label:has(input:checked) { border-color: var(--accent); background: #ebf8ff; color: var(--accent); }
+
+        /* Exam List Styling */
+        .search-bar { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 15px; outline: none; transition: 0.3s; }
+        .search-bar:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); }
+        
+        .exam-row { display: flex; justify-content: space-between; align-items: center; padding: 18px; border-bottom: 1px solid #f1f5f9; transition: 0.2s; border-radius: 10px; }
+        .exam-row:hover { background: #f8fafc; transform: translateX(5px); }
+        .class-tag { background: var(--primary); color: white; padding: 5px 12px; border-radius: 6px; font-weight: 800; font-size: 0.75em; margin-right: 15px; }
+
+        /* Switch UI */
+        .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e0; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--success); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        /* Buttons */
+        .btn { padding: 12px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: 700; transition: 0.3s; width: 100%; }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-logout { background: #fee2e2; color: var(--danger); text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.85em; }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-brand">TTL CBT</div>
+    <a href="/admin" class="nav-item active">🎮 Exam Control</a>
+    <a href="/admin/live" class="nav-item">
+        <span>📡 Live Monitor</span>
+        <span style="height: 8px; width: 8px; background: #2ecc71; border-radius: 50%; animation: blink 1s infinite;"></span>
+    </a>
+    <a href="/admin/results" class="nav-item">📊 Results Table</a>
+    <a href="/setter" class="nav-item">✍️ Question Setter</a>
+    <a href="/teacher-logout" class="nav-item" style="margin-top: 50px; color: var(--danger);">🚪 Logout</a>
+</div>
+
+<div class="main-content">
+    <div class="header-flex">
+        <div>
+            <h1 style="margin:0; font-size: 2em; color: var(--primary);">Control Panel</h1>
+            <p style="color: #64748b; margin-top: 5px;">Welcome back, <strong>Admin <%= user.surname %></strong></p>
+        </div>
+        <a href="/teacher-logout" class="btn-logout">Sign Out</a>
+    </div>
+
+    <div class="admin-grid">
+        <div class="admin-card">
+            <h3 style="margin-top:0; display: flex; align-items: center; gap: 10px;">📋 Live Exam Management</h3>
+            
+            <div class="filter-section">
+                <p style="margin: 0; font-size: 0.85em; font-weight: 700; color: #64748b; text-transform: uppercase;">Select Term to Display:</p>
+                <div class="term-pills">
+                    <label><input type="radio" name="termFilter" value="All" checked onchange="filterExams()"><span>All Papers</span></label>
+                    <label><input type="radio" name="termFilter" value="First" onchange="filterExams()"><span>1st Term</span></label>
+                    <label><input type="radio" name="termFilter" value="Second" onchange="filterExams()"><span>2nd Term</span></label>
+                    <label><input type="radio" name="termFilter" value="Third" onchange="filterExams()"><span>3rd Term</span></label>
+                </div>
+                <p id="termMessage" style="margin: 15px 0 0 0; font-size: 0.9em; font-weight: 600; color: var(--accent);">Showing all available examination papers.</p>
+            </div>
+
+            <input type="text" id="examSearch" class="search-bar" placeholder="🔍 Search subject or class..." onkeyup="filterExams()">
+
+            <div id="examList">
+                <% if (files.length === 0) { %>
+                    <div style="text-align: center; padding: 40px; color: #94a3b8;">No exam files found in /data/exams</div>
+                <% } %>
+
+                <% files.forEach(file => { 
+                    const termMatch = file.match(/(First|Second|Third)/i);
+                    const fileTerm = termMatch ? termMatch[0].toLowerCase() : "other";
+                    const cleanName = file.replace('.json', '');
+                    const classMatch = cleanName.match(/(JSS\d|SSS\d)/i);
+                    const className = classMatch ? classMatch[0] : "EXAM";
+                    let subjectDisplay = cleanName.split(className)[1]?.replace(/_/g, ' ').trim() || cleanName;
+
+                    const isActive = activeExams.find(a => a.subject === subjectDisplay && a.class === className && a.is_active === 1);
+                %>
+                <div class="exam-row exam-item" data-term="<%= fileTerm %>" data-name="<%= cleanName.toLowerCase() %>">
+                    <div>
+                        <div style="display: flex; align-items: center;">
+                            <span class="class-tag"><%= className %></span>
+                            <span style="font-weight: 700; color: var(--primary);"><%= subjectDisplay %></span>
+                        </div>
+                        <small style="color: #94a3b8; font-size: 0.75em; display: block; margin-top: 4px;">📂 <%= file %></small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" <%= isActive ? 'checked' : '' %> onchange="toggleExam('<%= subjectDisplay %>', '<%= className %>', this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <% }) %>
+            </div>
+        </div>
+
+        <div class="admin-card" style="border-top: 5px solid var(--warning);">
+            <h3 style="margin:0;">🆘 Student Rescue</h3>
+            <p style="font-size: 0.85em; color: #64748b; margin-bottom: 20px;">Use this to clear a student's submission if they had a technical issue.</p>
+            
+            <input type="text" id="resetAdm" class="search-bar" placeholder="Enter Admission Number...">
+            <button onclick="checkStudentStatus()" class="btn btn-primary">Find Student Record</button>
+            
+            <div id="statusResult" style="margin-top: 20px; min-height: 100px; border-radius: 8px; background: #f8fafc; padding: 15px; border: 1px dashed #cbd5e0;">
+                <p style="color: #94a3b8; text-align: center; font-size: 0.9em; margin-top: 25px;">Results will appear here</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Toggle Exam Active Status
+async function toggleExam(subject, className, checkbox) {
+    const action = checkbox.checked ? 'activate' : 'deactivate';
+    try {
+        const res = await fetch('/admin/toggle-exam', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject, studentClass: className, action })
+        });
+        if(!res.ok) throw new Error();
+    } catch (err) {
+        alert("Network Error: Could not update status.");
+        checkbox.checked = !checkbox.checked;
+    }
+}
+
+// Filter Logic for Term and Search
+function filterExams() {
+    const term = document.querySelector('input[name="termFilter"]:checked').value.toLowerCase();
+    const query = document.getElementById('examSearch').value.toLowerCase();
+    const items = document.querySelectorAll('.exam-item');
+    const msg = document.getElementById('termMessage');
+    let count = 0;
+
+    items.forEach(item => {
+        const itemTerm = item.getAttribute('data-term');
+        const itemName = item.getAttribute('data-name');
+        const matchesTerm = (term === 'all' || itemTerm === term);
+        const matchesSearch = itemName.includes(query);
+
+        if (matchesTerm && matchesSearch) {
+            item.style.display = 'flex';
+            count++;
+        } else {
+            item.style.display = 'none';
+        }
+    });
+
+    if(term === 'all') {
+        msg.innerText = "Viewing all examination papers.";
+        msg.style.color = "var(--primary)";
+    } else {
+        msg.innerText = `Showing ${term.charAt(0).toUpperCase() + term.slice(1)} Term papers only.`;
+        msg.style.color = "var(--success)";
+    }
+}
+
+// Student Status Check
+async function checkStudentStatus() {
+    const adm = document.getElementById('resetAdm').value.trim();
+    if(!adm) return;
+    const box = document.getElementById('statusResult');
+    box.innerHTML = "<p style='text-align:center;'>Searching database...</p>";
+    
+    try {
+        const res = await fetch(`/admin/student-status/${adm}`);
+        const data = await res.json();
+        if(!data.finishedExams || data.finishedExams.length === 0) {
+            box.innerHTML = '<p style="color:var(--danger); text-align:center;">No finished exams found for this ID.</p>';
+            return;
+        }
+
+        let html = '<p style="font-weight:800; margin-bottom:10px; font-size:0.8em;">SUBMITTED EXAMS:</p>';
+        data.finishedExams.forEach(sub => {
+            html += `
+                <div style="background:white; padding:10px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border:1px solid #e2e8f0;">
+                    <span style="font-size:0.85em; font-weight:700;">${sub}</span>
+                    <button onclick="resetExam('${adm}', '${sub}')" style="background:var(--danger); color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:0.75em;">Clear</button>
+                </div>`;
+        });
+        box.innerHTML = html;
+    } catch (e) { box.innerHTML = "Error fetching data."; }
+}
+
+async function resetExam(admission_no, subject) {
+    if(!confirm(`PERMANENTLY delete result for ${subject}? This cannot be undone.`)) return;
+    const res = await fetch('/admin/reset-student', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ admission_no, subject })
+    });
+    if((await res.json()).success) {
+        alert("Record Cleared.");
+        checkStudentStatus();
+    }
+}
+</script>
+</body>
+</html>

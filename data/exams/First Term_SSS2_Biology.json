@@ -1,0 +1,127 @@
+{
+  "subject": "Biology",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "What is an Aves?",
+      "options": ["A fish", "A reptile", "A mollusc", "A bird"],
+      "correct": 3,
+      "image": ""
+    },
+    {
+      "text": "The functional unit of the human kidney is the ________.",
+      "options": ["Neuron", "Nephron", "Alveoli", "Villi"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these hormones is responsible for the 'fight or flight' response?",
+      "options": ["Insulin", "Thyroxine", "Adrenaline", "Estrogen"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The movement of water molecules from a region of higher concentration to a region of lower concentration through a semi-permeable membrane is ________.",
+      "options": ["Diffusion", "Osmosis", "Active Transport", "Transpiration"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which part of the brain is responsible for balance and muscular coordination?",
+      "options": ["Cerebrum", "Cerebellum", "Medulla Oblongata", "Hypothalamus"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The deficiency of Vitamin C in the human diet leads to a disease called ________.",
+      "options": ["Rickets", "Scurvy", "Beriberi", "Pellagra"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is the primary organ for gas exchange in humans?",
+      "options": ["Heart", "Lungs", "Liver", "Stomach"],
+      "correct": 1,
+      "image": ""
+    },
+    
+   {
+      "text": "The green pigment in plants that traps sunlight for photosynthesis is ________.",
+      "options": ["Haemoglobin", "Chlorophyll", "Xanthophyll", "Carotene"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "In a food chain, plants are usually referred to as ________.",
+      "options": ["Primary Consumers", "Secondary Consumers", "Producers", "Decomposers"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which type of blood vessel carries oxygenated blood away from the heart to the rest of the body?",
+      "options": ["Vein", "Artery", "Capillary", "Venule"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The structural and functional unit of life is the ________.",
+      "options": ["Tissue", "Organ", "System", "Cell"],
+      "correct": 3,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a flightless bird?",
+      "options": ["Eagle", "Ostrich", "Hawk", "Sparrow"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The process by which plants lose water to the atmosphere through the stomata is ________.",
+      "options": ["Evaporation", "Transpiration", "Condensation", "Guttation"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a male reproductive hormone?",
+      "options": ["Progesterone", "Testosterone", "Prolactin", "Oxytocin"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The joint found in the human shoulder is an example of a ________ joint.",
+      "options": ["Hinge", "Ball and Socket", "Gliding", "Pivot"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which organelle is known as the 'powerhouse' of the cell?",
+      "options": ["Nucleus", "Ribosome", "Mitochondria", "Golgi Body"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "What is the dental formula for an adult human?",
+      "options": ["2123/2123", "2102/2102", "3143/3143", "2023/2023"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "A group of similar cells performing a specific function is called a/an ________.",
+      "options": ["Organ", "System", "Tissue", "Organism"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which blood group is known as the universal donor?",
+      "options": ["Group A", "Group B", "Group AB", "Group O"],
+      "correct": 3,
+      "image": ""
+    },
+    {
+      "text": "The light-sensitive layer of the human eye is the ________.",
+      "options": ["Cornea", "Retina", "Iris", "Sclera"],
+      "correct": 1,
+      "image": ""
+    }
+  ]
+}

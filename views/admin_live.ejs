@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTL | Live Exam Monitor</title>
+    <style>
+        :root { 
+            --primary: #2c3e50; 
+            --accent: #3498db; 
+            --success: #2ecc71; 
+            --bg: #f4f7f6;
+            --text: #333;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: var(--bg); 
+            color: var(--text);
+            margin: 0;
+            padding: 20px; 
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .live-card { 
+            background: white; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            overflow: hidden;
+        }
+
+        .card-title {
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            font-size: 1.4em;
+        }
+
+        .status-dot { 
+            height: 12px; 
+            width: 12px; 
+            background-color: var(--success); 
+            border-radius: 50%; 
+            margin-right: 12px; 
+            box-shadow: 0 0 8px var(--success);
+            animation: blink 1.5s infinite; 
+        }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .stats-badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .table-header { 
+            display: grid; 
+            grid-template-columns: 1fr 1.5fr 1.5fr 1fr; 
+            padding: 15px 20px; 
+            background: #f8f9fa; 
+            font-weight: bold;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .student-row { 
+            display: grid; 
+            grid-template-columns: 1fr 1.5fr 1.5fr 1fr; 
+            padding: 18px 20px; 
+            border-bottom: 1px solid #f1f1f1; 
+            align-items: center; 
+            transition: background 0.2s;
+        }
+
+        .student-row:hover { background: #fdfdfd; }
+
+        .adm-no { font-family: monospace; font-weight: bold; color: var(--accent); font-size: 1.1em; }
+        .surname { font-weight: 600; text-transform: uppercase; }
+        
+        .subject-tag { 
+            background: #ebf5fb; 
+            color: var(--accent); 
+            padding: 6px 12px; 
+            border-radius: 6px; 
+            font-size: 0.85em; 
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .active-label {
+            color: var(--success);
+            font-weight: bold;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .empty-state { padding: 50px; text-align: center; color: #95a5a6; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-flex">
+            <h2 class="card-title"><span class="status-dot"></span> Live Students</h2>
+            <div class="stats-badge" id="activeCount">0 Online</div>
+        </div>
+
+        <div class="live-card">
+            <div class="table-header">
+                <div>Adm. No</div>
+                <div>Student Name</div>
+                <div>Current Subject</div>
+                <div>Status</div>
+            </div>
+            
+            <div id="liveList">
+                <div class="empty-state">No students are currently active...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function updateLiveMonitor() {
+            try {
+                const res = await fetch('/admin/api/live-status');
+                const students = await res.json();
+                const list = document.getElementById('liveList');
+                const countBadge = document.getElementById('activeCount');
+
+                countBadge.innerText = `${students.length} Student${students.length !== 1 ? 's' : ''} Online`;
+
+                if (students.length === 0) {
+                    list.innerHTML = '<div class="empty-state">No active exam sessions currently detected.</div>';
+                    return;
+                }
+
+                let html = '';
+                students.forEach(s => {
+                    html += `
+                        <div class="student-row">
+                            <div class="adm-no">${s.admission_no}</div>
+                            <div class="surname">${s.surname}</div>
+                            <div><span class="subject-tag">${s.current_subject || 'Loading...'}</span></div>
+                            <div class="active-label">● ACTIVE</div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+
+            } catch (e) { 
+                console.error("Monitor refresh failed:", e); 
+            }
+        }
+
+        setInterval(updateLiveMonitor, 5000);
+        updateLiveMonitor();
+    </script>
+</body>
+</html>

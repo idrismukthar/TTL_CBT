@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TTL Staff Login</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #2c3e50; }
+        .login-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); width: 300px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #3498db; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Staff Login</h2>
+        <% if(error) { %> <p style="color:red"><%= error %></p> <% } %>
+        <form action="/teacher-login" method="POST">
+            <input type="text" name="staff_id" placeholder="Staff ID (e.g., TTL01)" required>
+            <input type="password" name="surname" placeholder="Surname" required>
+            <button type="submit">Login to Portal</button>
+        </form>
+    </div>
+</body>
+</html>

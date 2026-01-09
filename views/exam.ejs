@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= exam.subject %> Exam for <%= student.l_name %> </title>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            startup: { typeset: false } 
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; height: 100vh; background: #f0f2f5; overflow: hidden; user-select: none; }
+        .sidebar { width: 300px; background: white; border-right: 1px solid #ddd; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
+        .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+        .q-box { width: 40px; height: 40px; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; font-weight: bold; transition: 0.2s; }
+        .answered { background: #27ae60 !important; color: white; border-color: #27ae60; }
+        .flagged { background: red !important; color: white; border-color: #e67e22; }
+        .current { border: 3px solid #3498db; transform: scale(1.1); box-shadow: 0 0 10px rgba(52, 152, 219, 0.5); }
+        
+        .main-exam { flex: 1; padding: 40px; position: relative; overflow-y: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: #2c3e50; color: white; padding: 15px 30px; margin: -40px -40px 40px -40px; position: sticky; top: 0; z-index: 10; }
+        .question-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); min-height: 350px; }
+        
+        .option-item { display: flex; align-items: center; padding: 15px; border: 2px solid #eee; margin-bottom: 12px; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .option-item:hover { background: #f0f7ff; border-color: #3498db; }
+        .option-item.selected { background: #e1f0ff; border-color: #3498db; font-weight: bold; }
+        .opt-letter { width: 30px; height: 30px; background: #2c3e50; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-weight: bold; }
+        .option-item input { display: none; }
+
+        .controls { margin-top: 30px; display: flex; gap: 15px; }
+        .controls button { padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; border: 1px solid #ddd; }
+        #timer { font-size: 1.5em; font-weight: bold; font-family: monospace; }
+
+        #calculator { 
+            position: fixed; top: 80px; right: 20px; width: 220px; 
+            background: #2c3e50; padding: 15px; border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 1000; display: none;
+        }
+        #calc-screen { width: 100%; height: 40px; margin-bottom: 10px; text-align: right; padding: 5px; font-size: 1.2em; border-radius: 5px; border: none; box-sizing: border-box; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .calc-grid button { padding: 10px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; background: #34495e; color: white; }
+
+        #reviewModal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
+        .modal-content { background: white; margin: 10% auto; padding: 30px; width: 400px; border-radius: 12px; text-align: center; }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;"> 
+
+    <div id="reviewModal">
+        <div class="modal-content">
+            <h3>Final Submission</h3>
+            <p id="statAnswers" style="font-size: 1.1em;"></p>
+            <p><strong>You Flagged These questions for Review go back to check them:</strong> <span id="flaggedNumbers" style="color: #e67e22;"></span></p>
+            <p style="color: #666; font-size: 0.85em; margin-top: 15px;">Once submitted, you cannot change your answers!</p>
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
+                <button onclick="closeReview()" style="padding:10px 20px; cursor:pointer; border-radius:5px; border:1px solid #ccc; background:#fff;">Go Back</button>
+                <button onclick="processFinalScore()" style="padding:10px 20px; background:#27ae60; color:white; border:none; cursor:pointer; border-radius:5px; font-weight:bold;">Confirm & Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div style="text-align: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px;">
+            <img src="/passports/<%= student.url || 'default.jfif' %>" alt="Student" style="width: 100px; height: 100px; border-radius: 10px; object-fit: cover; border: 2px solid #3498db;">
+            <p style="margin: 10px 0 0 0;"><strong><%= student.surname %></strong></p>
+            <p style="margin: 2px 0 0 0; font-size: 0.8em; color: #7f8c8d;"><%= student.admission_no %></p>
+            <p style="margin: 5px 0 0 0;"><%= student.m_name %> <%= student.l_name %></p>
+        </div>
+        <h3 style="margin: 0 0 10px 0; font-size: 0.9em; text-transform: uppercase; color: #7f8c8d;">Question Navigator</h3>
+        <div class="grid" id="navGrid">
+            <% exam.questions.forEach((q, i) => { %>
+                <div class="q-box" id="nav-<%= i %>" onclick="goToQuestion('<%= i %>')"><%= i + 1 %></div>
+            <% }) %>
+        </div>
+        <div style="flex-grow: 1;"></div> 
+        <button onclick="submitExam()" style="width:100%; padding:15px; background:#c0392b; color:white; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">END EXAM</button>
+    </div>
+
+    <div class="main-exam">
+        <div class="header">
+            <div><strong>Subject:</strong> <%= exam.subject %></div>
+            <div id="timer">00:00</div>
+            <button onclick="toggleCalc()" style="background:rgba(255,255,255,0.2); border:1px solid white; color:white; padding:5px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">🧮 Calculator</button>
+        </div>
+
+        <div id="calculator">
+            <input type="text" id="calc-screen" readonly>
+            <div class="calc-grid">
+                <button onclick="clearCalc()" style="grid-column: span 2; background: #e67e22;">C</button>
+                <button onclick="calcInput('/')">/</button><button onclick="calcInput('*')">×</button>
+                <button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button onclick="calcInput('-')">-</button>
+                <button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button onclick="calcInput('+')">+</button>
+                <button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button>
+                <button onclick="solveCalc()" style="grid-row: span 2; background: #27ae60;">=</button>
+                <button onclick="calcInput('0')" style="grid-column: span 2;">0</button><button onclick="calcInput('.')">.</button>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <h2 id="qNumber" style="font-size: 1rem; color: #3498db; margin-bottom: 20px;">Question 1</h2>
+            <div id="qContent"></div>
+            <div class="options" id="optionsContainer" style="margin-top: 30px;"></div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevQ()" id="prevBtn" style="background:#fff;">⬅️ Previous (P)</button>
+            <button onclick="flagQ()" style="background:#f39c12; color:white; border:none;">🚩 Flag (F)</button>
+            <button onclick="nextQ()" id="nextBtn" style="background:#3498db; color:white; border:none;">Next (N) ➡️</button>
+        </div>
+    </div>
+
+    <div id="exam-data-bucket" style="display:none;"><%= JSON.stringify(exam) %></div>
+
+    <script>
+    // 1. DATA & INITIALIZATION
+    const examData = JSON.parse(document.getElementById('exam-data-bucket').innerText);
+    const storageKey = `exam_${examData.subject.replace(/\s+/g, '_')}_<%= student.admission_no %>`;
+    
+    // SERVER IS BOSS: Always take time from the server variable we passed
+    let timeLeft = Math.floor(<%= timeLeft %> / 1000); 
+    
+    let savedProgress = JSON.parse(localStorage.getItem(storageKey)) || {};
+    let currentIndex = 0;
+    let answers = savedProgress.answers || {}; 
+    let flags = {}; 
+    const letters = ['A', 'B', 'C', 'D'];
+
+    // 2. SECURITY & LOCAL STORAGE
+    window.onbeforeunload = () => { return "Are you sure? Your progress is saved."; };
+
+    function saveToLocalStorage() {
+        localStorage.setItem(storageKey, JSON.stringify({ answers: answers }));
+    }
+
+    // 3. CORE EXAM FUNCTIONS
+    function displayQuestion() {
+        const q = examData.questions[currentIndex];
+        const nextBtn = document.getElementById('nextBtn');
+        
+        document.getElementById('qNumber').innerText = `QUESTION ${currentIndex + 1} OF ${examData.questions.length}`;
+        
+        // Change Button Text on Last Question
+        if (currentIndex === examData.questions.length - 1) {
+            nextBtn.innerText = "FINISH & SUBMIT";
+            nextBtn.style.background = "#27ae60"; 
+        } else {
+            nextBtn.innerText = "Next (N) ➡️";
+            nextBtn.style.background = "#3498db";
+        }
+
+        let questionHtml = `<div style="font-size: 1.3em; line-height:1.5;">${prepareMathText(q.text)}</div>`;
+        if (q.image) {
+            questionHtml += `<img src="/exam_images/${q.image}" style="max-width: 100%; max-height: 280px; display:block; margin: 20px 0; border: 1px solid #ddd; border-radius: 8px;">`;
+        }
+        document.getElementById('qContent').innerHTML = questionHtml;
+        
+        let optionsHtml = '';
+        q.options.forEach((opt, i) => {
+            const isSelected = (answers[currentIndex] == i) ? 'selected' : '';
+            const isChecked = (answers[currentIndex] == i) ? 'checked' : '';
+            optionsHtml += `
+                <label class="option-item ${isSelected}">
+                    <div class="opt-letter">${letters[i]}</div>
+                    <input type="radio" name="answer" value="${i}" ${isChecked} onchange="saveAnswer(${i})">
+                    <span style="font-size: 1.15em;">${prepareMathText(opt)}</span>
+                </label>`;
+        });
+        document.getElementById('optionsContainer').innerHTML = optionsHtml;
+        updateSidebarUI();
+
+        if (window.MathJax && (examData.subject.toUpperCase().includes("MATHEMATICS"))) {
+            MathJax.typesetPromise();
+        }
+    }
+
+    function saveAnswer(optionIndex) {
+        if (optionIndex >= 0 && optionIndex <= 3) {
+            answers[currentIndex] = optionIndex;
+            saveToLocalStorage();
+            displayQuestion();
+            // Ping server so live monitor updates
+            fetch('/api/ping', { 
+                method: 'POST', 
+                headers: {'Content-Type': 'application/json'}, 
+                body: JSON.stringify({subject: examData.subject}) 
+            });
+        }
+    }
+
+    function updateSidebarUI() {
+        document.querySelectorAll('.q-box').forEach((box, i) => {
+            box.classList.remove('current', 'answered', 'flagged');
+            if (i === currentIndex) box.classList.add('current');
+            if (answers[i] !== undefined) box.classList.add('answered');
+            if (flags[i]) box.classList.add('flagged');
+        });
+    }
+
+    // 4. NAVIGATION
+    function nextQ() { 
+        if (currentIndex < examData.questions.length - 1) { 
+            currentIndex++; 
+            displayQuestion(); 
+        } else {
+            submitExam();
+        }
+    }
+    function prevQ() { if (currentIndex > 0) { currentIndex--; displayQuestion(); } }
+    function goToQuestion(i) { currentIndex = parseInt(i); displayQuestion(); }
+    function flagQ() { flags[currentIndex] = !flags[currentIndex]; updateSidebarUI(); }
+
+    // 5. SUBMISSION LOGIC
+    function submitExam() {
+        // Show the review modal for manual end-exam clicks
+        const ansCount = Object.keys(answers).length;
+        const flaggedNums = Object.keys(flags).filter(k => flags[k]).map(k => parseInt(k)+1);
+        document.getElementById('statAnswers').innerText = `You have answered ${ansCount} out of ${examData.questions.length} questions.`;
+        document.getElementById('flaggedNumbers').innerText = flaggedNums.length > 0 ? flaggedNums.join(", ") : "None";
+        document.getElementById('reviewModal').style.display = 'block';
+    }
+
+    function closeReview() { document.getElementById('reviewModal').style.display = 'none'; }
+
+    async function processFinalScore() {
+        window.onbeforeunload = null; 
+        try {
+            const response = await fetch('/submit-results', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    subject: examData.subject, 
+                    studentAnswers: answers 
+                })
+            });
+            const res = await response.json();
+            if (res.success) {
+                localStorage.removeItem(storageKey); 
+                window.location.href = "/dashboard";
+            } else {
+                alert("Error: " + res.message);
+            }
+        } catch (err) {
+            alert("Connection lost. Please check your internet and try again.");
+        }
+    }
+
+    // 6. THE UNIFIED TIMER & KEYBOARD CONTROLS
+    const mainTimer = setInterval(() => {
+        if (timeLeft <= 0) {
+            clearInterval(mainTimer);
+            window.onbeforeunload = null;
+            localStorage.removeItem(storageKey);
+            alert("Time is up! Saving your progress automatically...");
+            processFinalScore(); // Force immediate submission
+            return;
+        }
+
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        
+        if (timeLeft === 300) document.getElementById('timer').style.color = '#e74c3c';
+        timeLeft--;
+    }, 1000);
+
+    // Keyboard Shortcuts (A, B, C, D, N, P, F)
+    document.addEventListener('keydown', (e) => {
+        // Don't trigger if they are typing in the calculator
+        if (document.activeElement.id === 'calc-screen') return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'a') saveAnswer(0);
+        if (key === 'b') saveAnswer(1);
+        if (key === 'c') saveAnswer(2);
+        if (key === 'd') saveAnswer(3);
+        if (key === 'n' || key === 'arrowright') nextQ();
+        if (key === 'p' || key === 'arrowleft') prevQ();
+        if (key === 'f') flagQ();
+    });
+
+    // Heartbeat every 30s
+    setInterval(() => {
+        fetch('/api/ping', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject: examData.subject }) 
+        });
+    }, 30000);
+
+    // 7. AUXILIARY (Math & Calc)
+    function prepareMathText(s) {
+        if (!s) return "";
+        const subject = examData.subject.toUpperCase();
+        if (subject.includes("MATHEMATICS") || subject.includes("FURTHER MATH")) {
+            if (/\$.*\$|\\\(|\\\)|\\\[|\\\]/.test(s)) return s;
+            if (/\\[a-zA-Z]+|[\^_{}]|\\frac|\\times|\\sqrt|\\sum|\\int/.test(s)) return `$${s}$`;
+        }
+        return s;
+    }
+
+    function toggleCalc() {
+        const c = document.getElementById('calculator');
+        c.style.display = (c.style.display === 'none' || c.style.display === '') ? 'block' : 'none';
+    }
+    function calcInput(v) { document.getElementById('calc-screen').value += v; }
+    function clearCalc() { document.getElementById('calc-screen').value = ''; }
+    function solveCalc() {
+        const screen = document.getElementById('calc-screen');
+        try { screen.value = Function('"use strict";return (' + screen.value + ')')(); } catch { screen.value = 'Error'; }
+    }
+
+    // INITIAL LOAD
+    displayQuestion();
+</script>
+</body>
+</html>

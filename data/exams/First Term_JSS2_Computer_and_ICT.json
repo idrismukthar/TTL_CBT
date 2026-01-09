@@ -1,0 +1,126 @@
+{
+  "subject": "Computer and ICT",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "The set of instructions that tells the computer what to do is called ________.",
+      "options": ["Hardware", "Software", "Monitor", "Keyboard"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is the most important software on a computer that manages other programs?",
+      "options": ["Microsoft Word", "Operating System", "CorelDraw", "Antivirus"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of the following is an example of an Operating System?",
+      "options": ["Windows 10", "Google Chrome", "Adobe Reader", "Calculator"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "The smallest unit of computer storage is the ________.",
+      "options": ["Byte", "Bit", "Kilobyte", "Gigabyte"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "How many bits make up one Byte?",
+      "options": ["4 bits", "8 bits", "16 bits", "1024 bits"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "1024 Megabytes (MB) is equal to ________.",
+      "options": ["1 Kilobyte", "1 Gigabyte", "1 Terabyte", "1 Byte"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which type of software is used for creating and editing documents?",
+      "options": ["Spreadsheet", "Word Processor", "Graphics Suite", "Database"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Software that is used for calculations and preparing budgets is called ________.",
+      "options": ["Word Processor", "Spreadsheet", "Web Browser", "Operating System"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a mobile Operating System?",
+      "options": ["Windows 7", "Linux", "Android", "UNIX"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "The process of starting a computer is known as ________.",
+      "options": ["Loading", "Booting", "Processing", "Formatting"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A program used to protect the computer from malicious software is called ________.",
+      "options": ["Firewall", "Virus", "Antivirus", "Browser"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which of these is an example of application software?",
+      "options": ["Windows XP", "Microsoft Excel", "BIOS", "Device Drivers"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "The set of rules that govern the use of computers and the internet is ________.",
+      "options": ["Computer Law", "Computer Ethics", "Computer Logic", "Computer Game"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Illegally copying and distributing software is known as ________.",
+      "options": ["Hacking", "Software Piracy", "Phishing", "Surfing"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "What does CPU stand for?",
+      "options": ["Computer Power Unit", "Central Processing Unit", "Control Process Unit", "Core Power Unit"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which storage device can hold the most data?",
+      "options": ["CD-ROM", "Floppy Disk", "Hard Disk Drive", "DVD"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "GUI stands for ________.",
+      "options": ["General User Interface", "Graphical User Interface", "Grand Union International", "Graphical Utility Icon"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "A person who uses their computer skills to gain unauthorized access to data is a ________.",
+      "options": ["Programmer", "Hacker", "Analyst", "Engineer"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of the following is an input device?",
+      "options": ["Printer", "Monitor", "Scanner", "Speaker"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "RAM stands for ________.",
+      "options": ["Read Access Memory", "Random Access Memory", "Rapid Access Memory", "Read Always Memory"],
+      "correct": 1,
+      "image": ""
+    }
+  ]
+}

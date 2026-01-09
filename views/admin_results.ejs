@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TTL Admin | Results Manager</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        :root { --primary: #2c3e50; --success: #27ae60; --accent: #3498db; --danger: #e74c3c; --warning: #f39c12; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 1200px; margin: auto; }
+        
+        .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr) auto auto auto; gap: 10px; background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; align-items: end; }
+        
+        .search-container { margin-bottom: 20px; }
+        #searchInput { width: 100%; padding: 12px 15px; border-radius: 8px; border: 2px solid #ddd; font-size: 1rem; box-sizing: border-box; }
+
+        label { display: block; font-size: 0.8em; color: #7f8c8d; margin-bottom: 5px; font-weight: bold; }
+        select, button { padding: 10px; border-radius: 6px; border: 1px solid #ddd; font-weight: bold; cursor: pointer; height: 42px; transition: 0.3s; }
+        
+        .btn-load { background: var(--accent); color: white; border: none; }
+        .btn-export { background: var(--success); color: white; border: none; }
+        .btn-pdf { background: var(--danger); color: white; border: none; }
+        .btn-reset { background: #95a5a6; color: white; border: none; }
+        button:hover { opacity: 0.8; transform: translateY(-2px); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th { background: var(--primary); color: white; padding: 12px; text-align: left; position: sticky; top: 0; }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f9f9f9; }
+        .score-badge { background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+        .not-taken { color: #95a5a6; font-style: italic; font-size: 0.9em; }
+
+        /* Status Toast for Excel Saving */
+        #statusMsg { font-weight: bold; margin-left: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📊 Broad Sheet & Results Manager</h2>
+    <p>Filter, Search, and Export Results directly to <strong>aReport_card</strong> folders.</p>
+
+    <div class="filter-bar">
+        <div>
+            <label>TERM</label>
+            <select id="termFilter">
+                <option value="First_term">First Term</option>
+                <option value="Second_term">Second Term</option>
+                <option value="Third_term">Third Term</option>
+            </select>
+        </div>
+
+        <div>
+            <label>CLASS</label>
+            <select id="classFilter">
+                <option value="JSS1">JSS 1</option><option value="JSS2">JSS 2</option><option value="JSS3">JSS 3</option>
+                <option value="SSS1">SSS 1</option><option value="SSS2">SSS 2</option><option value="SSS3">SSS 3</option>
+            </select>
+        </div>
+
+        <div>
+            <label>SUBJECT</label>
+            <select id="subjectFilter">
+                <option value="">-- Select Subject --</option>
+                <% subjects.forEach(sub => { %>
+                    <option value="<%= sub.name %>"><%= sub.name %></option>
+                <% }) %>
+            </select>
+        </div>
+
+        <button onclick="fetchResults()" class="btn-load">🔍 VIEW</button>
+        <button onclick="exportToExcel()" class="btn-export">📂 SAVE TO FOLDER</button>
+        <button onclick="exportToPDF()" class="btn-pdf">📄 PDF ARCHIVE</button>
+        <button onclick="resetFilters()" class="btn-reset">🔄 RESET</button>
+    </div>
+
+    <span id="statusMsg"></span>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Quick search by name or admission number..." onkeyup="filterTable()">
+    </div>
+
+    <div id="resultsTableContainer">
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th>Adm. No</th>
+                    <th>Surname</th>
+                    <th>Class</th>
+                    <th>Raw Score</th>
+                    <th>Weighted (30)</th>
+                </tr>
+            </thead>
+            <tbody id="resultsBody">
+                <tr><td colspan="5" style="text-align:center; color:#7f8c8d;">Select criteria and click View Results</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let currentData = [];
+
+async function fetchResults() {
+    const studentClass = document.getElementById('classFilter').value;
+    const subject = document.getElementById('subjectFilter').value;
+
+    if(!subject) return alert("Please select a subject!");
+
+    try {
+        const response = await fetch(`/admin/api/results-data?class=${studentClass}&subject=${subject}`);
+        currentData = await response.json();
+        renderTable(currentData);
+    } catch (err) {
+        alert("Error loading data from database.");
+    }
+}
+
+function renderTable(data) {
+    const body = document.getElementById('resultsBody');
+    body.innerHTML = '';
+
+    if(data.length === 0) {
+        body.innerHTML = '<tr><td colspan="5" style="text-align:center;">No records found.</td></tr>';
+        return;
+    }
+
+    data.forEach(row => {
+        const displayScore = row.weighted_score !== null ? row.weighted_score : "---";
+        const rawDisplay = row.score !== null ? `${row.score}/${row.total}` : '<span class="not-taken">Not Taken</span>';
+
+        body.innerHTML += `
+            <tr>
+                <td>${row.admission_no}</td>
+                <td>${row.surname}</td>
+                <td>${row.class}</td>
+                <td>${rawDisplay}</td>
+                <td><span class="score-badge">${displayScore}</span></td>
+            </tr>
+        `;
+    });
+}
+
+function filterTable() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = currentData.filter(row => 
+        row.surname.toLowerCase().includes(searchTerm) || 
+        row.admission_no.toLowerCase().includes(searchTerm)
+    );
+    renderTable(filtered);
+}
+
+function resetFilters() {
+    document.getElementById('subjectFilter').value = "";
+    document.getElementById('searchInput').value = "";
+    currentData = [];
+    document.getElementById('resultsBody').innerHTML = '<tr><td colspan="5" style="text-align:center; color:#7f8c8d;">Select criteria and click View Results</td></tr>';
+}
+
+// SERVER-SIDE EXCEL EXPORT (DIRECT TO FOLDER)
+async function exportToExcel() {
+    if(currentData.length === 0) return alert("No data to export! Load results first.");
+    
+    const term = document.getElementById('termFilter').value;
+    const studentClass = document.getElementById('classFilter').value;
+    const subject = document.getElementById('subjectFilter').value;
+    const status = document.getElementById('statusMsg');
+
+    status.style.display = 'inline';
+    status.style.color = 'var(--warning)';
+    status.innerText = "⏳ Saving to folder...";
+
+    try {
+        const response = await fetch('/admin/save-excel-to-folder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                term: term,
+                class: studentClass,
+                subject: subject,
+                data: currentData
+            })
+        });
+
+        const result = await response.json();
+
+        if(result.success) {
+            status.style.color = 'var(--success)';
+            status.innerText = "✅ Successfully saved to your Report Card folder!";
+            setTimeout(() => { status.style.display = 'none'; }, 5000);
+            alert(`File saved to: ${term}/${studentClass}`);
+        } else {
+            throw new Error(result.message);
+        }
+    } catch (err) {
+        status.style.color = 'var(--danger)';
+        status.innerText = "❌ Error: Could not save file.";
+        console.error(err);
+        alert("Failed to save to folder. Is the server running?");
+    }
+}
+
+function exportToPDF() {
+    if(currentData.length === 0) return alert("No data to export!");
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const studentClass = document.getElementById('classFilter').value;
+    const subject = document.getElementById('subjectFilter').value;
+
+    doc.setFontSize(16);
+    doc.text("TLMPS CBT Result Archive", 14, 20);
+    doc.setFontSize(10);
+    doc.text(`Subject: ${subject} | Class: ${studentClass} | Date: ${new Date().toLocaleDateString()}`, 14, 28);
+
+    const tableRows = currentData.map(row => [
+        row.admission_no,
+        row.surname,
+        row.class,
+        row.score !== null ? `${row.score}/${row.total}` : 'ABSENT',
+        row.weighted_score !== null ? row.weighted_score : '0'
+    ]);
+
+    doc.autoTable({
+        startY: 35,
+        head: [['Adm No', 'Surname', 'Class', 'Raw', 'MCQ (30)']],
+        body: tableRows,
+        theme: 'grid'
+    });
+
+    doc.save(`${studentClass}_${subject}_Archive.pdf`);
+}
+</script>
+</body>
+</html>

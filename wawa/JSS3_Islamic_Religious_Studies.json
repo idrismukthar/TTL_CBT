@@ -1,0 +1,130 @@
+{
+  "subject": "Islamic Religious Studies",
+  "duration": 20,
+  "questions": [
+    {
+      "text": "What is the literal meaning of Islam?",
+      "image": "",
+      "options": [
+        "The religion of Muhammad",
+        "The religion of Muslims",
+        "Total submission to the will of Allah",
+        "The act of following the word of God"
+      ],
+      "correct": 2
+    },
+    {
+      "text": "We have _______ pillars of Faith (Iman).",
+      "image": "",
+      "options": ["2", "4", "6", "8"],
+      "correct": 2
+    },
+    {
+      "text": "The belief in 'Al-Qadar' means belief in ________.",
+      "image": "",
+      "options": ["Angels", "Divine Destiny", "The Prophets", "The Day of Judgment"],
+      "correct": 1
+    },
+    {
+      "text": "The third pillar of Islam is ________.",
+      "image": "",
+      "options": ["Salat", "Hajj", "Zakat", "Sawm"],
+      "correct": 2
+    },
+    {
+      "text": "Which Prophet is known as 'Khalilullah' (The Friend of Allah)?",
+      "image": "",
+      "options": ["Prophet Musa", "Prophet Ibrahim", "Prophet Isa", "Prophet Nuh"],
+      "correct": 1
+    },
+    {
+      "text": "The Sunnah of the Prophet (SAW) refers to his ________.",
+      "image": "",
+      "options": ["Wealth", "Physical appearance", "Words and actions", "Family tree"],
+      "correct": 2
+    },
+    {
+      "text": "How many months are in the Islamic (Hijri) calendar?",
+      "image": "",
+      "options": ["10", "11", "12", "13"],
+      "correct": 2
+    },
+    {
+      "text": "What is the first month of the Islamic calendar?",
+      "image": "",
+      "options": ["Ramadan", "Muharram", "Rajab", "Dhul-Hijjah"],
+      "correct": 1
+    },
+    {
+      "text": "The migration from Makkah to Madinah is called ________.",
+      "image": "",
+      "options": ["Hajj", "Umrah", "Hijrah", "Jihad"],
+      "correct": 2
+    },
+    {
+      "text": "Identify this specific part of the Hajj ritual shown in the image.",
+      "image": "/exam_images/1766230769258.png",
+      "options": ["Tawaf", "Sa'y", "Stoning the Jamarat", "Standing at Arafat"],
+      "correct": 0
+    },
+    {
+      "text": "Which angel will blow the trumpet (Sur) on the Day of Resurrection?",
+      "image": "",
+      "options": ["Jibril", "Mikail", "Israfil", "Malik"],
+      "correct": 2
+    },
+    {
+      "text": "The Quran was revealed over a period of ________ years.",
+      "image": "",
+      "options": ["10", "13", "23", "40"],
+      "correct": 2
+    },
+    {
+      "text": "Which Surah is referred to as 'The Heart of the Quran'?",
+      "options": ["Al-Baqarah", "Yasin", "Al-Ikhlas", "Al-Fatihah"],
+      "correct": 1
+    },
+    {
+      "text": "The prayer performed during the lunar eclipse is called ________.",
+      "image": "",
+      "options": ["Salat al-Kusuf", "Salat al-Khusuf", "Salat al-Istisqa", "Salat al-Witr"],
+      "correct": 1
+    },
+    {
+      "text": "Who was the mother of Prophet Isa (AS)?",
+      "image": "",
+      "options": ["Aminah", "Asiyah", "Maryam", "Khadijah"],
+      "correct": 2
+    },
+    {
+      "text": "The city where the Prophet (SAW) was born is ________.",
+      "image": "",
+      "options": ["Madinah", "Jerusalem", "Makkah", "Taif"],
+      "correct": 2
+    },
+    {
+      "text": "What is the meaning of 'Halal'?",
+      "image": "",
+      "options": ["Forbidden", "Lawful/Permissible", "Disliked", "Obligatory"],
+      "correct": 1
+    },
+    {
+      "text": "The first female martyr in Islam was ________.",
+      "image": "",
+      "options": ["Aishah", "Sumayyah", "Fatimah", "Safiyyah"],
+      "correct": 1
+    },
+    {
+      "text": "Which Caliph compiled the Quran into a single book (Mushaf)?",
+      "image": "",
+      "options": ["Abu Bakr", "Umar", "Uthman", "Ali"],
+      "correct": 2
+    },
+    {
+      "text": "The greeting of peace in Islam is ________.",
+      "image": "",
+      "options": ["Good morning", "Assalamu Alaikum", "Ahlan wa Sahlan", "Marhaba"],
+      "correct": 1
+    }
+  ]
+}

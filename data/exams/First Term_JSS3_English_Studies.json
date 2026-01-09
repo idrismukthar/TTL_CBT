@@ -1,0 +1,126 @@
+{
+  "subject": "English Studies",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "Choose the correctly spelled word.",
+      "options": ["Accommodation", "Acomodation", "Accomodation", "Acommodaton"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Identify the figure of speech in: 'The wind whispered through the trees.'",
+      "options": ["Simile", "Metaphor", "Personification", "Irony"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "What is the passive voice of: 'The boy kicked the ball'?",
+      "options": ["The ball is kicked by the boy", "The ball was kicked by the boy", "The ball kicks the boy", "The ball had been kicked"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Choose the appropriate conjunction: 'He worked hard ________ he failed the exam.'",
+      "options": ["And", "Because", "But", "So"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Identify the noun clause in: 'What he said was true.'",
+      "options": ["What he said", "Was true", "He said", "True"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a synonym for 'Huge'?",
+      "options": ["Tiny", "Gigantic", "Heavy", "Small"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Choose the correct antonym (opposite) for 'Fragile'.",
+      "options": ["Weak", "Strong", "Soft", "Broken"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Identify the underlined part of speech: 'She runs <u>quickly</u>.'",
+      "options": ["Adjective", "Noun", "Adverb", "Verb"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Pick the correctly punctuated sentence.",
+      "options": ["where are you going", "Where are you going.", "Where are you going?", "Where are you going!"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which of these is an example of an Auxiliary Verb?",
+      "options": ["Go", "Eat", "Can", "Sleep"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Choose the correct preposition: 'He is interested ________ music.'",
+      "options": ["On", "In", "With", "By"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Change to indirect speech: He said, 'I am tired.'",
+      "options": ["He said that he is tired", "He said that he was tired", "He says he is tired", "He said he am tired"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "What type of sentence is: 'Stop that noise!'",
+      "options": ["Declarative", "Interrogative", "Imperative", "Exclamatory"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Identify the subject in the sentence: 'The old man slept soundly.'",
+      "options": ["Slept soundly", "Old man", "The old man", "Man"],
+      "correct": 2,
+      "image": ""
+    },
+    {
+      "text": "Which word is a homophone for 'Meat'?",
+      "options": ["Meet", "Met", "Mete", "Mated"],
+      "correct": 0,
+      "image": ""
+    },
+    {
+      "text": "Choose the correct option: 'Each of the boys ________ a prize.'",
+      "options": ["Have", "Has", "Having", "Are"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "What is the meaning of the idiom: 'A piece of cake'?",
+      "options": ["Something tasty", "Something very easy", "A birthday gift", "A hard task"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Which of these is a prefix that means 'against'?",
+      "options": ["Pre-", "Anti-", "Post-", "Sub-"],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Choose the correctly capitalized sentence.",
+      "options": ["i live in lagos, nigeria.", "I live in Lagos, Nigeria.", "i live in Lagos, nigeria.", "I live In Lagos, Nigeria."],
+      "correct": 1,
+      "image": ""
+    },
+    {
+      "text": "Identify the adjective in: 'The brave soldier fought well.'",
+      "options": ["Soldier", "Brave", "Fought", "Well"],
+      "correct": 1,
+      "image": ""
+    }
+  ]
+}

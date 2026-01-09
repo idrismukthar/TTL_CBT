@@ -1,0 +1,236 @@
+{
+  "subject": "Home Economics",
+  "duration": 30,
+  "questions": [
+    {
+      "text": "Which of these is a primary source of Vitamin C?",
+      "image": null,
+      "options": [
+        "Egg",
+        "Oranges",
+        "Bread",
+        "Meat"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "The process of keeping the body and surroundings clean is called?",
+      "image": null,
+      "options": [
+        "Cooking",
+        "Hygiene",
+        "Management",
+        "Textiles"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Which of these is used for removing dirt from clothes?",
+      "image": null,
+      "options": [
+        "Oil",
+        "Detergent",
+        "Sand",
+        "Ink"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Proteins are body-building foods. Which of these is a source of protein?",
+      "image": null,
+      "options": [
+        "Yam",
+        "Sugar",
+        "Beans",
+        "Butter"
+      ],
+      "correct": 2
+    },
+    {
+      "text": "Which kitchen tool is used for draining water from boiled rice?",
+      "image": null,
+      "options": [
+        "Knife",
+        "Colander",
+        "Grater",
+        "Whisk"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "The room where food is prepared and cooked is the?",
+      "image": null,
+      "options": [
+        "Bedroom",
+        "Laundry",
+        "Kitchen",
+        "Lounge"
+      ],
+      "correct": 2
+    },
+    {
+      "text": "Which of these is an example of a natural fiber?",
+      "image": null,
+      "options": [
+        "Nylon",
+        "Cotton",
+        "Polyester",
+        "Plastic"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "What is the first step in treating a minor burn?",
+      "image": null,
+      "options": [
+        "Apply hot oil",
+        "Rub with sand",
+        "Run under cool water",
+        "Apply pepper"
+      ],
+      "correct": 2
+    },
+    {
+      "text": "A person who buys and uses goods and services is a?",
+      "image": null,
+      "options": [
+        "Seller",
+        "Consumer",
+        "Producer",
+        "Manager"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Which of these is NOT a method of food preservation?",
+      "image": null,
+      "options": [
+        "Smoking",
+        "Salting",
+        "Freezing",
+        "Dancing"
+      ],
+      "correct": 3
+    },
+    {
+      "text": "An example of a stitch used in sewing is?",
+      "image": null,
+      "options": [
+        "Running stitch",
+        "Walking stitch",
+        "Jumping stitch",
+        "Climbing stitch"
+      ],
+      "correct": 0
+    },
+    {
+      "text": "What do we call the act of planning for the family's needs?",
+      "image": null,
+      "options": [
+        "Home Management",
+        "Market survey",
+        "Washing",
+        "Sweeping"
+      ],
+      "correct": 0
+    },
+    {
+      "text": "Which of these is a vegetable?",
+      "image": null,
+      "options": [
+        "Apple",
+        "Spinach",
+        "Rice",
+        "Millet"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "A balanced diet contains ____ classes of food?",
+      "image": null,
+      "options": [
+        "Two",
+        "Four",
+        "Six",
+        "Ten"
+      ],
+      "correct": 2
+    },
+    {
+      "text": "Which of these is used for protecting the finger while sewing?",
+      "image": null,
+      "options": [
+        "Needle",
+        "Thimble",
+        "Scissors",
+        "Tape measure"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Carbohydrates provide the body with?",
+      "image": null,
+      "options": [
+        "Sickness",
+        "Energy",
+        "Sleep",
+        "Blood"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Dirty environments can attract pests like?",
+      "image": null,
+      "options": [
+        "Butterfly",
+        "Cockroaches",
+        "Goldfish",
+        "Birds"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Ironing clothes helps to?",
+      "image": null,
+      "options": [
+        "Make them dirty",
+        "Remove wrinkles",
+        "Change the color",
+        "Make them wet"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Which of these is a snack?",
+      "image": null,
+      "options": [
+        "Pounded yam",
+        "Chin-chin",
+        "Soup",
+        "Porridge"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "Adolescence is a period of transition between?",
+      "image": null,
+      "options": [
+        "Birth and Death",
+        "Childhood and Adulthood",
+        "Morning and Night",
+        "Eating and Sleeping"
+      ],
+      "correct": 1
+    },
+    {
+      "text": "what is the name of your class teacher ?",
+      "options": [
+        "wariz",
+        "waris",
+        "wareez",
+        "waryz"
+      ],
+      "correct": 0
+    }
+  ]
+}
