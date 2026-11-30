@@ -1,176 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTL | Live Exam Monitor</title>
-    <style>
-        :root { 
-            --primary: #2c3e50; 
-            --accent: #3498db; 
-            --success: #2ecc71; 
-            --bg: #f4f7f6;
-            --text: #333;
-        }
-        
-        body { 
-            font-family: 'Segoe UI', sans-serif; 
-            background: var(--bg); 
-            color: var(--text);
-            margin: 0;
-            padding: 20px; 
-        }
-
-        .container { max-width: 900px; margin: 0 auto; }
-
-        .header-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .live-card { 
-            background: white; 
-            border-radius: 15px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
-            overflow: hidden;
-        }
-
-        .card-title {
-            padding: 20px;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            font-size: 1.4em;
-        }
-
-        .status-dot { 
-            height: 12px; 
-            width: 12px; 
-            background-color: var(--success); 
-            border-radius: 50%; 
-            margin-right: 12px; 
-            box-shadow: 0 0 8px var(--success);
-            animation: blink 1.5s infinite; 
-        }
-
-        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-
-        .stats-badge {
-            background: var(--primary);
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            font-weight: bold;
-        }
-
-        .table-header { 
-            display: grid; 
-            grid-template-columns: 1fr 1.5fr 1.5fr 1fr; 
-            padding: 15px 20px; 
-            background: #f8f9fa; 
-            font-weight: bold;
-            color: #7f8c8d;
-            text-transform: uppercase;
-            font-size: 0.8em;
-            letter-spacing: 1px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .student-row { 
-            display: grid; 
-            grid-template-columns: 1fr 1.5fr 1.5fr 1fr; 
-            padding: 18px 20px; 
-            border-bottom: 1px solid #f1f1f1; 
-            align-items: center; 
-            transition: background 0.2s;
-        }
-
-        .student-row:hover { background: #fdfdfd; }
-
-        .adm-no { font-family: monospace; font-weight: bold; color: var(--accent); font-size: 1.1em; }
-        .surname { font-weight: 600; text-transform: uppercase; }
-        
-        .subject-tag { 
-            background: #ebf5fb; 
-            color: var(--accent); 
-            padding: 6px 12px; 
-            border-radius: 6px; 
-            font-size: 0.85em; 
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        .active-label {
-            color: var(--success);
-            font-weight: bold;
-            font-size: 0.85em;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .empty-state { padding: 50px; text-align: center; color: #95a5a6; font-style: italic; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLMPS | Live Exam Monitor</title>
+  <link rel="stylesheet" href="/styles/tlmps-admin.css">
+  <style>
+    .monitor-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .live-table { min-width: 620px; }
+    .monitor-error { color: var(--danger); }
+    .live-status.disconnected { color: #b45309; }
+    .live-status.disconnected::before { background: #f59e0b; }
+    .live-status.completed { color: var(--slate-mid); }
+    .live-status.completed::before { background: #94a3b8; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header-flex">
-            <h2 class="card-title"><span class="status-dot"></span> Live Students</h2>
-            <div class="stats-badge" id="activeCount">0 Online</div>
-        </div>
+  <%- include("partials/admin_header", { user, current: "live", subtitle: "Live Exam Monitor" }) %>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Live Exam Monitor</h1>
+        <p>View students currently making progress on their examinations.</p>
+      </div>
+    </section>
 
-        <div class="live-card">
-            <div class="table-header">
-                <div>Adm. No</div>
-                <div>Student Name</div>
-                <div>Current Subject</div>
-                <div>Status</div>
-            </div>
-            
-            <div id="liveList">
-                <div class="empty-state">No students are currently active...</div>
-            </div>
-        </div>
-    </div>
+    <section class="card">
+      <div class="monitor-heading">
+        <h2 class="section-title" style="flex:1;margin-bottom:0">Live Student Activity</h2>
+        <span class="pill active" id="activeCount" aria-live="polite">Checking status…</span>
+      </div>
+      <p class="helper">This page refreshes every five seconds. Students without a heartbeat for 60 seconds appear disconnected; completed sessions remain visible for 30 minutes.</p>
+      <div class="table-wrap">
+        <table class="data-table live-table">
+          <thead>
+            <tr><th>Admission Number</th><th>Student</th><th>Current Subject</th><th>Status</th></tr>
+          </thead>
+          <tbody id="liveList">
+            <tr><td class="empty-state" colspan="4">Loading active exam sessions…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="monitorMessage" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
 
-    <script>
-        async function updateLiveMonitor() {
-            try {
-                const res = await fetch('/admin/api/live-status');
-                const students = await res.json();
-                const list = document.getElementById('liveList');
-                const countBadge = document.getElementById('activeCount');
+  <script>
+    const liveList = document.getElementById("liveList");
+    const countBadge = document.getElementById("activeCount");
+    const monitorMessage = document.getElementById("monitorMessage");
 
-                countBadge.innerText = `${students.length} Student${students.length !== 1 ? 's' : ''} Online`;
+    async function updateLiveMonitor() {
+      try {
+        const response = await fetch("/admin/api/live-status");
+        if (!response.ok) throw new Error("Could not retrieve live exam activity.");
+        const students = await response.json();
+        if (!Array.isArray(students)) throw new Error("The live activity response was invalid.");
 
-                if (students.length === 0) {
-                    list.innerHTML = '<div class="empty-state">No active exam sessions currently detected.</div>';
-                    return;
-                }
+        const online = students.filter(student => student.status === "Active").length;
+        const disconnected = students.filter(student => student.status === "Disconnected").length;
+        const completed = students.filter(student => student.status === "Completed").length;
+        countBadge.textContent = `${online} online · ${disconnected} disconnected · ${completed} completed`;
+        monitorMessage.textContent = "";
+        liveList.replaceChildren();
 
-                let html = '';
-                students.forEach(s => {
-                    html += `
-                        <div class="student-row">
-                            <div class="adm-no">${s.admission_no}</div>
-                            <div class="surname">${s.surname}</div>
-                            <div><span class="subject-tag">${s.current_subject || 'Loading...'}</span></div>
-                            <div class="active-label">● ACTIVE</div>
-                        </div>
-                    `;
-                });
-                list.innerHTML = html;
-
-            } catch (e) { 
-                console.error("Monitor refresh failed:", e); 
-            }
+        if (students.length === 0) {
+          const row = liveList.insertRow();
+          const cell = row.insertCell();
+          cell.colSpan = 4;
+          cell.className = "empty-state";
+          cell.textContent = "No active exam sessions are currently detected.";
+          return;
         }
 
-        setInterval(updateLiveMonitor, 5000);
-        updateLiveMonitor();
-    </script>
+        students.forEach((student) => {
+          const row = liveList.insertRow();
+          [student.admission_no, student.surname, student.current_subject || "Loading…"].forEach((value) => {
+            const cell = row.insertCell();
+            cell.textContent = value || "—";
+          });
+          const statusCell = row.insertCell();
+          const status = document.createElement("span");
+          status.className = `live-status ${(student.status || "Disconnected").toLowerCase()}`;
+          status.textContent = student.status || "Disconnected";
+          statusCell.appendChild(status);
+        });
+      } catch (error) {
+        countBadge.textContent = "Status unavailable";
+        monitorMessage.className = "form-message monitor-error";
+        monitorMessage.textContent = `${error.message} Retrying in five seconds.`;
+      }
+    }
+
+    updateLiveMonitor();
+    setInterval(updateLiveMonitor, 5000);
+  </script>
 </body>
 </html>

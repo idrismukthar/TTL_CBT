@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLMPS | Subjects</title>
+  <link rel="stylesheet" href="/styles/tlmps-admin.css">
+  <style>
+    .subject-form { display: grid; grid-template-columns: minmax(220px, 2fr) minmax(180px, 1fr) minmax(140px, .7fr) auto; gap: 12px; align-items: end; }
+    .subject-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .subject-table-wrap { overflow-x: auto; }
+    .subject-table { width: 100%; border-collapse: collapse; }
+    .subject-table th, .subject-table td { padding: 11px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+    .subject-table th { color: var(--muted); font-size: 10px; letter-spacing: .6px; text-transform: uppercase; }
+    .subject-table td:last-child, .subject-table th:last-child { text-align: right; }
+    .subject-actions { display: flex; justify-content: flex-end; align-items: center; gap: 7px; }
+    .unit-form { display: flex; gap: 6px; align-items: center; }
+    .unit-form input { width: 64px; min-height: 34px; padding: 5px 8px; }
+    .subject-message { min-height: 20px; margin: 12px 0 0; font-weight: 600; }
+    .subject-message.error { color: var(--danger); }
+    .subject-message.success { color: #15803d; }
+    @media (max-width: 760px) {
+      .subject-form, .subject-columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <%- include("partials/admin_header", { user, current: "subjects", subtitle: "Subject Manager" }) %>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Subject Manager</h1>
+        <p>Register the subjects your school offers. Class-level subject lists are used by exam setup, activation, results, and student exam access.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Add a subject</h2>
+      <form id="addSubjectForm" class="subject-form">
+        <div class="field">
+          <label class="field-label" for="subjectName">Subject name</label>
+          <input class="field-input" type="text" id="subjectName" name="subject_name" maxlength="80" placeholder="e.g. Mathematics" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="subjectLevel">Level</label>
+          <select class="field-input" id="subjectLevel" name="level_category" required>
+            <option value="JSS">Junior Secondary (JSS)</option>
+            <option value="SSS">Senior Secondary (SSS)</option>
+          </select>
+        </div>
+        <div class="field" id="unitWeightField">
+          <label class="field-label" for="subjectUnitWeight">Units (SSS)</label>
+          <input class="field-input" type="number" id="subjectUnitWeight" name="unit_weight" min="1" max="6" value="1" disabled>
+        </div>
+        <button class="button button-primary" type="submit">Add subject</button>
+      </form>
+      <p class="helper">JSS subjects are shared across JSS1–JSS3; SSS subjects are shared across SSS1–SSS3. The same subject name can be registered separately at both levels.</p>
+      <p id="subjectMessage" class="subject-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="subject-columns">
+      <% [
+        { level: "JSS", title: "Junior Secondary (JSS)" },
+        { level: "SSS", title: "Senior Secondary (SSS)" }
+      ].forEach(group => {
+        const levelSubjects = subjects.filter(subject => subject.level_category === group.level);
+      %>
+        <section class="card">
+          <h2 class="section-title"><%= group.title %> <span class="pill"><%= levelSubjects.length %></span></h2>
+          <div class="subject-table-wrap">
+            <table class="subject-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <% if (group.level === "SSS") { %><th>Units</th><% } %>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (!levelSubjects.length) { %>
+                  <tr><td colspan="<%= group.level === 'SSS' ? 3 : 2 %>" class="muted">No subjects registered yet.</td></tr>
+                <% } %>
+                <% levelSubjects.forEach(subject => { %>
+                  <tr data-subject-row="<%= subject.id %>">
+                    <td><%= subject.name %></td>
+                    <% if (group.level === "SSS") { %>
+                      <td>
+                        <form class="unit-form" data-unit-form="<%= subject.id %>">
+                          <input class="field-input" type="number" name="unit_weight" value="<%= subject.unit_weight || 1 %>" min="1" max="6" aria-label="Units for <%= subject.name %>">
+                          <button class="button button-quiet button-small" type="submit" aria-label="Save units for <%= subject.name %>">Save</button>
+                        </form>
+                      </td>
+                    <% } %>
+                    <td>
+                      <div class="subject-actions">
+                        <button class="button button-danger button-small" type="button" data-delete-subject="<%= subject.id %>">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      <% }); %>
+    </section>
+    <p class="helper">Deleting a subject removes it from new subject choices and prevents new papers for that level. Existing student records, submissions, and results are retained.</p>
+  </main>
+
+  <script>
+    const subjectMessage = document.getElementById("subjectMessage");
+    const addSubjectForm = document.getElementById("addSubjectForm");
+    const subjectLevel = document.getElementById("subjectLevel");
+    const subjectUnitWeight = document.getElementById("subjectUnitWeight");
+
+    function showSubjectMessage(text, success = false) {
+      subjectMessage.textContent = text;
+      subjectMessage.className = `subject-message ${success ? "success" : "error"}`;
+    }
+
+    function updateUnitField() {
+      const isSenior = subjectLevel.value === "SSS";
+      subjectUnitWeight.disabled = !isSenior;
+      document.getElementById("unitWeightField").hidden = !isSenior;
+    }
+
+    subjectLevel.addEventListener("change", updateUnitField);
+    updateUnitField();
+
+    addSubjectForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try {
+        const response = await fetch("/admin/subjects", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(addSubjectForm))
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          showSubjectMessage(result.message || "The subject could not be added.");
+          return;
+        }
+        showSubjectMessage(result.message, true);
+        window.location.reload();
+      } catch (error) {
+        showSubjectMessage(error.message || "The subject could not be added. Check the connection and try again.");
+      }
+    });
+
+    document.querySelectorAll("[data-unit-form]").forEach((form) => {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const response = await fetch(`/admin/subjects/${form.dataset.unitForm}/unit-weight`, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form))
+          });
+          const result = await response.json();
+          showSubjectMessage(result.message || "Subject units could not be updated.", response.ok && result.success);
+        } catch (error) {
+          showSubjectMessage(error.message || "Subject units could not be updated. Check the connection and try again.");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-delete-subject]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const row = button.closest("[data-subject-row]");
+        const name = row.querySelector("td").textContent.trim();
+        if (!window.confirm(`Remove ${name} from this level? Existing student records and results will be kept.`)) return;
+        button.disabled = true;
+        try {
+          const response = await fetch(`/admin/subjects/${button.dataset.deleteSubject}`, { method: "DELETE" });
+          const result = await response.json();
+          if (!response.ok || !result.success) {
+            button.disabled = false;
+            showSubjectMessage(result.message || "The subject could not be deleted.");
+            return;
+          }
+          row.remove();
+          const count = button.closest(".card").querySelector(".section-title .pill");
+          count.textContent = Math.max(0, Number(count.textContent) - 1);
+          showSubjectMessage(result.message, true);
+        } catch (error) {
+          button.disabled = false;
+          showSubjectMessage(error.message || "The subject could not be deleted. Check the connection and try again.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

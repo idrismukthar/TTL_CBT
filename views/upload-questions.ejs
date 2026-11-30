@@ -41,17 +41,14 @@
             <div class="form-row">
                 <div class="form-group">
                     <label>Subject</label>
-                    <select name="subject" required>
+                    <select name="subject" data-subject-class="className" data-placeholder="-- Select Subject --" required disabled>
                         <option value="">-- Select Subject --</option>
-                        <% subjects.forEach(sub => { %>
-                            <option value="<%= sub %>"><%= sub %></option>
-                        <% }) %>
                     </select>
                 </div>
                 
                 <div class="form-group">
                     <label>Target Class</label>
-                    <select name="className" required>
+                    <select id="className" name="className" required>
                         <option value="">-- Select Class --</option>
                         <option value="JSS1">JSS 1</option>
                         <option value="JSS2">JSS 2</option>
@@ -92,6 +89,7 @@
     </div>
 </div>
 
+<script src="/scripts/subject-dropdowns.js"></script>
 </body>
 </html>
 <% } %>

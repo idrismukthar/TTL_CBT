@@ -1,49 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TLMPS | Student Login</title>
-    <style>
-        body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #2c3e50, #34495e); font-family: 'Segoe UI', sans-serif; }
-        .login-card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); width: 100%; max-width: 400px; text-align: center; }
-        .logo { width: 120px; margin-bottom: 20px; }
-        h2 { color: #2c3e50; margin-bottom: 20px; font-size: 22px; }
-        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
-        button { width: 100%; padding: 14px; background: purple; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
-        button:hover { background: greenyellow; transform: translateY(-2px); }
-        .error { color: #e74c3c; background: #fdeaea; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 14px; border: 1px solid #f5c2c2; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLMPS | Student Login</title>
+  <link rel="stylesheet" href="/styles/tlmps-student.css">
 </head>
-<body>
-    <div class="login-card">
-        <img src="/passports/tlmps_llogo.png" alt="School Logo" class="logo">
-        <h2>Student Login Portal</h2>
-        
-        <% if (error) { %> 
-            <div class="error"><%= error %></div> 
-        <% } %>
+<body class="student-login-page">
+  <div class="login-shell">
+    <section class="login-brand" aria-label="School information">
+      <img src="/passports/tlmps_llogo.png" alt="TLMPS logo">
+      <div>
+        <h1>The Leaders Memorial Private School</h1>
+        <p>Computer-Based Testing Portal</p>
+      </div>
+      <small>Secure examination access</small>
+    </section>
+    <main class="login-card">
+      <h2>Student Sign In</h2>
+      <p class="intro">Enter your details exactly as they appear on your school record.</p>
+      <% if (error) { %>
+        <div class="login-error" role="alert"><%= error %></div>
+      <% } %>
+      <form action="/login" method="POST" autocomplete="off">
+        <label for="admissionNo">Admission number</label>
+        <input id="admissionNo" type="text" name="admission_no" autocomplete="off" required>
 
-        <form action="/login" method="POST">
-            <input type="text" name="admission_no" placeholder="Admission Number" required>
-            <input type="text" name="surname" placeholder="Surname (UPPERCASE)" required style="text-transform: uppercase;">
-            
-            <select name="student_class" required>
-                <option value="">-- Select Your Class --</option>
-                <optgroup label="Junior Secondary">
-                    <option value="JSS1">JSS 1</option>
-                    <option value="JSS2">JSS 2</option>
-                    <option value="JSS3">JSS 3</option>
-                </optgroup>
-                <optgroup label="Senior Secondary">
-                    <option value="SSS1">SSS 1</option>
-                    <option value="SSS2">SSS 2</option>
-                    <option value="SSS3">SSS 3</option>
-                </optgroup>
-            </select>
-            
-            <button type="submit">LOGIN TO START</button>
-        </form>
-    </div>
+        <label for="studentSurname">Surname</label>
+        <input id="studentSurname" type="text" name="surname" autocomplete="off" required style="text-transform: uppercase;">
+
+        <label for="studentClass">Class</label>
+        <select id="studentClass" name="student_class" required>
+          <option value="">Select your class</option>
+          <optgroup label="Junior Secondary">
+            <option value="JSS1">JSS 1</option>
+            <option value="JSS2">JSS 2</option>
+            <option value="JSS3">JSS 3</option>
+          </optgroup>
+          <optgroup label="Senior Secondary">
+            <option value="SSS1">SSS 1</option>
+            <option value="SSS2">SSS 2</option>
+            <option value="SSS3">SSS 3</option>
+          </optgroup>
+        </select>
+        <button class="login-submit" type="submit">Sign in to dashboard</button>
+      </form>
+    </main>
+  </div>
 </body>
 </html>

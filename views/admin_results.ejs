@@ -1,47 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>TTL Admin | Results Manager</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TLMPS | Results Manager</title>
+    <link rel="stylesheet" href="/styles/tlmps-admin.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
-
     <style>
-        :root { --primary: #2c3e50; --success: #27ae60; --accent: #3498db; --danger: #e74c3c; --warning: #f39c12; }
-        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; }
-        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 1200px; margin: auto; }
-        
-        .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr) auto auto auto; gap: 10px; background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; align-items: end; }
-        
-        .search-container { margin-bottom: 20px; }
-        #searchInput { width: 100%; padding: 12px 15px; border-radius: 8px; border: 2px solid #ddd; font-size: 1rem; box-sizing: border-box; }
-
-        label { display: block; font-size: 0.8em; color: #7f8c8d; margin-bottom: 5px; font-weight: bold; }
-        select, button { padding: 10px; border-radius: 6px; border: 1px solid #ddd; font-weight: bold; cursor: pointer; height: 42px; transition: 0.3s; }
-        
-        .btn-load { background: var(--accent); color: white; border: none; }
-        .btn-export { background: var(--success); color: white; border: none; }
-        .btn-pdf { background: var(--danger); color: white; border: none; }
-        .btn-reset { background: #95a5a6; color: white; border: none; }
-        button:hover { opacity: 0.8; transform: translateY(-2px); }
-        
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
-        th { background: var(--primary); color: white; padding: 12px; text-align: left; position: sticky; top: 0; }
-        td { padding: 12px; border-bottom: 1px solid #eee; }
-        tr:hover { background: #f9f9f9; }
-        .score-badge { background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
-        .not-taken { color: #95a5a6; font-style: italic; font-size: 0.9em; }
-
-        /* Status Toast for Excel Saving */
-        #statusMsg { font-weight: bold; margin-left: 10px; display: none; }
+        .score-badge { display: inline-flex; padding: 5px 9px; border-radius: 8px; color: #15803d; background: #ecfdf5; font-weight: 700; }
+        .not-taken { color: var(--muted); font-style: italic; font-size: 12px; }
+        #statusMsg { font-weight: 700; }
+        .answer-audit-button, .verify-scorecard-button { min-height: 34px; border: 1px solid var(--purple-light); border-radius: 8px; padding: 7px 10px; background: #fff; color: var(--purple); cursor: pointer; font-weight: 700; }
+        .answer-audit-button:disabled { opacity: .5; cursor: not-allowed; }
+        .scorecard-verifier { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+        .scorecard-verifier p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 13px; }
+        #verifyScorecardStatus { font-weight: 700; }
+        #verifyScorecardStatus.error { color: var(--danger); }
+        #verifyScorecardStatus.success { color: #15803d; }
+        #contextBanner { padding: 14px; margin-bottom: 16px; border: 1px solid #d7c4ef; border-radius: 10px; color: var(--purple); background: #f7f2fc; font-weight: 700; text-align: center; }
+        #resultsTable th { color: var(--purple); background: #f1f5f9; }
+        #resultsTable td { color: var(--slate-mid); }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <h2>📊 Broad Sheet & Results Manager</h2>
-    <p>Filter, Search, and Export Results directly to <strong>aReport_card</strong> folders.</p>
+<%- include("partials/admin_header", { user, current: "results", subtitle: "Results Manager" }) %>
+<main class="page-shell">
+<section class="hero">
+    <div class="hero-content">
+        <h1>Results Manager</h1>
+        <p>Review, search, and export examination results for the selected term, class, and subject.</p>
+    </div>
+</section>
+<section class="card content-card">
+    <h2 class="section-title">Broad Sheet &amp; Results</h2>
 
-    <div class="filter-bar">
+    <div class="results-filter">
         <div>
             <label>TERM</label>
             <select id="termFilter">
@@ -60,28 +55,29 @@
         </div>
 
         <div>
-            <label>SUBJECT</label>
-            <select id="subjectFilter">
-                <option value="">-- Select Subject --</option>
-                <% subjects.forEach(sub => { %>
-                    <option value="<%= sub.name %>"><%= sub.name %></option>
-                <% }) %>
+            <label>SUBJECT (Select to Load)</label>
+            <select id="subjectFilter" data-subject-class="classFilter" data-placeholder="-- Select Subject --" onchange="fetchResults()" disabled>
+                <option value="">Choose a class first</option>
             </select>
         </div>
 
-        <button onclick="fetchResults()" class="btn-load">🔍 VIEW</button>
-        <button onclick="exportToExcel()" class="btn-export">📂 SAVE TO FOLDER</button>
-        <button onclick="exportToPDF()" class="btn-pdf">📄 PDF ARCHIVE</button>
-        <button onclick="resetFilters()" class="btn-reset">🔄 RESET</button>
+        <!-- VIEW BUTTON REMOVED (Auto-load enabled) -->
+        <button onclick="exportToExcel()" class="btn-export">Save to Folder</button>
+        <button onclick="exportToPDF()" class="btn-pdf">PDF Archive</button>
+        <button onclick="resetFilters()" class="btn-reset">Reset</button>
     </div>
+
+    <!-- NEW: DYNAMIC CONTEXT BANNER -->
+    <div id="contextBanner" style="display:none"></div>
 
     <span id="statusMsg"></span>
 
     <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Quick search by name or admission number..." onkeyup="filterTable()">
+        <input class="results-search" type="search" id="searchInput" placeholder="Search by name or admission number..." oninput="filterTable()">
     </div>
+    <p class="helper">Question-level audits are available for submissions recorded after this feature was enabled. Earlier result totals remain available, but their per-question answers were not retained.</p>
 
-    <div id="resultsTableContainer">
+    <div id="resultsTableContainer" class="scroll-table">
         <table id="resultsTable">
             <thead>
                 <tr>
@@ -90,27 +86,73 @@
                     <th>Class</th>
                     <th>Raw Score</th>
                     <th>Weighted (30)</th>
+                    <th>Answer Audit</th>
                 </tr>
             </thead>
             <tbody id="resultsBody">
-                <tr><td colspan="5" style="text-align:center; color:#7f8c8d;">Select criteria and click View Results</td></tr>
+                <tr><td colspan="6" style="text-align:center; color:#7f8c8d;">Select criteria and click View Results</td></tr>
             </tbody>
         </table>
     </div>
-</div>
+    <div class="scorecard-verifier">
+        <strong>Verify an exported scorecard</strong>
+        <input id="scorecardFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        <button id="verifyScorecardButton" class="verify-scorecard-button" type="button">Verify file</button>
+        <span id="verifyScorecardStatus" role="status" aria-live="polite"></span>
+        <p>Signed reports are tamper-evident. Upload a report here to check that its answers and score have not been changed.</p>
+    </div>
+    </section>
+</main>
 
+<script src="/scripts/subject-dropdowns.js"></script>
 <script>
 let currentData = [];
+// TRACK WHAT IS ACTUALLY ON SCREEN
+let loadedContext = { term: "", class: "", subject: "" };
+
+document.getElementById('subjectFilter').addEventListener('subjectoptionsloaded', () => {
+    if (document.getElementById('subjectFilter').value) fetchResults();
+});
+
+document.getElementById('classFilter').addEventListener('change', () => {
+    currentData = [];
+    loadedContext = { term: "", class: "", subject: "" };
+    document.getElementById('contextBanner').style.display = 'none';
+    document.getElementById('resultsBody').innerHTML =
+        '<tr><td colspan="6" style="text-align:center; color:#7f8c8d;">Choose a subject for this class.</td></tr>';
+});
+document.getElementById('termFilter').addEventListener('change', () => {
+    if (document.getElementById('subjectFilter').value) fetchResults();
+});
 
 async function fetchResults() {
     const studentClass = document.getElementById('classFilter').value;
     const subject = document.getElementById('subjectFilter').value;
 
-    if(!subject) return alert("Please select a subject!");
+    if(!subject) return; // Silent return if no subject selected yet
 
     try {
-        const response = await fetch(`/admin/api/results-data?class=${studentClass}&subject=${subject}`);
-        currentData = await response.json();
+        const response = await fetch(
+            `/admin/api/results-data?class=${encodeURIComponent(studentClass)}&subject=${encodeURIComponent(subject)}&term=${encodeURIComponent(document.getElementById('termFilter').value)}`
+        );
+        const result = await response.json();
+        if (!response.ok || !Array.isArray(result)) {
+            throw new Error(result.message || "Results could not be loaded for this class and subject.");
+        }
+        currentData = result;
+
+        // Update valid context only after successful fetch
+        loadedContext = {
+             term: document.getElementById('termFilter').value,
+             class: studentClass,
+             subject: subject
+        };
+
+        // Show Vibrant Banner
+        const banner = document.getElementById('contextBanner');
+        banner.style.display = 'block';
+        banner.textContent = `Viewing ${subject} for ${studentClass}, ${loadedContext.term.replace('_', ' ').toUpperCase()}`;
+
         renderTable(currentData);
     } catch (err) {
         alert("Error loading data from database.");
@@ -119,34 +161,62 @@ async function fetchResults() {
 
 function renderTable(data) {
     const body = document.getElementById('resultsBody');
-    body.innerHTML = '';
+    body.replaceChildren();
 
     if(data.length === 0) {
-        body.innerHTML = '<tr><td colspan="5" style="text-align:center;">No records found.</td></tr>';
+        const row = body.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 6;
+        cell.className = 'empty-state';
+        cell.textContent = 'No records found.';
         return;
     }
 
     data.forEach(row => {
-        const displayScore = row.weighted_score !== null ? row.weighted_score : "---";
-        const rawDisplay = row.score !== null ? `${row.score}/${row.total}` : '<span class="not-taken">Not Taken</span>';
+        const tableRow = body.insertRow();
+        [row.admission_no, row.surname, row.class].forEach(value => {
+            tableRow.insertCell().textContent = value || '—';
+        });
 
-        body.innerHTML += `
-            <tr>
-                <td>${row.admission_no}</td>
-                <td>${row.surname}</td>
-                <td>${row.class}</td>
-                <td>${rawDisplay}</td>
-                <td><span class="score-badge">${displayScore}</span></td>
-            </tr>
-        `;
+        const rawScore = tableRow.insertCell();
+        if (row.score !== null && row.score !== undefined) {
+            rawScore.textContent = `${row.score}/${row.total}`;
+        } else {
+            rawScore.textContent = 'Not Taken';
+            rawScore.className = 'not-taken';
+        }
+
+        const weightedScore = tableRow.insertCell();
+        const badge = document.createElement('span');
+        badge.className = 'score-badge';
+        badge.textContent = row.weighted_score !== null && row.weighted_score !== undefined
+            ? row.weighted_score
+            : '---';
+        weightedScore.appendChild(badge);
+
+        const auditCell = tableRow.insertCell();
+        if (row.result_id) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'answer-audit-button';
+            button.textContent = row.answer_available ? 'See answers · Excel' : 'Unavailable';
+            button.disabled = !row.answer_available;
+            button.title = row.answer_available
+                ? 'Download the signed question-by-question answer audit'
+                : 'Question-level answers were not retained for this older submission';
+            button.addEventListener('click', () => downloadScorecard(row));
+            auditCell.appendChild(button);
+        } else {
+            auditCell.textContent = '—';
+        }
     });
 }
 
 function filterTable() {
     const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = currentData.filter(row => 
-        row.surname.toLowerCase().includes(searchTerm) || 
-        row.admission_no.toLowerCase().includes(searchTerm)
+    const filtered = currentData.filter(row =>
+        String(row.surname || '').toLowerCase().includes(searchTerm) ||
+        String(row.admission_no || '').toLowerCase().includes(searchTerm)
     );
     renderTable(filtered);
 }
@@ -154,21 +224,77 @@ function filterTable() {
 function resetFilters() {
     document.getElementById('subjectFilter').value = "";
     document.getElementById('searchInput').value = "";
+    document.getElementById('contextBanner').style.display = 'none'; // Hide banner
     currentData = [];
-    document.getElementById('resultsBody').innerHTML = '<tr><td colspan="5" style="text-align:center; color:#7f8c8d;">Select criteria and click View Results</td></tr>';
+    document.getElementById('resultsBody').innerHTML = '<tr><td colspan="6" style="text-align:center; color:#7f8c8d;">Select criteria and click View Results</td></tr>';
 }
+
+async function downloadScorecard(row) {
+    const { term, class: studentClass, subject } = loadedContext;
+    try {
+        const query = new URLSearchParams({ term, class: studentClass, subject });
+        const response = await fetch(`/admin/api/student-scorecard/${encodeURIComponent(row.result_id)}?${query}`);
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.message || 'The answer audit could not be downloaded.');
+        }
+        const blob = await response.blob();
+        const contentDisposition = response.headers.get('Content-Disposition') || '';
+        const filenameMatch = contentDisposition.match(/filename="([^"]+)"/i);
+        const link = document.createElement('a');
+        const objectUrl = URL.createObjectURL(blob);
+        link.href = objectUrl;
+        link.download = filenameMatch ? filenameMatch[1] : 'student_answer_audit.xlsx';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch (error) {
+        alert(error.message || 'The signed answer audit could not be downloaded.');
+    }
+}
+
+document.getElementById('verifyScorecardButton').addEventListener('click', async () => {
+    const fileInput = document.getElementById('scorecardFile');
+    const status = document.getElementById('verifyScorecardStatus');
+    const button = document.getElementById('verifyScorecardButton');
+    if (!fileInput.files.length) {
+        status.className = 'error';
+        status.textContent = 'Choose a scorecard file first.';
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('scorecard', fileInput.files[0]);
+    button.disabled = true;
+    status.className = '';
+    status.textContent = 'Checking signature…';
+    try {
+        const response = await fetch('/admin/api/verify-scorecard', {
+            method: 'POST',
+            body: formData
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Scorecard verification failed.');
+        status.className = result.valid ? 'success' : 'error';
+        status.textContent = result.message;
+    } catch (error) {
+        status.className = 'error';
+        status.textContent = error.message || 'Scorecard verification failed.';
+    } finally {
+        button.disabled = false;
+    }
+});
 
 // SERVER-SIDE EXCEL EXPORT (DIRECT TO FOLDER)
 async function exportToExcel() {
     if(currentData.length === 0) return alert("No data to export! Load results first.");
-    
-    const term = document.getElementById('termFilter').value;
-    const studentClass = document.getElementById('classFilter').value;
-    const subject = document.getElementById('subjectFilter').value;
+
+    // SAFETY: Use the variables from the LAST SUCCESSFUL LOAD, not the dropdowns
+    const { term, class: studentClass, subject } = loadedContext;
+
     const status = document.getElementById('statusMsg');
 
     status.style.display = 'inline';
-    status.style.color = 'var(--warning)';
+    status.style.color = 'var(--purple-mid)';
     status.innerText = "⏳ Saving to folder...";
 
     try {
@@ -186,7 +312,7 @@ async function exportToExcel() {
         const result = await response.json();
 
         if(result.success) {
-            status.style.color = 'var(--success)';
+            status.style.color = '#15803d';
             status.innerText = "✅ Successfully saved to your Report Card folder!";
             setTimeout(() => { status.style.display = 'none'; }, 5000);
             alert(`File saved to: ${term}/${studentClass}`);

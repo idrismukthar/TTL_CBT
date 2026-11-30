@@ -1,0 +1,64 @@
+<section id="bulkUploadSection" class="hidden" aria-labelledby="bulkUploadTitle">
+  <h2 class="section-title" id="bulkUploadTitle">Upload Bulk Questions for Excel</h2>
+  <p class="page-intro">Prepare questions in the Excel template and upload them directly into the exam library.</p>
+
+  <div class="upload-instructions">
+    <strong>How to prepare and upload your questions</strong>
+    <ol>
+      <li>Select the term, class, subject, and exam duration below.</li>
+      <li>Download the Excel template. Keep the column headings unchanged.</li>
+      <li>Enter one question per row. Fill in <strong>Question</strong> and all four answer columns: <strong>A</strong>, <strong>B</strong>, <strong>C</strong>, and <strong>D</strong>.</li>
+      <li>In <strong>Correct_Index</strong>, enter a number for the correct option: <strong>0 for A</strong>, <strong>1 for B</strong>, <strong>2 for C</strong>, or <strong>3 for D</strong>. For example, if option C is correct, type <strong>2</strong>—not the letter C.</li>
+      <li><strong>Image_URL</strong> is optional; leave it blank if the question has no image.</li>
+      <li>Save the completed workbook as an <strong>.xlsx</strong> file, choose it below, then select <strong>Convert &amp; Deploy Exam</strong>.</li>
+    </ol>
+    <p class="helper">Remove the example row before entering your questions. The workbook will be rejected if any question row is missing question text, an answer option, or a valid correct-answer number.</p>
+  </div>
+
+  <div class="control-grid" style="margin-top:18px">
+    <div class="field">
+      <label class="field-label" for="bulkAcademicSession">Academic session</label>
+      <select class="field-input" id="bulkAcademicSession">
+        <% academicSessions.forEach(session => { %>
+          <option value="<%= session %>" <%= session === currentAcademicSession ? "selected" : "" %>><%= session %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="bulkTerm">Term</label>
+      <select class="field-input" id="bulkTerm">
+        <option value="First Term">First Term</option>
+        <option value="Second Term">Second Term</option>
+        <option value="Third Term">Third Term</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="bulkClass">Class</label>
+      <select class="field-input" id="bulkClass">
+        <option value="JSS1">JSS 1</option><option value="JSS2">JSS 2</option><option value="JSS3">JSS 3</option>
+        <option value="SSS1">SSS 1</option><option value="SSS2">SSS 2</option><option value="SSS3">SSS 3</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="bulkSubject">Subject</label>
+      <select class="field-input" id="bulkSubject" data-subject-class="bulkClass" data-placeholder="Select a subject" required disabled>
+        <option value="">Choose a class first</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="bulkDuration">Exam duration (minutes)</label>
+      <input class="field-input" type="number" id="bulkDuration" min="1" max="300" value="40" required>
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:14px">
+    <label class="field-label" for="bulkExcelFile">Completed Excel workbook</label>
+    <input class="upload-file" type="file" id="bulkExcelFile" accept=".xlsx" required>
+  </div>
+
+  <div class="action-row" style="margin-top:14px">
+    <button id="downloadBulkTemplate" type="button" class="button button-primary">Download Excel Template</button>
+    <button id="deployBulkExam" type="button" class="button button-cta">Convert &amp; Deploy Exam</button>
+  </div>
+  <p id="bulkUploadMessage" class="form-message" role="status" aria-live="polite"></p>
+</section>

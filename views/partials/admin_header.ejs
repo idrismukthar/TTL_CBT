@@ -1,0 +1,48 @@
+<script>
+  if (localStorage.getItem("tlmps-admin-theme") === "dark") {
+    document.documentElement.dataset.theme = "dark";
+  }
+</script>
+<header class="topbar">
+  <a class="brand" href="<%= user.role === 'superadmin' ? '/admin' : '/setter' %>">
+    <img src="/passports/tlmps_llogo.png" alt="TLMPS logo">
+    <span class="brand-copy">
+      <strong>The Leaders Memorial Private School</strong>
+      <span>Computer-Based Testing · <%= subtitle %></span>
+    </span>
+  </a>
+  <nav class="main-nav" aria-label="Administration">
+    <% if (user.role === "superadmin") { %>
+      <a class="nav-link" href="/admin" <%= current === "control" ? 'aria-current="page"' : "" %>>Exam Control</a>
+      <a class="nav-link" href="/admin/live" <%= current === "live" ? 'aria-current="page"' : "" %>>Live Monitor</a>
+      <a class="nav-link" href="/admin/results" <%= current === "results" ? 'aria-current="page"' : "" %>>Results</a>
+      <a class="nav-link" href="/admin/subjects" <%= current === "subjects" ? 'aria-current="page"' : "" %>>Subjects</a>
+      <a class="nav-link" href="/admin/staff" <%= current === "staff" ? 'aria-current="page"' : "" %>>Staff Accounts</a>
+    <% } %>
+    <a class="nav-link" href="/setter" <%= current === "setter" ? 'aria-current="page"' : "" %>>Question Setter</a>
+    <a class="nav-link" href="/staff/account" <%= current === "account" ? 'aria-current="page"' : "" %>>My Account</a>
+    <button id="adminThemeToggle" class="nav-action theme-toggle" type="button" aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+      <span class="theme-toggle-label">Dark mode</span>
+    </button>
+    <a class="nav-action" href="/teacher-logout">Sign Out</a>
+  </nav>
+</header>
+<script>
+  (() => {
+    const themeToggle = document.getElementById("adminThemeToggle");
+    const isDark = document.documentElement.dataset.theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.querySelector(".theme-toggle-icon").textContent = isDark ? "☀️" : "🌙";
+    themeToggle.querySelector(".theme-toggle-label").textContent = isDark ? "Light mode" : "Dark mode";
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem("tlmps-admin-theme", nextTheme);
+      const nextIsDark = nextTheme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(nextIsDark));
+      themeToggle.querySelector(".theme-toggle-icon").textContent = nextIsDark ? "☀️" : "🌙";
+      themeToggle.querySelector(".theme-toggle-label").textContent = nextIsDark ? "Light mode" : "Dark mode";
+    });
+  })();
+</script>

@@ -1,185 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard | TTL</title>
-    <style>
-        :root { 
-            --primary: #2c3e50; 
-            --accent: #3498db; 
-            --success: #27ae60; 
-            --danger: #e74c3c; 
-            --text-muted: #7f8c8d;
-            --bg-body: #f0f2f5;
-        }
-        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: var(--bg-body); margin: 0; padding: 20px; color: #333; }
-        
-        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; }
-        
-        /* Header Section */
-        .header { 
-            background: linear-gradient(135deg, var(--primary) 0%, #34495e 100%); 
-            color: white; 
-            padding: 40px; 
-            display: flex; 
-            align-items: center; 
-            gap: 35px; 
-            border-bottom: 5px solid var(--accent);
-        }
-
-        /* Round Passport Fix */
-        .profile-img { 
-            width: 140px; 
-            height: 140px; 
-            border-radius: 50%; 
-            border: 4px solid rgba(255,255,255,0.4); 
-            object-fit: cover; 
-            background: #fff; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        
-        .student-info { flex: 1; }
-        .student-info .welcome-text { font-size: 0.9em; opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; display: block; }
-        .student-info h1 { margin: 0 0 10px 0; font-size: 2em; font-weight: 800; line-height: 1.2; }
-        
-        .details-row { display: flex; gap: 20px; margin-top: 15px; }
-        .detail-item { background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 8px; font-size: 0.9em; }
-        .detail-item strong { color: var(--accent); margin-right: 5px; }
-
-        /* Content Section */
-        .content { padding: 40px; }
-        .section-header { margin-bottom: 30px; text-align: center; }
-        .section-header h2 { color: var(--primary); margin-bottom: 10px; font-size: 1.5em; }
-        
-        .malpractice-warning { 
-            background: #fff5f5; 
-            border: 1px solid #feb2b2; 
-            padding: 15px; 
-            border-radius: 10px; 
-            margin-bottom: 30px; 
-        }
-        .malpractice-warning marquee { font-weight: bold; color: var(--danger); }
-
-        .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        
-        .subject-card { 
-            background: #ffffff;
-            border: 2px solid #f0f0f0; 
-            border-radius: 15px; 
-            padding: 25px; 
-            display: flex; 
-            flex-direction: column;
-            gap: 15px;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .subject-card:hover { 
-            border-color: var(--accent); 
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            transform: translateY(-5px);
-        }
-        
-        .subject-meta { display: flex; justify-content: space-between; align-items: center; }
-        .subject-name { color: var(--primary); font-weight: 700; font-size: 1.2em; }
-        
-        .start-btn { 
-            background: var(--success); 
-            color: white; 
-            border: none; 
-            padding: 12px; 
-            border-radius: 10px; 
-            cursor: pointer; 
-            text-decoration: none; 
-            font-size: 0.9em; 
-            font-weight: 700; 
-            text-align: center;
-            transition: 0.2s; 
-        }
-        .start-btn:hover { background: #219150; transform: scale(1.02); }
-        
-        .no-exams { 
-            text-align: center; 
-            color: var(--text-muted); 
-            padding: 80px 20px; 
-            border: 3px dashed #e2e8f0; 
-            border-radius: 20px; 
-            grid-column: 1 / -1;
-        }
-
-        .footer { 
-            margin-top: 50px; 
-            padding: 20px 40px; 
-            background: #f8f9fa; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-        }
-        .logout-btn { color: var(--danger); text-decoration: none; font-weight: bold; padding: 10px 20px; border: 1px solid var(--danger); border-radius: 8px; transition: 0.3s; }
-        .logout-btn:hover { background: var(--danger); color: white; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLMPS | Student Dashboard</title>
+  <link rel="stylesheet" href="/styles/tlmps-student.css">
 </head>
-<body>
-
-<div class="container">
-    <div class="header">
-        <img src="/passports/<%= student.url || 'default.jfif' %>" 
-             alt="Student" 
-             class="profile-img"
-             onerror="this.src='https://ui-avatars.com/api/?name=<%= student.surname %>+<%= student.l_name %>&background=random&color=fff&size=128'">
-        
-        <div class="student-info">
-            <span class="welcome-text">Student Examination Portal</span>
-            <h1><%= student.surname %> <%= student.m_name %> <%= student.l_name %></h1>
-            
-            <div class="details-row">
-                <div class="detail-item"><strong>Admission Number:</strong> <%= student.admission_no %></div>
-                <div class="detail-item"><strong>CLASS:</strong> <%= student.class %></div>
-            </div>
-        </div>
+<body class="student-dashboard-page" data-greeting="<%= student.m_name || student.l_name || 'there' %>">
+  <header class="student-topbar">
+    <div class="student-brand">
+      <img src="/passports/tlmps_llogo.png" alt="TLMPS logo">
+      <div>
+        <strong>The Leaders Memorial Private School</strong>
+        <span>Student Examination Portal</span>
+      </div>
     </div>
+    <a class="student-logout" href="/logout">Sign out</a>
+  </header>
 
-    <div class="content">
-        <div class="section-header">
-            <h2>Available Examination Papers</h2>
-            <p>Select Only One (1) Subject you're having right now.</p>
-        </div>
+  <main class="dashboard-shell">
+    <section class="student-profile" aria-label="Student information">
+      <img src="/passports/<%= student.url || 'default.jfif' %>" alt="<%= student.surname %>" onerror="this.style.display='none'">
+      <div>
+        <h1><%= student.surname %> <%= student.m_name || '' %> <%= student.l_name || '' %></h1>
+        <p>Admission number: <strong><%= student.admission_no %></strong></p>
+      </div>
+      <div class="profile-class">
+        <span>Class</span>
+        <strong><%= student.class %></strong>
+      </div>
+    </section>
 
-        <div class="malpractice-warning">
-            <marquee scrollamount="10">🛑 WARNING: EXAMINATION MALPRACTICE IS A SERIOUS OFFENCE. OFFENDERS WILL FACE IMMEDIATE DISCIPLINARY ACTION!</marquee>
-        </div>
-
-        <div class="subject-grid">
-            <% if(availableExams && availableExams.length > 0) { 
-                   availableExams.forEach(subject => { %>
-                <div class="subject-card">
-                    <div class="subject-meta">
-                        <div class="subject-name"><%= subject %></div>
-                        <span style="font-size: 1.5em;">📖</span>
-                    </div>
-                    <a href="/start-exam/<%= subject %>" 
-                       class="start-btn" 
-                       onclick="return confirm('Hello <%= student.l_name %>, are you ready to start <%= subject %>?\n\nYou cannot restart once you begin!')">
-                       START EXAMINATION
-                    </a>
-                </div>
-            <% }); 
-               } else { %>
-                <div class="no-exams">
-                    <div style="font-size: 4em; margin-bottom: 15px;">⏳</div>
-                    <h3>No Active Papers</h3>
-                    <p>Contact the admin immediately that Exam for <strong><%= student.class %></strong> is missing.</p>
-                </div>
-            <% } %>
-        </div>
-    </div>
-
-    <div class="footer">
-        <span style="font-size: 0.85em; color: var(--text-muted);">
-    © <script>document.write(new Date().getFullYear())</script> TTL CBT Examination System
-</span>
-        <a href="/logout" class="logout-btn">Log Out</a>
-    </div>
-</div>
-
+    <section class="dashboard-card">
+      <h2>Available examination papers</h2>
+      <p>Choose one paper and confirm before the timer begins.</p>
+      <div class="warning-strip">EXAMINATION MALPRACTICE IS A SERIOUS OFFENCE. DO NOT LEAVE THE EXAMINATION PAGE ONCE YOU START.</div>
+      <div class="subject-grid">
+        <% if (availableExams && availableExams.length > 0) { %>
+          <% availableExams.forEach(paper => { %>
+            <article class="subject-card">
+              <strong><%= paper.subject %></strong>
+              <% if (paper.term) { %>
+                <span><%= paper.term.replace("_", " ") %></span>
+              <% } %>
+              <% if (paper.unavailable) { %>
+                <span class="subject-unavailable">Paper unavailable. Contact the administrator.</span>
+              <% } else { %>
+                <a href="/start-exam/<%= encodeURIComponent(paper.subject) %>?paperId=<%= encodeURIComponent(paper.paperId || '') %>"
+                   class="exam-start-link"
+                   data-subject="<%= paper.subject %>"
+                   data-duration="<%= paper.durationMinutes %>"
+                   data-resume="<%= paper.hasAttempt %>">
+                  <%= paper.hasAttempt ? 'Resume exam' : 'Start examination' %>
+                </a>
+              <% } %>
+            </article>
+          <% }); %>
+        <% } else { %>
+          <div class="no-exams">
+            <strong>No active examination papers</strong>
+            Contact the administrator if an examination should be available for <%= student.class %>.
+          </div>
+        <% } %>
+      </div>
+    </section>
+  </main>
+  <script>
+    const studentGreetingName = document.body.dataset.greeting;
+    document.querySelectorAll(".exam-start-link").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const action = link.dataset.resume === "true" ? "resume" : "start";
+        const confirmation =
+          `Hi ${studentGreetingName}, are you ready to ${action} ${link.dataset.subject} examination now?\n` +
+          `This paper lasts ${link.dataset.duration} minutes. The timer starts once you click "OK".`;
+        if (window.confirm(confirmation)) window.location.href = link.href;
+      });
+    });
+  </script>
 </body>
 </html>

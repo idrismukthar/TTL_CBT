@@ -33,7 +33,7 @@
         <form action="/admin/toggle-exam" method="POST" style="display:grid; grid-template-columns: 1fr 2fr 1fr; gap:15px; background: #f8f9fa; padding: 20px; border-radius: 8px;">
             <div>
                 <label style="display:block; font-size: 0.8rem; font-weight: bold; margin-bottom: 5px;">CLASS</label>
-                <select name="studentClass" style="width: 100%;" required>
+                <select id="toggleClass" name="studentClass" style="width: 100%;" required>
                     <option value="JSS1">JSS 1</option>
                     <option value="JSS2">JSS 2</option>
                     <option value="JSS3">JSS 3</option>
@@ -45,11 +45,8 @@
             
             <div>
                 <label style="display:block; font-size: 0.8rem; font-weight: bold; margin-bottom: 5px;">SUBJECT</label>
-                <select name="subject" style="width: 100%;" required>
+                <select name="subject" data-subject-class="toggleClass" data-placeholder="-- Choose Subject --" style="width: 100%;" required disabled>
                     <option value="">-- Choose Subject --</option>
-                    <% subjects.forEach(sub => { %>
-                        <option value="<%= sub.name %>"><%= sub.name %></option>
-                    <% }) %>
                 </select>
             </div>
             
@@ -105,5 +102,6 @@
             </tbody>
         </table>
     </div>
+    <script src="/scripts/subject-dropdowns.js"></script>
 </body>
 </html>

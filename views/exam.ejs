@@ -1,320 +1,647 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title><%= exam.subject %> Exam for <%= student.l_name %> </title>
-    <script>
-        window.MathJax = {
-            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
-            startup: { typeset: false } 
-        };
-    </script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
-    <style>
-        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; height: 100vh; background: #f0f2f5; overflow: hidden; user-select: none; }
-        .sidebar { width: 300px; background: white; border-right: 1px solid #ddd; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
-        .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
-        .q-box { width: 40px; height: 40px; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; font-weight: bold; transition: 0.2s; }
-        .answered { background: #27ae60 !important; color: white; border-color: #27ae60; }
-        .flagged { background: red !important; color: white; border-color: #e67e22; }
-        .current { border: 3px solid #3498db; transform: scale(1.1); box-shadow: 0 0 10px rgba(52, 152, 219, 0.5); }
-        
-        .main-exam { flex: 1; padding: 40px; position: relative; overflow-y: auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; background: #2c3e50; color: white; padding: 15px 30px; margin: -40px -40px 40px -40px; position: sticky; top: 0; z-index: 10; }
-        .question-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); min-height: 350px; }
-        
-        .option-item { display: flex; align-items: center; padding: 15px; border: 2px solid #eee; margin-bottom: 12px; border-radius: 8px; cursor: pointer; transition: 0.2s; }
-        .option-item:hover { background: #f0f7ff; border-color: #3498db; }
-        .option-item.selected { background: #e1f0ff; border-color: #3498db; font-weight: bold; }
-        .opt-letter { width: 30px; height: 30px; background: #2c3e50; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-weight: bold; }
-        .option-item input { display: none; }
-
-        .controls { margin-top: 30px; display: flex; gap: 15px; }
-        .controls button { padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; border: 1px solid #ddd; }
-        #timer { font-size: 1.5em; font-weight: bold; font-family: monospace; }
-
-        #calculator { 
-            position: fixed; top: 80px; right: 20px; width: 220px; 
-            background: #2c3e50; padding: 15px; border-radius: 10px; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 1000; display: none;
-        }
-        #calc-screen { width: 100%; height: 40px; margin-bottom: 10px; text-align: right; padding: 5px; font-size: 1.2em; border-radius: 5px; border: none; box-sizing: border-box; }
-        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-        .calc-grid button { padding: 10px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; background: #34495e; color: white; }
-
-        #reviewModal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
-        .modal-content { background: white; margin: 10% auto; padding: 30px; width: 400px; border-radius: 12px; text-align: center; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= exam.subject %> | TLMPS Examination</title>
+  <link rel="stylesheet" href="/styles/tlmps-exam.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEscapes: true
+      },
+      startup: { typeset: false },
+      options: { enableMenu: false }
+    };
+  </script>
+  <script id="MathJax-script" src="/mathjax/tex-mml-chtml.js"></script>
 </head>
-<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;"> 
-
-    <div id="reviewModal">
-        <div class="modal-content">
-            <h3>Final Submission</h3>
-            <p id="statAnswers" style="font-size: 1.1em;"></p>
-            <p><strong>You Flagged These questions for Review go back to check them:</strong> <span id="flaggedNumbers" style="color: #e67e22;"></span></p>
-            <p style="color: #666; font-size: 0.85em; margin-top: 15px;">Once submitted, you cannot change your answers!</p>
-            <div style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
-                <button onclick="closeReview()" style="padding:10px 20px; cursor:pointer; border-radius:5px; border:1px solid #ccc; background:#fff;">Go Back</button>
-                <button onclick="processFinalScore()" style="padding:10px 20px; background:#27ae60; color:white; border:none; cursor:pointer; border-radius:5px; font-weight:bold;">Confirm & Submit</button>
-            </div>
-        </div>
+<body class="exam-page" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">
+  <div class="exam-banner" role="banner">
+    <div class="exam-banner-brand">
+      <img src="/passports/tlmps_llogo.png" alt="TLMPS logo">
+      <div>
+        <strong><%= exam.subject %></strong>
+        <span><%= [student.surname, student.m_name, student.l_name].filter(Boolean).join(' ') %> · <%= student.class %> · <%= student.admission_no %></span>
+      </div>
     </div>
-
-    <div class="sidebar">
-        <div style="text-align: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px;">
-            <img src="/passports/<%= student.url || 'default.jfif' %>" alt="Student" style="width: 100px; height: 100px; border-radius: 10px; object-fit: cover; border: 2px solid #3498db;">
-            <p style="margin: 10px 0 0 0;"><strong><%= student.surname %></strong></p>
-            <p style="margin: 2px 0 0 0; font-size: 0.8em; color: #7f8c8d;"><%= student.admission_no %></p>
-            <p style="margin: 5px 0 0 0;"><%= student.m_name %> <%= student.l_name %></p>
-        </div>
-        <h3 style="margin: 0 0 10px 0; font-size: 0.9em; text-transform: uppercase; color: #7f8c8d;">Question Navigator</h3>
-        <div class="grid" id="navGrid">
-            <% exam.questions.forEach((q, i) => { %>
-                <div class="q-box" id="nav-<%= i %>" onclick="goToQuestion('<%= i %>')"><%= i + 1 %></div>
-            <% }) %>
-        </div>
-        <div style="flex-grow: 1;"></div> 
-        <button onclick="submitExam()" style="width:100%; padding:15px; background:#c0392b; color:white; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">END EXAM</button>
+    <div class="exam-banner-actions">
+      <div id="timer" class="exam-timer" aria-label="Time remaining">00:00</div>
+      <button id="navigatorToggle" class="exam-icon-button" type="button" aria-controls="examSidebar" aria-expanded="false">Questions</button>
+      <button id="calculatorToggle" class="exam-icon-button" type="button" aria-controls="calculator" aria-expanded="false">Calculator</button>
     </div>
+  </div>
 
-    <div class="main-exam">
-        <div class="header">
-            <div><strong>Subject:</strong> <%= exam.subject %></div>
-            <div id="timer">00:00</div>
-            <button onclick="toggleCalc()" style="background:rgba(255,255,255,0.2); border:1px solid white; color:white; padding:5px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">🧮 Calculator</button>
-        </div>
-
-        <div id="calculator">
-            <input type="text" id="calc-screen" readonly>
-            <div class="calc-grid">
-                <button onclick="clearCalc()" style="grid-column: span 2; background: #e67e22;">C</button>
-                <button onclick="calcInput('/')">/</button><button onclick="calcInput('*')">×</button>
-                <button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button onclick="calcInput('-')">-</button>
-                <button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button onclick="calcInput('+')">+</button>
-                <button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button>
-                <button onclick="solveCalc()" style="grid-row: span 2; background: #27ae60;">=</button>
-                <button onclick="calcInput('0')" style="grid-column: span 2;">0</button><button onclick="calcInput('.')">.</button>
-            </div>
-        </div>
-
-        <div class="question-card">
-            <h2 id="qNumber" style="font-size: 1rem; color: #3498db; margin-bottom: 20px;">Question 1</h2>
-            <div id="qContent"></div>
-            <div class="options" id="optionsContainer" style="margin-top: 30px;"></div>
-        </div>
-
-        <div class="controls">
-            <button onclick="prevQ()" id="prevBtn" style="background:#fff;">⬅️ Previous (P)</button>
-            <button onclick="flagQ()" style="background:#f39c12; color:white; border:none;">🚩 Flag (F)</button>
-            <button onclick="nextQ()" id="nextBtn" style="background:#3498db; color:white; border:none;">Next (N) ➡️</button>
-        </div>
+  <aside id="examSidebar" class="exam-sidebar" aria-label="Question navigator">
+    <div class="student-mini">
+      <img src="/passports/<%= student.url || 'default.jfif' %>" alt="<%= student.surname %>" onerror="this.style.display='none'">
+      <div>
+        <strong><%= [student.surname, student.m_name, student.l_name].filter(Boolean).join(' ') %></strong>
+        <span><%= student.admission_no %></span>
+      </div>
     </div>
+    <h2>Question navigator</h2>
+    <div class="question-grid" id="navGrid">
+      <% exam.questions.forEach((q, i) => { %>
+        <button class="q-box" id="nav-<%= i %>" type="button" data-question="<%= i %>" aria-label="Go to question <%= i + 1 %>"><%= i + 1 %></button>
+      <% }) %>
+    </div>
+    <div class="navigator-status">
+      <span><i class="answered-dot"></i> Answered</span>
+      <span><i class="flagged-dot"></i> Flagged</span>
+    </div>
+    <section class="keyboard-guide" aria-label="Keyboard answer guide">
+      <strong>Keyboard guide</strong>
+      <span><kbd>A</kbd> Answer A</span>
+      <span><kbd>B</kbd> Answer B</span>
+      <span><kbd>C</kbd> Answer C</span>
+      <span><kbd>D</kbd> Answer D</span>
+      <span><kbd>N</kbd> Next question</span>
+      <span><kbd>P</kbd> Previous question</span>
+      <span><kbd>F</kbd> Flag for review</span>
+    </section>
+    <button class="end-exam-button" type="button" onclick="submitExam()">End exam</button>
+  </aside>
 
-    <div id="exam-data-bucket" style="display:none;"><%= JSON.stringify(exam) %></div>
+  <main class="exam-main">
+    <article class="question-card">
+      <div class="question-heading">
+        <span id="qNumber">Question 1</span>
+        <button id="flagButton" class="flag-button" type="button">Flag for review</button>
+      </div>
+      <div id="qContent" class="question-content"></div>
+      <div id="optionsContainer" class="question-options"></div>
+    </article>
+    <div class="exam-controls">
+      <button id="prevBtn" type="button" class="control-quiet">Previous</button>
+      <button id="nextBtn" type="button" class="control-primary">Next</button>
+    </div>
+  </main>
 
-    <script>
-    // 1. DATA & INITIALIZATION
-    const examData = JSON.parse(document.getElementById('exam-data-bucket').innerText);
-    const storageKey = `exam_${examData.subject.replace(/\s+/g, '_')}_<%= student.admission_no %>`;
-    
-    // SERVER IS BOSS: Always take time from the server variable we passed
-    let timeLeft = Math.floor(<%= timeLeft %> / 1000); 
-    
-    let savedProgress = JSON.parse(localStorage.getItem(storageKey)) || {};
-    let currentIndex = 0;
-    let answers = savedProgress.answers || {}; 
-    let flags = {}; 
-    const letters = ['A', 'B', 'C', 'D'];
+  <div id="calculator" class="calculator-backdrop" aria-hidden="true">
+    <section class="calculator" role="dialog" aria-modal="true" aria-labelledby="calculatorTitle">
+      <div class="calculator-heading">
+        <div>
+          <strong id="calculatorTitle">Scientific calculator</strong>
+          <span>Type an expression or use the keypad</span>
+        </div>
+        <button type="button" id="calculatorClose" aria-label="Close calculator">Close</button>
+      </div>
+      <label class="calculator-label" for="calc-screen">Expression</label>
+      <input type="text" id="calc-screen" inputmode="text" autocomplete="off" spellcheck="false" maxlength="256"
+             aria-label="Type a mathematical expression" placeholder="e.g. sin(30) + sqrt(16)">
+      <div class="calculator-result"><span>Result</span><output id="calc-result" aria-live="polite"></output></div>
+      <div class="calculator-options">
+        <button type="button" id="angleModeToggle" aria-pressed="true">Angle: Degrees</button>
+      </div>
+      <div class="calc-grid" aria-label="Scientific calculator keypad">
+        <button type="button" data-calc="clear" class="calc-clear">AC</button>
+        <button type="button" data-calc="backspace" aria-label="Delete last character">⌫</button>
+        <button type="button" data-calc="(">(</button>
+        <button type="button" data-calc=")">)</button>
+        <button type="button" data-calc="sin(">sin</button>
+        <button type="button" data-calc="cos(">cos</button>
+        <button type="button" data-calc="tan(">tan</button>
+        <button type="button" data-calc="sqrt(">√</button>
+        <button type="button" data-calc="^">xʸ</button>
+        <button type="button" data-calc="pi">π</button>
+        <button type="button" data-calc="ln(">ln</button>
+        <button type="button" data-calc="log(">log</button>
+        <button type="button" data-calc="7">7</button>
+        <button type="button" data-calc="8">8</button>
+        <button type="button" data-calc="9">9</button>
+        <button type="button" data-calc="/">÷</button>
+        <button type="button" data-calc="!">x!</button>
+        <button type="button" data-calc="4">4</button>
+        <button type="button" data-calc="5">5</button>
+        <button type="button" data-calc="6">6</button>
+        <button type="button" data-calc="*">×</button>
+        <button type="button" data-calc="%">%</button>
+        <button type="button" data-calc="1">1</button>
+        <button type="button" data-calc="2">2</button>
+        <button type="button" data-calc="3">3</button>
+        <button type="button" data-calc="-">−</button>
+        <button type="button" data-calc="ans">Ans</button>
+        <button type="button" data-calc="0">0</button>
+        <button type="button" data-calc=".">.</button>
+        <button type="button" data-calc="+">+</button>
+        <button type="button" data-calc="evaluate" class="calc-equals">Calculate</button>
+      </div>
+    </section>
+  </div>
 
-    // 2. SECURITY & LOCAL STORAGE
-    window.onbeforeunload = () => { return "Are you sure? Your progress is saved."; };
+  <div id="reviewModal" class="exam-modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle" aria-hidden="true">
+    <div class="exam-modal-card">
+      <h2 id="reviewTitle">Review and submit</h2>
+      <p id="statAnswers"></p>
+      <p class="flagged-summary"><strong>Flagged questions:</strong> <span id="flaggedNumbers">None</span></p>
+      <p class="review-warning">Once submitted, you cannot change your answers.</p>
+      <div class="modal-actions">
+        <button type="button" class="control-quiet" onclick="closeReview()">Go back</button>
+        <button type="button" class="control-primary" onclick="processFinalScore()">Submit examination</button>
+      </div>
+    </div>
+  </div>
 
-    function saveToLocalStorage() {
-        localStorage.setItem(storageKey, JSON.stringify({ answers: answers }));
+  <div id="submissionOverlay" class="submission-overlay" role="status" aria-live="assertive" aria-hidden="true">
+    <div class="exam-modal-card">
+      <h2 id="submissionTitle">Submitting examination</h2>
+      <p id="submissionMessage">Please keep this page open while your answers are submitted.</p>
+      <p id="submissionAction" class="submission-action"></p>
+    </div>
+  </div>
+
+  <div id="exam-data-bucket" hidden><%= JSON.stringify(exam).replace(/</g, "\\u003c").replace(/>/g, "\\u003e") %></div>
+  <div id="progress-data-bucket" hidden><%= JSON.stringify({
+    answers: savedAnswers,
+    flags: savedFlags,
+    currentIndex: savedCurrentIndex,
+    updatedAt: progressUpdatedAt
+  }).replace(/</g, "\\u003c").replace(/>/g, "\\u003e") %></div>
+
+  <script src="/vendor/mathjs/math.js"></script>
+  <script>
+    const examData = JSON.parse(document.getElementById("exam-data-bucket").textContent);
+    const serverProgress = JSON.parse(document.getElementById("progress-data-bucket").textContent);
+    const studentAdmission = "<%= student.admission_no.replace(/"/g, '\\"') %>";
+    const storageKey = `exam_${examData.subject.replace(/\s+/g, "_")}_${studentAdmission}`;
+    let timeLeft = Math.floor(<%= timeLeft %> / 1000);
+    let localProgress = {};
+    try { localProgress = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (_) {}
+    const localProgressTimestamp = Number(localProgress.updatedAt);
+    const serverProgressTimestamp = Number(serverProgress.updatedAt);
+    const localProgressIsNewer = Number.isFinite(localProgressTimestamp) &&
+      localProgressTimestamp > serverProgressTimestamp;
+    const legacyLocalProgress = !Number.isFinite(localProgressTimestamp) &&
+      localProgress.answers && typeof localProgress.answers === "object";
+    const savedProgress = localProgressIsNewer
+      ? localProgress
+      : legacyLocalProgress
+        ? {
+            answers: { ...(serverProgress.answers || {}), ...localProgress.answers },
+            flags: [...new Set([...(serverProgress.flags || []), ...(localProgress.flags || [])])],
+            updatedAt: serverProgressTimestamp
+          }
+        : serverProgress;
+    const restoredIndex = Number(savedProgress.currentIndex);
+    let currentIndex = Number.isSafeInteger(restoredIndex) &&
+      restoredIndex >= 0 && restoredIndex < examData.questions.length
+      ? restoredIndex
+      : 0;
+    let answers = savedProgress.answers || {};
+    const flags = {};
+    (savedProgress.flags || []).forEach(index => { flags[index] = true; });
+    const letters = ["A", "B", "C", "D"];
+    let answerSavePromise = null;
+    let submissionInProgress = false;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
-    // 3. CORE EXAM FUNCTIONS
+    function hasMathText(value) {
+      const text = String(value || "");
+      return /(^|[^A-Za-z])\$[^$]+\$/.test(text) ||
+        /\\(?:frac|times|div|sqrt|sum|int|%)/.test(text);
+    }
+
+    function prepareTextForTypesetting(value) {
+      const text = String(value || "");
+      return hasMathText(text) ? text : escapeHtml(text);
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({
+          answers,
+          flags: Object.keys(flags).filter(index => flags[index]).map(Number),
+          currentIndex,
+          updatedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function typesetMath(root) {
+      if (!window.MathJax || !window.MathJax.typesetPromise) return;
+      window.MathJax.typesetPromise(root ? [root] : undefined).catch(error => {
+        console.error("MathJax typesetting failed:", error);
+      });
+    }
+
     function displayQuestion() {
-        const q = examData.questions[currentIndex];
-        const nextBtn = document.getElementById('nextBtn');
-        
-        document.getElementById('qNumber').innerText = `QUESTION ${currentIndex + 1} OF ${examData.questions.length}`;
-        
-        // Change Button Text on Last Question
-        if (currentIndex === examData.questions.length - 1) {
-            nextBtn.innerText = "FINISH & SUBMIT";
-            nextBtn.style.background = "#27ae60"; 
-        } else {
-            nextBtn.innerText = "Next (N) ➡️";
-            nextBtn.style.background = "#3498db";
-        }
+      const question = examData.questions[currentIndex];
+      document.getElementById("qNumber").textContent =
+        `QUESTION ${currentIndex + 1} OF ${examData.questions.length}`;
 
-        let questionHtml = `<div style="font-size: 1.3em; line-height:1.5;">${prepareMathText(q.text)}</div>`;
-        if (q.image) {
-            questionHtml += `<img src="/exam_images/${q.image}" style="max-width: 100%; max-height: 280px; display:block; margin: 20px 0; border: 1px solid #ddd; border-radius: 8px;">`;
-        }
-        document.getElementById('qContent').innerHTML = questionHtml;
-        
-        let optionsHtml = '';
-        q.options.forEach((opt, i) => {
-            const isSelected = (answers[currentIndex] == i) ? 'selected' : '';
-            const isChecked = (answers[currentIndex] == i) ? 'checked' : '';
-            optionsHtml += `
-                <label class="option-item ${isSelected}">
-                    <div class="opt-letter">${letters[i]}</div>
-                    <input type="radio" name="answer" value="${i}" ${isChecked} onchange="saveAnswer(${i})">
-                    <span style="font-size: 1.15em;">${prepareMathText(opt)}</span>
-                </label>`;
-        });
-        document.getElementById('optionsContainer').innerHTML = optionsHtml;
-        updateSidebarUI();
+      const qContent = document.getElementById("qContent");
+      qContent.replaceChildren();
+      const questionText = document.createElement("p");
+      questionText.className = "question-text";
+      questionText.innerHTML = prepareTextForTypesetting(question.text || "");
+      qContent.appendChild(questionText);
+      if (question.image) {
+        const image = document.createElement("img");
+        image.className = "question-image";
+        image.src = `/exam_images/${encodeURIComponent(question.image)}`;
+        image.alt = "Question illustration";
+        qContent.appendChild(image);
+      }
 
-        if (window.MathJax && (examData.subject.toUpperCase().includes("MATHEMATICS"))) {
-            MathJax.typesetPromise();
-        }
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.replaceChildren();
+      question.options.forEach((option, index) => {
+        const label = document.createElement("label");
+        label.className = `option-item${answers[currentIndex] === index ? " selected" : ""}`;
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+        radio.checked = answers[currentIndex] === index;
+        radio.addEventListener("change", () => saveAnswer(index));
+        const letter = document.createElement("span");
+        letter.className = "opt-letter";
+        letter.textContent = letters[index];
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.innerHTML = prepareTextForTypesetting(option || "");
+        label.append(radio, letter, text);
+        optionsContainer.appendChild(label);
+      });
+
+      const prevButton = document.getElementById("prevBtn");
+      const nextButton = document.getElementById("nextBtn");
+      prevButton.disabled = currentIndex === 0;
+      nextButton.textContent = currentIndex === examData.questions.length - 1
+        ? "Finish & submit"
+        : "Next";
+      nextButton.className = currentIndex === examData.questions.length - 1
+        ? "control-primary finish"
+        : "control-primary";
+      const currentQuestionFlagged = Boolean(flags[currentIndex]);
+      const flagButton = document.getElementById("flagButton");
+      flagButton.textContent = currentQuestionFlagged ? "Flagged for review" : "Flag for review";
+      flagButton.classList.toggle("flagged", currentQuestionFlagged);
+      updateNavigator();
+      typesetMath(document.querySelector(".question-card"));
     }
 
     function saveAnswer(optionIndex) {
-        if (optionIndex >= 0 && optionIndex <= 3) {
-            answers[currentIndex] = optionIndex;
-            saveToLocalStorage();
-            displayQuestion();
-            // Ping server so live monitor updates
-            fetch('/api/ping', { 
-                method: 'POST', 
-                headers: {'Content-Type': 'application/json'}, 
-                body: JSON.stringify({subject: examData.subject}) 
-            });
-        }
+      answers[currentIndex] = optionIndex;
+      saveToLocalStorage();
+      displayQuestion();
+      fetch("/api/ping", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subject: examData.subject })
+      }).catch(() => {});
+      saveAnswersToServer();
     }
 
-    function updateSidebarUI() {
-        document.querySelectorAll('.q-box').forEach((box, i) => {
-            box.classList.remove('current', 'answered', 'flagged');
-            if (i === currentIndex) box.classList.add('current');
-            if (answers[i] !== undefined) box.classList.add('answered');
-            if (flags[i]) box.classList.add('flagged');
+    function saveAnswersToServer() {
+      const progress = {
+        subject: examData.subject,
+        studentAnswers: { ...answers },
+        flags: Object.keys(flags).filter(index => flags[index]).map(Number),
+        currentIndex
+      };
+      answerSavePromise = (answerSavePromise || Promise.resolve())
+        .catch(() => null)
+        .then(() => fetch("/api/save-answers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(progress)
+        }))
+        .then(async response => {
+          const result = await response.json();
+          if (["EXAM_EXPIRED", "ALREADY_SUBMITTED"].includes(result.code)) {
+            setTimeout(() => processFinalScore({ automatic: true }), 0);
+          }
+          return result;
+        })
+        .catch(error => {
+          console.error("Answer synchronization failed:", error);
+          return null;
         });
     }
 
-    // 4. NAVIGATION
-    function nextQ() { 
-        if (currentIndex < examData.questions.length - 1) { 
-            currentIndex++; 
-            displayQuestion(); 
-        } else {
-            submitExam();
-        }
+    function updateNavigator() {
+      document.querySelectorAll(".q-box").forEach((box, index) => {
+        box.classList.toggle("current", index === currentIndex);
+        box.classList.toggle("answered", answers[index] !== undefined);
+        box.classList.toggle("flagged", Boolean(flags[index]));
+      });
     }
-    function prevQ() { if (currentIndex > 0) { currentIndex--; displayQuestion(); } }
-    function goToQuestion(i) { currentIndex = parseInt(i); displayQuestion(); }
-    function flagQ() { flags[currentIndex] = !flags[currentIndex]; updateSidebarUI(); }
 
-    // 5. SUBMISSION LOGIC
+    function nextQ() {
+      if (currentIndex < examData.questions.length - 1) {
+        currentIndex++;
+        displayQuestion();
+        saveToLocalStorage();
+        saveAnswersToServer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else submitExam();
+    }
+
+    function prevQ() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        displayQuestion();
+        saveToLocalStorage();
+        saveAnswersToServer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goToQuestion(index) {
+      currentIndex = Number(index);
+      displayQuestion();
+      saveToLocalStorage();
+      saveAnswersToServer();
+      closeNavigator();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function flagQ() {
+      flags[currentIndex] = !flags[currentIndex];
+      saveToLocalStorage();
+      document.getElementById("flagButton").textContent =
+        flags[currentIndex] ? "Flagged for review" : "Flag for review";
+      document.getElementById("flagButton").classList.toggle("flagged", Boolean(flags[currentIndex]));
+      updateNavigator();
+      saveAnswersToServer();
+    }
+
     function submitExam() {
-        // Show the review modal for manual end-exam clicks
-        const ansCount = Object.keys(answers).length;
-        const flaggedNums = Object.keys(flags).filter(k => flags[k]).map(k => parseInt(k)+1);
-        document.getElementById('statAnswers').innerText = `You have answered ${ansCount} out of ${examData.questions.length} questions.`;
-        document.getElementById('flaggedNumbers').innerText = flaggedNums.length > 0 ? flaggedNums.join(", ") : "None";
-        document.getElementById('reviewModal').style.display = 'block';
+      const answeredCount = Object.keys(answers).length;
+      const flaggedNumbers = Object.keys(flags).filter(index => flags[index]).map(index => Number(index) + 1);
+      document.getElementById("statAnswers").textContent =
+        `You have answered ${answeredCount} of ${examData.questions.length} questions.`;
+      document.getElementById("flaggedNumbers").textContent =
+        flaggedNumbers.length ? flaggedNumbers.join(", ") : "None";
+      document.getElementById("reviewModal").style.display = "flex";
+      document.getElementById("reviewModal").setAttribute("aria-hidden", "false");
     }
 
-    function closeReview() { document.getElementById('reviewModal').style.display = 'none'; }
+    function closeReview() {
+      document.getElementById("reviewModal").style.display = "none";
+      document.getElementById("reviewModal").setAttribute("aria-hidden", "true");
+    }
 
-    async function processFinalScore() {
-        window.onbeforeunload = null; 
+    function showSubmissionStatus(title, message, action) {
+      const overlay = document.getElementById("submissionOverlay");
+      overlay.style.display = "flex";
+      overlay.setAttribute("aria-hidden", "false");
+      document.getElementById("submissionTitle").textContent = title;
+      document.getElementById("submissionMessage").textContent = message;
+      document.getElementById("submissionAction").textContent = action || "";
+    }
+
+    async function processFinalScore(options = {}) {
+      if (submissionInProgress) return;
+      submissionInProgress = true;
+      closeReview();
+      showSubmissionStatus(
+        options.automatic ? "Time expired - submitting automatically" : "Submitting examination",
+        options.automatic
+          ? "The examination time has ended. Your selected answers are now being submitted and marked."
+          : "Please wait while your answers are checked and recorded.",
+        "Keep this page open and do not close or refresh it."
+      );
+
+      let attempt = 0;
+      while (attempt < 12) {
         try {
-            const response = await fetch('/submit-results', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                    subject: examData.subject, 
-                    studentAnswers: answers 
-                })
-            });
-            const res = await response.json();
-            if (res.success) {
-                localStorage.removeItem(storageKey); 
-                window.location.href = "/dashboard";
-            } else {
-                alert("Error: " + res.message);
-            }
-        } catch (err) {
-            alert("Connection lost. Please check your internet and try again.");
+          if (answerSavePromise) await answerSavePromise;
+          const response = await fetch("/submit-results", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ subject: examData.subject, studentAnswers: answers })
+          });
+          const result = await response.json();
+          if (result.success) {
+            localStorage.removeItem(storageKey);
+            showSubmissionStatus("Submission successful", "Your answers have been recorded and the examination is complete.", "Opening the student dashboard...");
+            setTimeout(() => { window.location.href = "/dashboard"; }, 1200);
+            return;
+          }
+          if (response.status === 409) {
+            showSubmissionStatus("Examination already submitted", "A previous submission for this subject is already recorded.", "Opening the dashboard...");
+            setTimeout(() => { window.location.href = "/dashboard"; }, 3000);
+            return;
+          }
+          showSubmissionStatus("Submission failed", result.message || "The server could not record this examination.", result.action || "Restore the network connection, keep this page open, and retry.");
+        } catch (_) {
+          showSubmissionStatus("Connection interrupted", "This device could not reach the examination server.", `Retrying automatically in 5 seconds (attempt ${attempt + 1} of 12).`);
         }
+        attempt++;
+        await new Promise(resolve => setTimeout(resolve, 5000));
+      }
+      submissionInProgress = false;
+      showSubmissionStatus("Submission incomplete", "The server did not receive a valid submission after several retries.", "Do not close this page. Restore the connection, then submit again.");
     }
 
-    // 6. THE UNIFIED TIMER & KEYBOARD CONTROLS
-    const mainTimer = setInterval(() => {
-        if (timeLeft <= 0) {
-            clearInterval(mainTimer);
-            window.onbeforeunload = null;
-            localStorage.removeItem(storageKey);
-            alert("Time is up! Saving your progress automatically...");
-            processFinalScore(); // Force immediate submission
-            return;
-        }
+    function closeNavigator() {
+      document.getElementById("examSidebar").classList.remove("open");
+      document.getElementById("navigatorToggle").setAttribute("aria-expanded", "false");
+    }
 
-        let mins = Math.floor(timeLeft / 60);
-        let secs = timeLeft % 60;
-        document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-        
-        if (timeLeft === 300) document.getElementById('timer').style.color = '#e74c3c';
-        timeLeft--;
-    }, 1000);
+    function toggleCalculator(show) {
+      const calculator = document.getElementById("calculator");
+      const visible = show === undefined ? calculator.getAttribute("aria-hidden") === "true" : show;
+      calculator.setAttribute("aria-hidden", String(!visible));
+      calculator.classList.toggle("open", visible);
+      document.getElementById("calculatorToggle").setAttribute("aria-expanded", String(visible));
+      if (visible) document.getElementById("calc-screen").focus();
+      else document.getElementById("calculatorToggle").focus();
+    }
 
-    // Keyboard Shortcuts (A, B, C, D, N, P, F)
-    document.addEventListener('keydown', (e) => {
-        // Don't trigger if they are typing in the calculator
-        if (document.activeElement.id === 'calc-screen') return;
-
-        const key = e.key.toLowerCase();
-        if (key === 'a') saveAnswer(0);
-        if (key === 'b') saveAnswer(1);
-        if (key === 'c') saveAnswer(2);
-        if (key === 'd') saveAnswer(3);
-        if (key === 'n' || key === 'arrowright') nextQ();
-        if (key === 'p' || key === 'arrowleft') prevQ();
-        if (key === 'f') flagQ();
+    document.getElementById("prevBtn").addEventListener("click", prevQ);
+    document.getElementById("nextBtn").addEventListener("click", nextQ);
+    document.getElementById("flagButton").addEventListener("click", flagQ);
+    document.querySelectorAll("[data-question]").forEach(button =>
+      button.addEventListener("click", () => goToQuestion(button.dataset.question))
+    );
+    document.getElementById("navigatorToggle").addEventListener("click", () => {
+      const sidebar = document.getElementById("examSidebar");
+      const opening = !sidebar.classList.contains("open");
+      sidebar.classList.toggle("open", opening);
+      document.getElementById("navigatorToggle").setAttribute("aria-expanded", String(opening));
+    });
+    document.getElementById("calculatorToggle").addEventListener("click", () =>
+      toggleCalculator(document.getElementById("calculator").getAttribute("aria-hidden") === "true")
+    );
+    document.getElementById("calculatorClose").addEventListener("click", () => toggleCalculator(false));
+    document.getElementById("calculator").addEventListener("click", event => {
+      if (event.target === event.currentTarget) toggleCalculator(false);
     });
 
-    // Heartbeat every 30s
-    setInterval(() => {
-        fetch('/api/ping', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ subject: examData.subject }) 
+    let calculatorAngleMode = "degrees";
+    let calculatorAnswer = 0;
+    const calculatorInput = document.getElementById("calc-screen");
+    const calculatorResult = document.getElementById("calc-result");
+    const allowedCalculatorFunctions = new Set([
+      "sin", "cos", "tan", "asin", "acos", "atan", "sqrt", "cbrt", "abs",
+      "ln", "log", "log10", "log2", "exp", "factorial", "floor", "ceil",
+      "round", "min", "max", "pow", "mod"
+    ]);
+    const allowedCalculatorSymbols = new Set([
+      ...allowedCalculatorFunctions, "pi", "e", "tau", "phi", "ans"
+    ]);
+
+    function insertCalculatorText(value) {
+      const start = calculatorInput.selectionStart ?? calculatorInput.value.length;
+      const end = calculatorInput.selectionEnd ?? start;
+      calculatorInput.setRangeText(value, start, end, "end");
+      calculatorInput.focus();
+    }
+
+    function evaluateCalculator() {
+      const expression = calculatorInput.value.trim();
+      if (!expression) {
+        calculatorResult.textContent = "";
+        return;
+      }
+
+      try {
+        const parsed = window.math.parse(expression);
+        let invalidNode = false;
+        parsed.traverse(node => {
+          if (!["ConstantNode", "SymbolNode", "ParenthesisNode", "OperatorNode", "FunctionNode"].includes(node.type)) {
+            invalidNode = true;
+          }
+          if (node.type === "SymbolNode" && !allowedCalculatorSymbols.has(node.name)) {
+            invalidNode = true;
+          }
         });
+        if (invalidNode) throw new Error("Use numbers, operators, constants, and scientific functions only.");
+
+        const trigValue = (fn, value) => fn(
+          calculatorAngleMode === "degrees" && typeof value === "number"
+            ? window.math.unit(value, "deg")
+            : value
+        );
+        const angleResult = fn => value => calculatorAngleMode === "degrees"
+          ? window.math.unit(fn(value), "rad").toNumber("deg")
+          : fn(value);
+        const scope = {
+          ans: calculatorAnswer,
+          sin: value => trigValue(window.math.sin, value),
+          cos: value => trigValue(window.math.cos, value),
+          tan: value => trigValue(window.math.tan, value),
+          asin: angleResult(window.math.asin),
+          acos: angleResult(window.math.acos),
+          atan: angleResult(window.math.atan),
+          ln: value => window.math.log(value),
+          log: value => window.math.log10(value),
+        };
+        const result = parsed.evaluate(scope);
+        if (typeof result !== "number" || !Number.isFinite(result)) {
+          throw new Error("The result is not a finite number.");
+        }
+        calculatorAnswer = result;
+        calculatorResult.textContent = window.math.format(result, { precision: 14 });
+      } catch (error) {
+        calculatorResult.textContent = error.message || "Invalid expression.";
+      }
+    }
+
+    document.querySelectorAll("[data-calc]").forEach(button => {
+      button.addEventListener("click", () => {
+        const value = button.dataset.calc;
+        if (value === "clear") {
+          calculatorInput.value = "";
+          calculatorResult.textContent = "";
+          calculatorAnswer = 0;
+        } else if (value === "backspace") {
+          const start = calculatorInput.selectionStart ?? calculatorInput.value.length;
+          const end = calculatorInput.selectionEnd ?? start;
+          if (start === end && start > 0) calculatorInput.setRangeText("", start - 1, end, "end");
+          else calculatorInput.setRangeText("", start, end, "end");
+          calculatorInput.focus();
+        } else if (value === "evaluate") {
+          evaluateCalculator();
+        } else {
+          insertCalculatorText(value);
+        }
+      });
+    });
+    calculatorInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        evaluateCalculator();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        toggleCalculator(false);
+      }
+    });
+    document.getElementById("angleModeToggle").addEventListener("click", event => {
+      calculatorAngleMode = calculatorAngleMode === "degrees" ? "radians" : "degrees";
+      event.currentTarget.textContent = `Angle: ${calculatorAngleMode[0].toUpperCase()}${calculatorAngleMode.slice(1)}`;
+      event.currentTarget.setAttribute("aria-pressed", String(calculatorAngleMode === "degrees"));
+      evaluateCalculator();
+    });
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      const timerElement = document.getElementById("timer");
+      timerElement.textContent = `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+      timerElement.classList.toggle("warning", timeLeft <= 300);
+    }
+
+    updateTimerDisplay();
+    const timer = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        processFinalScore({ automatic: true });
+        return;
+      }
+      updateTimerDisplay();
+      timeLeft--;
+    }, 1000);
+
+    document.addEventListener("keydown", event => {
+      const target = event.target;
+      const reviewOpen = document.getElementById("reviewModal").getAttribute("aria-hidden") === "false";
+      const calculatorOpen = document.getElementById("calculator").getAttribute("aria-hidden") === "false";
+      if ((target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) ||
+          reviewOpen || calculatorOpen || submissionInProgress || event.repeat) return;
+      const key = event.key.toLowerCase();
+      if (["a","b","c","d"].includes(key)) {
+        event.preventDefault();
+        saveAnswer(["a","b","c","d"].indexOf(key));
+      }
+      if (key === "n" || event.key === "ArrowRight") {
+        event.preventDefault();
+        nextQ();
+      }
+      if (key === "p" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        prevQ();
+      }
+      if (key === "f") {
+        event.preventDefault();
+        flagQ();
+      }
+    });
+
+    setInterval(() => {
+      fetch("/api/ping", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subject: examData.subject })
+      }).catch(() => {});
     }, 30000);
 
-    // 7. AUXILIARY (Math & Calc)
-    function prepareMathText(s) {
-        if (!s) return "";
-        const subject = examData.subject.toUpperCase();
-        if (subject.includes("MATHEMATICS") || subject.includes("FURTHER MATH")) {
-            if (/\$.*\$|\\\(|\\\)|\\\[|\\\]/.test(s)) return s;
-            if (/\\[a-zA-Z]+|[\^_{}]|\\frac|\\times|\\sqrt|\\sum|\\int/.test(s)) return `$${s}$`;
-        }
-        return s;
-    }
-
-    function toggleCalc() {
-        const c = document.getElementById('calculator');
-        c.style.display = (c.style.display === 'none' || c.style.display === '') ? 'block' : 'none';
-    }
-    function calcInput(v) { document.getElementById('calc-screen').value += v; }
-    function clearCalc() { document.getElementById('calc-screen').value = ''; }
-    function solveCalc() {
-        const screen = document.getElementById('calc-screen');
-        try { screen.value = Function('"use strict";return (' + screen.value + ')')(); } catch { screen.value = 'Error'; }
-    }
-
-    // INITIAL LOAD
     displayQuestion();
-</script>
+    if (localProgressIsNewer || legacyLocalProgress) {
+      saveAnswersToServer();
+    }
+  </script>
 </body>
 </html>

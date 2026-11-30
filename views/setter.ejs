@@ -2,55 +2,100 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>TTL Exam Setter | <%= user.surname %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TLMPS | Question Setter</title>
+    <link rel="stylesheet" href="/styles/tlmps-admin.css">
     <style>
-        :root { --primary: #2c3e50; --accent: #3498db; --success: #27ae60; --danger: #e74c3c; --bulk: #e67e22; }
-        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; color: #333; }
-        .container { max-width: 950px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 25px; }
-        .nav-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-nav { padding: 10px 18px; border-radius: 6px; font-weight: bold; border: none; cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-block; font-size: 0.9em; }
-        .btn-nav:hover { opacity: 0.8; transform: translateY(-1px); }
         .hidden { display: none; }
-        .exam-card { background: #fff; border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--accent); transition: 0.3s; }
-        .q-item { background: #f9f9f9; border: 1px solid #eee; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; border-radius: 6px; align-items: center; }
-        label { font-weight: bold; font-size: 0.85em; color: var(--primary); display: block; margin-bottom: 5px; text-transform: uppercase; }
-        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 15px; font-size: 14px; box-sizing: border-box; }
-        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .setup-box { background: #ebf5ff; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #b3d7ff; }
-        .form-box { background: #fff; padding: 25px; border: 1px solid #eee; border-radius: 8px; }
-        #imgPreview { max-width: 200px; display: block; margin: 10px 0; border-radius: 8px; }
-        .save-btn { width:100%; margin-top:30px; padding:20px; background:var(--success); color:white; border:none; border-radius:8px; font-size:1.1em; cursor:pointer; font-weight:bold; }
-        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.7em; color: white; vertical-align: middle; margin-left: 5px; }
+        .setter-shell input.hidden { display: none; }
+        .setter-shell label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+        .setter-shell input, .setter-shell select, .setter-shell textarea { display: block; width: 100%; margin-bottom: 14px; }
+        .setter-shell input[type="file"] { background: var(--white); }
+        .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .setter-shell .save-btn { width: 100%; margin-top: 20px; }
+        .setter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .setter-tabs button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--purple-mid); }
+        .library-filters-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .library-filter-field { flex: 1 1 220px; min-width: 0; }
+        .library-filter-field select { margin: 0; }
+        .library-filter-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+        .library-class-filter { margin-bottom: 16px; }
+        .library-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; }
+        .library-tabs .class-tab { flex: 0 0 auto; }
+        .library-paper-list { display: grid; gap: 8px; }
+        .setter-shell .exam-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--purple-mid); border-radius: 10px; background: var(--lilac); }
+        .library-paper-name { min-width: 0; overflow-wrap: anywhere; color: var(--slate); }
+        .library-paper-details { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+        .library-paper-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+        .library-paper-actions .button { min-height: 36px; }
+        .icon-button { display: inline-flex; align-items: center; justify-content: center; width: 38px; min-width: 38px; padding: 8px; }
+        .icon-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+        .library-message { color: var(--danger); }
+        #imgPreview { max-width: 200px; margin: 10px 0; border-radius: 10px; }
+        @media (max-width: 520px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .setter-shell .exam-card { align-items: flex-start; flex-direction: column; }
+            .library-paper-actions { width: 100%; }
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <div>
-            <h2 style="margin:0;">Exam Portal <span class="badge" style="background:<%= user.role === 'superadmin' ? '#8e44ad' : '#27ae60' %>"><%= user.role.toUpperCase() %></span></h2>
-            <p style="margin:5px 0 0 0; color:#666;">Welcome, <strong><%= user.surname %></strong></p>
-        </div>
-        <div class="nav-btns">
-            <% if (user.role === 'superadmin') { %>
-                <a href="/admin" class="btn-nav" style="background: #8e44ad; color: white;">⚙️ Panel</a>
+<%- include("partials/admin_header", { user, current: "setter", subtitle: "Question Setter" }) %>
+<main class="page-shell">
+<section class="card setter-shell">
+    <header class="setter-header">
+        <h1>Question Setter</h1>
+        <p>Welcome, <strong><%= user.full_name || user.surname %></strong>. Create and manage your examination papers.</p>
+        <div class="setter-tabs" role="group" aria-label="Question setter tools">
+            <button id="libraryTab" type="button" class="button button-primary" aria-controls="librarySection" aria-pressed="true" onclick="showLibrary()">Exam Library</button>
+            <button id="newExamTab" type="button" class="button button-cta" aria-controls="setterSection" aria-pressed="false" onclick="startFresh()">New Exam</button>
+            <% if (user.role === "superadmin") { %>
+                <button id="bulkUploadTab" type="button" class="button button-quiet" aria-controls="bulkUploadSection" aria-pressed="false" onclick="showBulkUpload()">Upload Bulk Questions for Excel</button>
+                <button id="jsonUploadTab" type="button" class="button button-quiet" aria-controls="jsonUploadSection" aria-pressed="false" onclick="showJsonUpload()">Upload Bulk Questions for Json</button>
             <% } %>
-            <a href="/admin/bulk-upload" class="btn-nav" style="background: var(--bulk); color: white;">🚀 Bulk Upload</a>
-            <button onclick="showLibrary()" class="btn-nav" style="background: var(--primary); color: white;">📚 Library</button>
-            <button onclick="startFresh()" class="btn-nav" style="background: var(--accent); color: white;">➕ New Exam</button>
-            <a href="/teacher-logout" class="btn-nav" style="background: var(--danger); color: white;">Logout</a>
         </div>
-    </div>
+    </header>
+    <div class="setter-content">
 
     <div id="librarySection">
-        <h3 style="margin-bottom: 20px; color: var(--primary);">Your Saved Exams</h3>
+        <h2 class="section-title">Your Saved Exams</h2>
+        <div class="library-filters-row">
+            <div class="library-filter-field">
+                <label class="library-filter-label" for="librarySessionFilter">Academic session</label>
+                <select id="librarySessionFilter" class="field-input">
+                    <% academicSessions.slice().reverse().forEach(session => { %>
+                        <option value="<%= session %>" <%= session === currentAcademicSession ? "selected" : "" %>><%= session %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="library-filter-field">
+                <label class="library-filter-label" for="libraryTermFilter">Term</label>
+                <select id="libraryTermFilter" class="field-input">
+                    <option value="First term">First term</option>
+                    <option value="Second term">Second term</option>
+                    <option value="Third term">Third term</option>
+                </select>
+            </div>
+        </div>
+        <div class="library-class-filter">
+            <span class="library-filter-label">Choose a class</span>
+            <div id="libraryClassTabs" class="library-tabs" role="group" aria-label="Filter papers by class"></div>
+        </div>
         <div id="examLibrary">Loading exams...</div>
     </div>
 
     <div id="setterSection" class="hidden">
         <div class="setup-box">
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div style="flex: 1;">
+                    <label>Academic session</label>
+                    <select id="examAcademicSession">
+                        <% academicSessions.forEach(session => { %>
+                            <option value="<%= session %>" <%= session === currentAcademicSession ? "selected" : "" %>><%= session %></option>
+                        <% }) %>
+                    </select>
+                </div>
                 <div style="flex: 1;">
                     <label>Term</label>
                     <select id="examTerm">
@@ -68,12 +113,9 @@
                 </div>
                 <div style="flex: 2;">
                     <label>Subject</label>
-                    <select id="subjectName">
-    <option value="">-- Choose Subject --</option>
-    <% subjects.forEach(sub => { %>
-        <option value="<%= sub.name %>"><%= sub.name %></option>
-    <% }) %>
-</select>
+                    <select id="subjectName" data-subject-class="examClass" data-placeholder="-- Choose Subject --" required disabled>
+                        <option value="">Choose a class first</option>
+                    </select>
                 </div>
                 <div style="flex: 1;">
                     <label>Mins</label>
@@ -104,20 +146,28 @@
                 <option value="2">C</option><option value="3">D</option>
             </select>
             
-            <button onclick="addQuestion()" style="width:100%; padding:15px; background:var(--primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">ADD QUESTION</button>
+            <button onclick="addQuestion()" class="button button-primary" style="width:100%">Add Question</button>
         </div>
 
-        <div id="questionsListContainer" style="margin-top:30px;">
-            <h4>Added Questions: <span id="count" style="color:var(--accent);">0</span></h4>
+        <div id="questionsListContainer" style="margin-top:24px;">
+            <h2 class="section-title">Added Questions <span id="count">0</span></h2>
             <div id="qList"></div>
         </div>
 
-        <button onclick="saveExamToServer()" class="save-btn">💾 FINALIZE & SAVE EXAM</button>
+        <button onclick="saveExamToServer()" class="save-btn">Finalize &amp; Save Exam</button>
     </div>
+    <% if (user.role === "superadmin") { %>
+        <%- include("partials/bulk_upload") %>
+        <%- include("partials/json_upload") %>
+    <% } %>
 </div>
+</section>
+</main>
 
+<script src="/scripts/subject-dropdowns.js"></script>
 <script>
     let questions = [];
+    const openBulkUpload = <%= bulkMode ? "true" : "false" %>;
 
     // Check for "Recoverable" work on load
     window.onload = () => {
@@ -126,6 +176,12 @@
             if (confirm("You have an unsaved draft from a previous session. Recover it?")) {
                 const data = JSON.parse(saved);
                 questions = data.questions;
+                const examClass = document.getElementById('examClass');
+                if (data.className && [...examClass.options].some(option => option.value === data.className)) {
+                    examClass.value = data.className;
+                    examClass.dispatchEvent(new Event('change'));
+                }
+                document.getElementById('subjectName').dataset.selectedValue = data.subject || "";
                 document.getElementById('subjectName').value = data.subject || "";
                 renderQuestions();
                 showSetter();
@@ -133,10 +189,13 @@
                 localStorage.removeItem('draft_exam');
             }
         }
+        if (openBulkUpload) showBulkUpload();
+        loadLibrary();
     }
 
     function saveToDraft() {
         const draft = {
+            className: document.getElementById('examClass').value,
             subject: document.getElementById('subjectName').value,
             questions: questions
         };
@@ -159,30 +218,191 @@
     }
 
     async function loadLibrary() {
-        const res = await fetch('/admin/my-exams');
-        const exams = await res.json();
         const container = document.getElementById('examLibrary');
-        container.innerHTML = "";
-        exams.forEach(ex => {
-            container.innerHTML += `
-                <div class="exam-card">
-                    <span><strong>${ex.displayName}</strong></span>
-                    <div>
-                        <button onclick="openExam('${ex.fileName}')" class="btn-nav" style="background:var(--accent); color:white;">Edit</button>
-                    </div>
-                </div>`;
-        });
+        container.textContent = 'Loading exams...';
+        try {
+            const response = await fetch('/admin/my-exams');
+            const exams = await response.json();
+            if (!response.ok) throw new Error(exams.message || 'The exam library could not be loaded.');
+            container.replaceChildren();
+            if (!exams.length) {
+                container.textContent = 'No saved exam papers yet.';
+                return;
+            }
+            const classOrder = ['JSS1', 'JSS2', 'JSS3', 'SSS1', 'SSS2', 'SSS3'];
+            const sessionFilter = document.getElementById('librarySessionFilter');
+            const termFilter = document.getElementById('libraryTermFilter');
+            const classTabs = document.getElementById('libraryClassTabs');
+
+            [...new Set(exams.map((exam) => exam.academicSession || exam.academic_session))]
+                .filter((session) => session && ![...sessionFilter.options].some((option) => option.value === session))
+                .sort((first, second) => second.localeCompare(first, undefined, { numeric: true }))
+                .forEach((session) => {
+                    const option = document.createElement('option');
+                    option.value = session;
+                    option.textContent = session;
+                    sessionFilter.appendChild(option);
+                });
+
+            const paperList = document.createElement('div');
+            paperList.className = 'library-paper-list';
+            container.replaceChildren(paperList);
+
+            const renderPapers = () => {
+                paperList.replaceChildren();
+                const selectedSession = sessionFilter.value;
+                const selectedTerm = termFilter.value;
+                const selectedClass = classTabs.dataset.selectedClass || 'JSS1';
+                const papers = exams.filter((exam) => {
+                    const session = exam.academicSession || exam.academic_session;
+                    const term = String(exam.term || '').replace(/[_-]/g, ' ').replace(/\s+/g, ' ').trim();
+                    return session === selectedSession &&
+                        term.toLocaleLowerCase() === selectedTerm.toLocaleLowerCase() &&
+                        exam.className === selectedClass;
+                });
+                if (!papers.length) {
+                    const empty = document.createElement('p');
+                    empty.className = 'empty-state';
+                    empty.textContent = `No saved papers for ${selectedClass} in ${selectedTerm}, ${selectedSession}.`;
+                    paperList.appendChild(empty);
+                    return;
+                }
+                papers.sort((first, second) => first.subject.localeCompare(second.subject));
+                papers.forEach((exam) => {
+                    const card = document.createElement('article');
+                    card.className = 'exam-card';
+
+                    const name = document.createElement('div');
+                    name.className = 'library-paper-name';
+                    const subject = document.createElement('strong');
+                    subject.textContent = exam.subject;
+                    const details = document.createElement('span');
+                    details.className = 'library-paper-details';
+                    details.textContent = `${exam.duration} minutes · ${exam.displayName}`;
+                    name.append(subject, details);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'library-paper-actions';
+                    const edit = document.createElement('button');
+                    edit.type = 'button';
+                    edit.className = 'button button-primary';
+                    edit.textContent = 'Edit';
+                    edit.addEventListener('click', () => editJsonPaper(exam.paperId));
+
+                    const download = document.createElement('a');
+                    download.className = 'button button-quiet icon-button';
+                    download.href = `/admin/api/papers/${encodeURIComponent(exam.paperId)}/download`;
+                    download.setAttribute('aria-label', `Download ${exam.subject} paper as JSON`);
+                    download.title = 'Download JSON';
+                    download.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>';
+
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'button button-danger icon-button';
+                    remove.setAttribute('aria-label', `Delete ${exam.subject} paper`);
+                    remove.title = 'Delete paper';
+                    remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6m4-6v6"/><path d="m5 7 1 14h12l1-14"/><path d="M9 7V4h6v3"/></svg>';
+                    remove.addEventListener('click', () => deleteExamPaper(exam, remove));
+
+                    actions.append(edit, download, remove);
+                    card.append(name, actions);
+                    paperList.appendChild(card);
+                });
+            };
+
+            const renderClassTabs = () => {
+                classTabs.replaceChildren();
+                classOrder.forEach((className) => {
+                    const tab = document.createElement('button');
+                    tab.type = 'button';
+                    tab.className = 'class-tab';
+                    tab.textContent = className.replace(/([A-Z]+)([0-9])/, '$1 $2');
+                    tab.setAttribute('aria-pressed', String(className === (classTabs.dataset.selectedClass || 'JSS1')));
+                    tab.addEventListener('click', () => {
+                        classTabs.dataset.selectedClass = className;
+                        renderClassTabs();
+                        renderPapers();
+                    });
+                    classTabs.appendChild(tab);
+                });
+            };
+
+            classTabs.dataset.selectedClass = classTabs.dataset.selectedClass || 'JSS1';
+            sessionFilter.onchange = renderPapers;
+            termFilter.onchange = renderPapers;
+            renderClassTabs();
+            renderPapers();
+        } catch (error) {
+            container.textContent = error.message || 'The exam library could not be loaded.';
+        }
+    }
+
+    async function deleteExamPaper(exam, button) {
+        const label = exam.displayName || `${exam.subject} · ${exam.className}`;
+        if (!confirm(`Delete ${label}?\n\nThis removes the saved paper. Existing student results are kept. Active exams and papers with unfinished attempts cannot be deleted.`)) return;
+
+        button.disabled = true;
+        try {
+            const response = await fetch(`/admin/api/papers/${encodeURIComponent(exam.paperId)}`, {
+                method: 'DELETE'
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'The exam paper could not be deleted.');
+            }
+            await loadLibrary();
+        } catch (error) {
+            button.disabled = false;
+            const message = document.createElement('p');
+            message.className = 'form-message error library-message';
+            message.setAttribute('role', 'alert');
+            message.textContent = error.message || 'The exam paper could not be deleted.';
+            document.getElementById('examLibrary').prepend(message);
+        }
     }
 
     function showLibrary() {
         document.getElementById('librarySection').classList.remove('hidden');
         document.getElementById('setterSection').classList.add('hidden');
+        const bulkSection = document.getElementById('bulkUploadSection');
+        if (bulkSection) bulkSection.classList.add('hidden');
+        const jsonSection = document.getElementById('jsonUploadSection');
+        if (jsonSection) jsonSection.classList.add('hidden');
+        setActiveSetterTab('libraryTab');
         loadLibrary();
     }
 
     function showSetter() {
         document.getElementById('librarySection').classList.add('hidden');
         document.getElementById('setterSection').classList.remove('hidden');
+        const bulkSection = document.getElementById('bulkUploadSection');
+        if (bulkSection) bulkSection.classList.add('hidden');
+        const jsonSection = document.getElementById('jsonUploadSection');
+        if (jsonSection) jsonSection.classList.add('hidden');
+        setActiveSetterTab('newExamTab');
+    }
+
+    function showBulkUpload() {
+        document.getElementById('librarySection').classList.add('hidden');
+        document.getElementById('setterSection').classList.add('hidden');
+        document.getElementById('bulkUploadSection').classList.remove('hidden');
+        const jsonSection = document.getElementById('jsonUploadSection');
+        if (jsonSection) jsonSection.classList.add('hidden');
+        setActiveSetterTab('bulkUploadTab');
+    }
+
+    function showJsonUpload() {
+        document.getElementById('librarySection').classList.add('hidden');
+        document.getElementById('setterSection').classList.add('hidden');
+        document.getElementById('bulkUploadSection').classList.add('hidden');
+        document.getElementById('jsonUploadSection').classList.remove('hidden');
+        setActiveSetterTab('jsonUploadTab');
+    }
+
+    function setActiveSetterTab(activeId) {
+        document.querySelectorAll('.setter-tabs [aria-pressed]').forEach((tab) => {
+            tab.setAttribute('aria-pressed', String(tab.id === activeId));
+        });
     }
 
     function startFresh() {
@@ -229,6 +449,7 @@
     function removeQ(i) { questions.splice(i, 1); renderQuestions(); saveToDraft(); }
 
     async function saveExamToServer() {
+        const academicSession = document.getElementById('examAcademicSession').value;
         const term = document.getElementById('examTerm').value;
         const cls = document.getElementById('examClass').value;
         const sub = document.getElementById('subjectName').value;
@@ -238,6 +459,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
+                academicSession,
                 term: term,
                 subject: sub, 
                 className: cls, 
@@ -245,12 +467,291 @@
             })
         });
         
-        if(res.ok) { 
+        const result = await res.json();
+        if(res.ok && result.success) {
             alert("Exam Saved!"); 
             localStorage.removeItem('draft_exam'); // Clear draft after successful save
             showLibrary(); 
+        } else {
+            alert(result.message || "The exam could not be saved.");
         }
     }
+
+    <% if (user.role === "superadmin") { %>
+    function setBulkUploadMessage(text, success = false) {
+        const message = document.getElementById('bulkUploadMessage');
+        message.className = `form-message ${success ? 'success' : 'error'}`;
+        message.textContent = text;
+    }
+
+    function getBulkExamDetails() {
+        const academicSession = document.getElementById('bulkAcademicSession').value;
+        const term = document.getElementById('bulkTerm').value;
+        const className = document.getElementById('bulkClass').value;
+        const subject = document.getElementById('bulkSubject').value;
+        const duration = Number(document.getElementById('bulkDuration').value);
+        if (!subject) throw new Error('Choose a subject before continuing.');
+        if (!Number.isInteger(duration) || duration < 1 || duration > 300) {
+            throw new Error('Exam duration must be a whole number between 1 and 300 minutes.');
+        }
+        return { academicSession, term, className, subject, duration };
+    }
+
+    function setJsonUploadMessage(text, success = false) {
+        const message = document.getElementById('jsonUploadMessage');
+        message.className = `form-message ${success ? 'success' : 'error'}`;
+        message.textContent = text;
+    }
+
+    function getJsonPaperDetails() {
+        const details = {
+            academicSession: document.getElementById('jsonAcademicSession').value,
+            term: document.getElementById('jsonTerm').value,
+            className: document.getElementById('jsonClass').value,
+            subject: document.getElementById('jsonSubject').value,
+            duration: Number(document.getElementById('jsonDuration').value),
+            questionCount: Number(document.getElementById('jsonQuestionCount').value)
+        };
+        if (!details.subject) throw new Error('Choose a subject before continuing.');
+        if (!Number.isInteger(details.duration) || details.duration < 1 || details.duration > 300) {
+            throw new Error('Exam duration must be a whole number between 1 and 300 minutes.');
+        }
+        return details;
+    }
+
+    function setJsonPaperMetadata(paper) {
+        const academicSession = paper.academicSession || paper.academic_session;
+        const sessionSelect = document.getElementById('jsonAcademicSession');
+        if ([...sessionSelect.options].some(option => option.value === academicSession)) {
+            sessionSelect.value = academicSession;
+        }
+        const normalizedTerm = String(paper.term || 'First_term').toLocaleLowerCase().replace(/[\s_-]+/g, ' ');
+        const term = {
+            'first term': 'First_term',
+            'second term': 'Second_term',
+            'third term': 'Third_term'
+        }[normalizedTerm];
+        if (term) document.getElementById('jsonTerm').value = term;
+        const classSelect = document.getElementById('jsonClass');
+        const className = paper.className || paper.class;
+        if ([...classSelect.options].some(option => option.value === className)) {
+            classSelect.value = className;
+            classSelect.dispatchEvent(new Event('change'));
+        }
+        const subjectSelect = document.getElementById('jsonSubject');
+        subjectSelect.dataset.selectedValue = paper.subject || '';
+        subjectSelect.value = paper.subject || '';
+        document.getElementById('jsonDuration').value = paper.durationMinutes || paper.duration || 40;
+        document.getElementById('jsonQuestionCount').value = paper.questions?.length || 1;
+        document.getElementById('jsonPaperId').value = paper.paperId || '';
+    }
+
+    async function editJsonPaper(paperId) {
+        showJsonUpload();
+        setJsonUploadMessage('Loading paper…', true);
+        try {
+            const response = await fetch(`/admin/api/papers/${encodeURIComponent(paperId)}`);
+            const paper = await response.json();
+            if (!response.ok || !paper.success) throw new Error(paper.message || 'The paper could not be loaded.');
+            setJsonPaperMetadata(paper);
+            document.getElementById('jsonPaperText').value = JSON.stringify({
+                schemaVersion: 1,
+                paperId: paper.paperId,
+                academicSession: paper.academicSession,
+                term: paper.term,
+                class: paper.className,
+                subject: paper.subject,
+                durationMinutes: paper.duration,
+                questions: paper.questions
+            }, null, 2);
+            setJsonUploadMessage('Paper loaded. Edit the JSON and save when ready.', true);
+        } catch (error) {
+            setJsonUploadMessage(error.message || 'The paper could not be loaded.');
+        }
+    }
+
+    document.getElementById('jsonPaperFile').addEventListener('change', async (event) => {
+        const file = event.currentTarget.files[0];
+        if (!file) return;
+        try {
+            const paper = JSON.parse(await file.text());
+            if (!paper || !Array.isArray(paper.questions)) throw new Error('The JSON file must contain a questions array.');
+            setJsonPaperMetadata(paper);
+            document.getElementById('jsonPaperText').value = JSON.stringify(paper, null, 2);
+            setJsonUploadMessage(`${file.name} loaded. Check the paper details, then save.`, true);
+        } catch (error) {
+            setJsonUploadMessage(error.message || 'The JSON file could not be read.');
+        }
+    });
+
+    document.getElementById('downloadJsonTemplate').addEventListener('click', async () => {
+        try {
+            const details = getJsonPaperDetails();
+            details.questionCount = Number(document.getElementById('jsonQuestionCount').value);
+            if (!Number.isInteger(details.questionCount) || details.questionCount < 1 || details.questionCount > 500) {
+                throw new Error('Question count must be a whole number between 1 and 500.');
+            }
+            const response = await fetch('/admin/api/papers/template', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(details)
+            });
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || 'The JSON template could not be created.');
+            }
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${details.academicSession.replace('/', '-')}_${details.term}_${details.className}_${details.subject.replace(/[^A-Za-z0-9_-]+/g, '_')}_template.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            setJsonUploadMessage('Template downloaded. Fill each question, then upload it here.', true);
+        } catch (error) {
+            setJsonUploadMessage(error.message || 'The JSON template could not be created.');
+        }
+    });
+
+    document.getElementById('saveJsonPaper').addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+            const details = getJsonPaperDetails();
+            const paper = JSON.parse(document.getElementById('jsonPaperText').value);
+            if (!paper || !Array.isArray(paper.questions)) throw new Error('The JSON must contain a questions array.');
+            const response = await fetch('/admin/api/papers', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    paperId: paper.paperId || document.getElementById('jsonPaperId').value || undefined,
+                    academicSession: details.academicSession,
+                    term: details.term,
+                    className: details.className,
+                    subject: details.subject,
+                    duration: details.duration,
+                    questions: paper.questions
+                })
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || 'The paper could not be saved.');
+            document.getElementById('jsonPaperId').value = result.paperId;
+            setJsonUploadMessage(`Saved ${paper.questions.length} questions to the exam database.`, true);
+            loadLibrary();
+        } catch (error) {
+            setJsonUploadMessage(error.message || 'The paper could not be saved.');
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    document.getElementById('downloadBulkTemplate').addEventListener('click', () => {
+        try {
+            if (typeof XLSX === 'undefined') throw new Error('The Excel template tool could not be loaded. Refresh the page and try again.');
+            const { academicSession, term, className, subject } = getBulkExamDetails();
+            const rows = [{
+                Question: 'Example: What is the capital of Nigeria?',
+                A: 'Lagos',
+                B: 'Abuja',
+                C: 'Kano',
+                D: 'Ibadan',
+                Correct_Index: 1,
+                Image_URL: ''
+            }];
+            const sheet = XLSX.utils.json_to_sheet(rows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, sheet, 'ExamTemplate');
+            const fileName = `${academicSession.replace('/', '-')}_${term}_${className}_${subject}_Template`.replace(/\s+/g, '_') + '.xlsx';
+            XLSX.writeFile(workbook, fileName);
+            setBulkUploadMessage('Template downloaded. The example row shows that answer B uses Correct_Index 1; replace it with your questions.', true);
+        } catch (error) {
+            setBulkUploadMessage(error.message);
+        }
+    });
+
+    document.getElementById('deployBulkExam').addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const file = document.getElementById('bulkExcelFile').files[0];
+        if (!file) {
+            setBulkUploadMessage('Choose the completed .xlsx workbook first.');
+            return;
+        }
+
+        button.disabled = true;
+        setBulkUploadMessage('Reading and validating the workbook…', true);
+        try {
+            if (typeof XLSX === 'undefined') throw new Error('The Excel upload tool could not be loaded. Refresh the page and try again.');
+            const { academicSession, term, className, subject, duration } = getBulkExamDetails();
+            if (!file.name.toLowerCase().endsWith('.xlsx')) throw new Error('Choose an Excel workbook with the .xlsx extension.');
+
+            const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+            const sheetName = workbook.SheetNames[0];
+            if (!sheetName) throw new Error('The workbook does not contain a worksheet.');
+            const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: '', raw: true });
+            if (!rows.length) throw new Error('The worksheet has no question rows.');
+
+            const required = ['question', 'a', 'b', 'c', 'd', 'correct_index'];
+            const headers = Object.keys(rows[0]).map((header) => header.trim().toLowerCase());
+            const missingHeaders = required.filter((header) => !headers.includes(header));
+            if (missingHeaders.length) {
+                throw new Error(`Missing required columns: ${missingHeaders.join(', ')}. Download a fresh template and keep its column headings unchanged.`);
+            }
+
+            const questionRows = rows
+                .map((row, index) => ({ row, sheetRow: index + 2 }))
+                .filter(({ row }) => Object.values(row).some((value) => String(value ?? '').trim() !== ''));
+            if (!questionRows.length) throw new Error('No questions were found. Add at least one completed question row.');
+
+            const formattedQuestions = questionRows.map(({ row, sheetRow }) => {
+                const values = Object.fromEntries(Object.entries(row).map(([key, value]) => [key.trim().toLowerCase(), value]));
+                const text = String(values.question ?? '').trim();
+                const options = ['a', 'b', 'c', 'd'].map((key) => String(values[key] ?? '').trim());
+                const answerValue = String(values.correct_index ?? '').trim();
+                const missing = [];
+                if (!text) missing.push('Question');
+                options.forEach((option, index) => {
+                    if (!option) missing.push(['A', 'B', 'C', 'D'][index]);
+                });
+                if (missing.length) throw new Error(`Excel row ${sheetRow}: fill in ${missing.join(', ')}.`);
+                if (!/^[0-3]$/.test(answerValue)) {
+                    throw new Error(`Excel row ${sheetRow}: Correct_Index must be 0 for A, 1 for B, 2 for C, or 3 for D.`);
+                }
+                return {
+                    text,
+                    options,
+                    correct: Number(answerValue),
+                    image: String(values.image_url ?? '').trim()
+                };
+            });
+
+            const response = await fetch('/admin/save-exam-file', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    academicSession,
+                    term,
+                    className,
+                    subject,
+                    examData: { subject, duration, questions: formattedQuestions }
+                })
+            });
+            let result;
+            try { result = await response.json(); } catch { result = {}; }
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'The exam could not be deployed. Check your connection and try again.');
+            }
+            setBulkUploadMessage(`${formattedQuestions.length} questions deployed for ${subject}, ${className} (${term}, ${academicSession}).`, true);
+            document.getElementById('bulkExcelFile').value = '';
+        } catch (error) {
+            setBulkUploadMessage(error.message || 'The workbook could not be processed.');
+        } finally {
+            button.disabled = false;
+        }
+    });
+    <% } %>
 </script>
+<% if (user.role === "superadmin") { %>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<% } %>
 </body>
 </html>

@@ -1,0 +1,60 @@
+<section id="jsonUploadSection" class="hidden" aria-labelledby="jsonUploadTitle">
+  <h2 class="section-title" id="jsonUploadTitle">Upload Bulk Questions for Json</h2>
+  <p class="page-intro">Download a paper-sized JSON template, fill in each question, then upload and save it to the exam database.</p>
+
+  <div class="control-grid" style="margin-top:18px">
+    <div class="field">
+      <label class="field-label" for="jsonAcademicSession">Academic session</label>
+      <select class="field-input" id="jsonAcademicSession">
+        <% academicSessions.forEach(session => { %>
+          <option value="<%= session %>" <%= session === currentAcademicSession ? "selected" : "" %>><%= session %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="jsonTerm">Term</label>
+      <select class="field-input" id="jsonTerm">
+        <option value="First_term">First Term</option>
+        <option value="Second_term">Second Term</option>
+        <option value="Third_term">Third Term</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="jsonClass">Class</label>
+      <select class="field-input" id="jsonClass">
+        <option value="JSS1">JSS 1</option><option value="JSS2">JSS 2</option><option value="JSS3">JSS 3</option>
+        <option value="SSS1">SSS 1</option><option value="SSS2">SSS 2</option><option value="SSS3">SSS 3</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="jsonSubject">Subject</label>
+      <select class="field-input" id="jsonSubject" data-subject-class="jsonClass" data-placeholder="Select a subject" required disabled>
+        <option value="">Choose a class first</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="jsonDuration">Exam duration (minutes)</label>
+      <input class="field-input" type="number" id="jsonDuration" min="1" max="300" value="40" required>
+    </div>
+    <div class="field">
+      <label class="field-label" for="jsonQuestionCount">Number of questions in template</label>
+      <input class="field-input" type="number" id="jsonQuestionCount" min="1" max="500" value="40" required>
+    </div>
+  </div>
+
+  <div class="action-row" style="margin-top:14px">
+    <button id="downloadJsonTemplate" type="button" class="button button-primary">Download JSON Template</button>
+    <label class="button button-quiet" for="jsonPaperFile">Choose JSON paper</label>
+    <input class="hidden" type="file" id="jsonPaperFile" accept=".json,application/json">
+  </div>
+
+  <input type="hidden" id="jsonPaperId">
+  <div class="field" style="margin-top:14px">
+    <label class="field-label" for="jsonPaperText">Paper JSON</label>
+    <textarea id="jsonPaperText" rows="18" spellcheck="false" placeholder="Choose a JSON file or download a template. Existing papers opened from the Exam Library can be edited here."></textarea>
+  </div>
+  <div class="action-row">
+    <button id="saveJsonPaper" type="button" class="button button-cta">Save JSON Paper</button>
+  </div>
+  <p id="jsonUploadMessage" class="form-message" role="status" aria-live="polite"></p>
+</section>

@@ -19,11 +19,15 @@
   "homepage": "https://github.com/idrismukthar/new-cbt-platform#readme",
   "description": "",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.3",
     "ejs": "^3.1.10",
     "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "express-rate-limit": "^8.2.1",
     "express-session": "^1.18.2",
+    "mathjax-full": "^3.2.1",
+    "mathjs": "^15.3.0",
     "multer": "^2.0.2",
     "sqlite3": "^5.1.7",
     "xlsx": "^0.18.5"

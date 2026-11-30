@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLMPS | My Staff Account</title>
+  <link rel="stylesheet" href="/styles/tlmps-admin.css">
+</head>
+<body>
+  <%- include("partials/admin_header", { user, current: "account", subtitle: "Staff Account" }) %>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>My Staff Account</h1>
+        <p><strong><%= user.full_name || user.surname %></strong> · <%= user.username %></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Change Password</h2>
+      <p class="helper">Use your current password to set a new one. New passwords must be at least 12 characters. Passwords are securely hashed; use Show to check them as you type.</p>
+      <form id="passwordForm">
+        <div class="form-grid" style="margin-top:14px">
+          <div class="field full">
+            <label class="field-label" for="currentPassword">Current Password</label>
+            <div class="password-input-wrap">
+              <input class="field-input" id="currentPassword" name="current_password" type="password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" data-password-toggle="currentPassword" data-password-label="current password" aria-label="Show current password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="newPassword">New Password</label>
+            <div class="password-input-wrap">
+              <input class="field-input" id="newPassword" name="new_password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+              <button class="password-toggle" type="button" data-password-toggle="newPassword" data-password-label="new password" aria-label="Show new password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="confirmPassword">Confirm New Password</label>
+            <div class="password-input-wrap">
+              <input class="field-input" id="confirmPassword" name="confirm_password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+              <button class="password-toggle" type="button" data-password-toggle="confirmPassword" data-password-label="password confirmation" aria-label="Show password confirmation" aria-pressed="false">Show</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button-cta" type="submit">Update Password</button>
+        </div>
+        <p id="passwordMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("passwordForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = form.querySelector('button[type="submit"]');
+      const message = document.getElementById("passwordMessage");
+      submit.disabled = true;
+      message.textContent = "";
+      try {
+        const response = await fetch("/staff/account/password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error([result.message, result.action].filter(Boolean).join(" ") || "Password could not be changed.");
+        }
+        form.reset();
+        message.className = "form-message success";
+        message.textContent = result.message;
+      } catch (error) {
+        message.className = "form-message error";
+        message.textContent = error.message || "Connection error. Check the server connection and try again.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+  <script src="/scripts/password-visibility.js"></script>
+</body>
+</html>

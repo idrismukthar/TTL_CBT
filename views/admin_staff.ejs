@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLMPS | Staff Accounts</title>
+  <link rel="stylesheet" href="/styles/tlmps-admin.css">
+</head>
+<body>
+  <%- include("partials/admin_header", { user, current: "staff", subtitle: "Staff Administration" }) %>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Staff Accounts</h1>
+        <p>Welcome, <strong><%= user.full_name || user.surname %></strong>. Create accounts and set each staff member's initial password yourself.</p>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Staff account summary">
+      <div class="stat">
+        <span class="stat-label">Total Accounts</span>
+        <strong class="stat-value"><%= staffList.length %></strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Active Accounts</span>
+        <strong class="stat-value"><%= staffList.filter(staff => staff.is_active === 1).length %></strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Inactive Accounts</span>
+        <strong class="stat-value"><%= staffList.filter(staff => staff.is_active !== 1).length %></strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Create Staff Account</h2>
+      <p class="helper">Choose a unique username and a strong password. Passwords are securely hashed and can only be viewed here temporarily while you type.</p>
+      <form id="createStaffForm">
+        <div class="form-grid" style="margin-top:14px">
+          <div class="field">
+            <label class="field-label" for="newUsername">Username</label>
+            <input class="field-input" id="newUsername" name="username" autocomplete="off" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\-]+" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="newFullName">Full Name</label>
+            <input class="field-input" id="newFullName" name="full_name" maxlength="120" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="newPassword">Initial Password</label>
+            <div class="password-input-wrap">
+              <input class="field-input" id="newPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+              <button class="password-toggle" type="button" data-password-toggle="newPassword" data-password-label="initial password" aria-label="Show initial password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="confirmNewPassword">Confirm Initial Password</label>
+            <div class="password-input-wrap">
+              <input class="field-input" id="confirmNewPassword" name="confirm_password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+              <button class="password-toggle" type="button" data-password-toggle="confirmNewPassword" data-password-label="password confirmation" aria-label="Show password confirmation" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="newRole">Role</label>
+            <select class="field-input" id="newRole" name="role" required>
+              <option value="admin">Teacher / Staff</option>
+              <option value="superadmin">Superadmin</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button-cta" type="submit">Create Staff Account</button>
+        </div>
+        <p id="createMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Staff Directory</h2>
+      <div class="filter-row">
+        <input id="staffSearch" class="field-input" type="search" placeholder="Search username or full name" aria-label="Search staff">
+        <select id="statusFilter" class="field-input" aria-label="Filter by account status">
+          <option value="all">All accounts</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Full Name</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Last Login</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="staffRows">
+            <% staffList.forEach(staff => { %>
+              <tr class="staff-row"
+                data-search="<%= `${staff.username} ${staff.full_name}`.toLowerCase() %>"
+                data-status="<%= staff.is_active === 1 ? 'active' : 'inactive' %>">
+                <td class="table-primary"><%= staff.username %><% if (staff.id === user.id) { %> <span class="pill">You</span><% } %></td>
+                <td><%= staff.full_name %></td>
+                <td><span class="pill <%= staff.role === 'superadmin' ? 'role-superadmin' : '' %>"><%= staff.role === "superadmin" ? "Superadmin" : "Teacher / Staff" %></span></td>
+                <td><span class="pill <%= staff.is_active === 1 ? 'active' : 'inactive' %>"><%= staff.is_active === 1 ? "Active" : "Inactive" %></span></td>
+                <td><%= staff.created_at || "—" %></td>
+                <td><%= staff.last_login || "Never" %></td>
+                <td>
+                  <div class="table-actions">
+                    <button class="button button-quiet button-small edit-staff" type="button"
+                      data-id="<%= staff.id %>" data-username="<%= staff.username %>"
+                      data-name="<%= staff.full_name %>" data-role="<%= staff.role %>">Edit</button>
+                    <button class="button button-quiet button-small reset-password" type="button"
+                      data-id="<%= staff.id %>" data-username="<%= staff.username %>"
+                      <%= staff.id === user.id ? "disabled title='Use My Account to change your own password'" : "" %>>Reset Password</button>
+                    <% if (staff.id !== user.id) { %>
+                      <button class="button <%= staff.is_active === 1 ? 'button-danger' : 'button-primary' %> button-small toggle-account"
+                        type="button" data-id="<%= staff.id %>" data-active="<%= staff.is_active === 1 ? 'true' : 'false' %>">
+                        <%= staff.is_active === 1 ? "Deactivate" : "Activate" %>
+                      </button>
+                    <% } %>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+            <% if (!staffList.length) { %>
+              <tr><td colspan="7" class="empty-state">No staff accounts found.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+      <p id="directoryMessage" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Recent Staff Activity</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Activity</th><th>Staff Member</th><th>Recorded</th><th>By</th></tr></thead>
+          <tbody>
+            <% activity.forEach(event => { %>
+              <tr>
+                <td class="table-primary"><%= event.action.replace(/-/g, " ") %></td>
+                <td><%= event.target_username || "Account no longer available" %></td>
+                <td><%= event.created_at %></td>
+                <td><%= event.actor_username || "System" %></td>
+              </tr>
+            <% }) %>
+            <% if (!activity.length) { %>
+              <tr><td colspan="4" class="empty-state">No staff activity has been recorded yet.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form id="editStaffForm">
+      <h2>Edit Staff Account</h2>
+      <input id="editStaffId" type="hidden">
+      <div class="field">
+        <label class="field-label" for="editUsername">Username</label>
+        <input class="field-input" id="editUsername" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\-]+" required>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label class="field-label" for="editFullName">Full Name</label>
+        <input class="field-input" id="editFullName" maxlength="120" required>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label class="field-label" for="editRole">Role</label>
+        <select class="field-input" id="editRole" required>
+          <option value="admin">Teacher / Staff</option>
+          <option value="superadmin">Superadmin</option>
+        </select>
+      </div>
+      <p id="editMessage" class="form-message" role="status"></p>
+      <div class="form-actions">
+        <button class="button button-quiet" type="button" data-close-dialog="editDialog">Cancel</button>
+        <button class="button button-cta" type="submit">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="passwordDialog">
+    <form id="resetPasswordForm">
+      <h2>Reset Staff Password</h2>
+      <p id="resetPasswordFor" class="helper"></p>
+      <input id="resetStaffId" type="hidden">
+      <div class="field">
+        <label class="field-label" for="resetPassword">New Password</label>
+        <div class="password-input-wrap">
+          <input class="field-input" id="resetPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+          <button class="password-toggle" type="button" data-password-toggle="resetPassword" data-password-label="new password" aria-label="Show new password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label class="field-label" for="confirmResetPassword">Confirm New Password</label>
+        <div class="password-input-wrap">
+          <input class="field-input" id="confirmResetPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+          <button class="password-toggle" type="button" data-password-toggle="confirmResetPassword" data-password-label="password confirmation" aria-label="Show password confirmation" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <p id="passwordMessage" class="form-message" role="status"></p>
+      <div class="form-actions">
+        <button class="button button-quiet" type="button" data-close-dialog="passwordDialog">Cancel</button>
+        <button class="button button-cta" type="submit">Set Password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    async function sendJson(url, payload) {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      let data;
+      try { data = await response.json(); } catch { data = {}; }
+      if (!response.ok || !data.success) {
+        const details = [data.message, data.action].filter(Boolean).join(" ");
+        throw new Error(details || "The request failed. Check your connection and try again.");
+      }
+      return data;
+    }
+
+    function showMessage(element, message, success = false) {
+      element.className = `form-message ${success ? "success" : "error"}`;
+      element.textContent = message;
+    }
+
+    document.getElementById("createStaffForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = document.getElementById("createMessage");
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      message.textContent = "";
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        const result = await sendJson("/admin/staff", data);
+        showMessage(message, result.message || "Staff account created.", true);
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmNewPassword").value = "";
+        setTimeout(() => window.location.reload(), 1000);
+      } catch (error) {
+        showMessage(message, error.message);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    const editDialog = document.getElementById("editDialog");
+    document.querySelectorAll(".edit-staff").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("editStaffId").value = button.dataset.id;
+        document.getElementById("editUsername").value = button.dataset.username;
+        document.getElementById("editFullName").value = button.dataset.name;
+        document.getElementById("editRole").value = button.dataset.role;
+        document.getElementById("editMessage").textContent = "";
+        editDialog.showModal();
+      });
+    });
+
+    document.getElementById("editStaffForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("editMessage");
+      try {
+        const id = document.getElementById("editStaffId").value;
+        const data = {
+          username: document.getElementById("editUsername").value,
+          full_name: document.getElementById("editFullName").value,
+          role: document.getElementById("editRole").value
+        };
+        const result = await sendJson(`/admin/staff/${encodeURIComponent(id)}`, data);
+        showMessage(message, result.message || "Staff account updated.", true);
+        setTimeout(() => window.location.reload(), 700);
+      } catch (error) {
+        showMessage(message, error.message);
+      }
+    });
+
+    const passwordDialog = document.getElementById("passwordDialog");
+    document.querySelectorAll(".reset-password").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("resetPasswordForm").reset();
+        document.getElementById("resetStaffId").value = button.dataset.id;
+        document.getElementById("resetPasswordFor").textContent = `Set a new password for ${button.dataset.username}.`;
+        document.getElementById("passwordMessage").textContent = "";
+        passwordDialog.showModal();
+      });
+    });
+
+    document.getElementById("resetPasswordForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("passwordMessage");
+      try {
+        const id = document.getElementById("resetStaffId").value;
+        const password = document.getElementById("resetPassword").value;
+        const confirm_password = document.getElementById("confirmResetPassword").value;
+        const result = await sendJson(`/admin/staff/${encodeURIComponent(id)}/password`, { password, confirm_password });
+        showMessage(message, result.message || "Password reset.", true);
+        document.getElementById("resetPassword").value = "";
+        document.getElementById("confirmResetPassword").value = "";
+        setTimeout(() => window.location.reload(), 900);
+      } catch (error) {
+        showMessage(message, error.message);
+      }
+    });
+
+    document.querySelectorAll(".toggle-account").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const active = button.dataset.active !== "true";
+        const action = active ? "activate" : "deactivate";
+        if (!confirm(`${action[0].toUpperCase()}${action.slice(1)} this staff account?`)) return;
+        button.disabled = true;
+        try {
+          const result = await sendJson(`/admin/staff/${encodeURIComponent(button.dataset.id)}/status`, { active });
+          showMessage(document.getElementById("directoryMessage"), result.message, true);
+          window.location.reload();
+        } catch (error) {
+          showMessage(document.getElementById("directoryMessage"), error.message);
+          button.disabled = false;
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const dialog = document.getElementById(button.dataset.closeDialog);
+        dialog.querySelector("form")?.reset();
+        dialog.close();
+      });
+    });
+
+    function filterStaff() {
+      const query = document.getElementById("staffSearch").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      document.querySelectorAll(".staff-row").forEach((row) => {
+        row.hidden = !(row.dataset.search.includes(query) && (status === "all" || row.dataset.status === status));
+      });
+    }
+    document.getElementById("staffSearch").addEventListener("input", filterStaff);
+    document.getElementById("statusFilter").addEventListener("change", filterStaff);
+  </script>
+  <script src="/scripts/password-visibility.js"></script>
+</body>
+</html>
